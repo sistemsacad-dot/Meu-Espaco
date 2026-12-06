@@ -833,17 +833,20 @@
     }
     .cal-day {
       aspect-ratio: 1 / 1;
-      max-height: 40px;
+      max-height: 46px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 600;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       position: relative;
+      user-select: none;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
     }
     .cal-day.empty {
       background: transparent;
@@ -858,16 +861,148 @@
       border-color: var(--accent);
       color: var(--accent);
       font-weight: 800;
+      cursor: pointer;
       box-shadow: inset 0 0 0 1px rgba(99, 208, 24, 0.25);
     }
-    .cal-day.trained::after {
-      content: '';
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
+    .cal-day.trained:hover {
+      background: rgba(99, 208, 24, 0.24);
+    }
+    .cal-day.trained.selected-day {
       background: var(--accent);
+      color: #061003;
+      transform: scale(1.04);
+    }
+    .cal-day-num {
+      font-size: 0.63rem;
+      font-weight: 700;
+      opacity: 0.82;
+      line-height: 1;
       position: absolute;
-      bottom: 4px;
+      top: 4px;
+      left: 5px;
+    }
+    .cal-day-letter {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+    }
+    .cal-detail-box {
+      margin-top: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(99, 208, 24, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    /* SESSÃO DE TREINO ATIVA E BARRA DE PROGRESSO */
+    .session-bar {
+      background: linear-gradient(135deg, rgba(99, 208, 24, 0.16), rgba(25, 30, 25, 0.98));
+      border: 1px solid rgba(99, 208, 24, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+    .session-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .session-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(10, 12, 10, 0.75);
+      border: 1px solid rgba(99, 208, 24, 0.45);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .exercise-item.locked {
+      opacity: 0.88;
+    }
+    .exercise-item.locked .check-btn {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+    .rest-mini-btn {
+      background: rgba(99, 208, 24, 0.12);
+      border: 1px solid rgba(99, 208, 24, 0.35);
+      color: var(--accent);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .rest-mini-btn:hover {
+      background: rgba(99, 208, 24, 0.22);
+    }
+    .pill-suggested-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: rgba(99, 208, 24, 0.2);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .pill.active .pill-suggested-tag {
+      background: rgba(6, 16, 3, 0.2);
+      color: #061003;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .summary-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .summary-stat strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .summary-stat span {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
     }
     .chart-wrap {
       background: var(--bg-elevated);
@@ -1004,37 +1139,70 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h3 id="tituloTreinoAtual">Treino A</h3>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 id="tituloTreinoAtual">Treino A</h3>
+                <span id="badgeSugeridoTreino" class="badge badge-success hidden">⭐ Sugerido para hoje</span>
+              </div>
               <p id="descTreinoAtual" style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">
-                Marque os exercícios conforme for concluindo.
+                Clique em "Iniciar Treino" para liberar os exercícios e o cronômetro.
               </p>
             </div>
             <span id="badgeDuracaoTreino" class="badge">50 min</span>
           </div>
 
+          <!-- BARRA DE PROGRESSO DO TREINO EM ANDAMENTO -->
+          <div id="barraSessaoAtiva" class="session-bar hidden">
+            <div class="session-bar-top">
+              <div>
+                <strong id="sessaoStatusTexto" style="font-size:0.85rem; color:var(--text-primary);">🔥 Treino em andamento</strong>
+                <span id="sessaoProgressoTexto" style="display:block; font-size:0.76rem; color:var(--text-secondary);">0 de 0 exercícios concluídos</span>
+              </div>
+              <div class="session-timer-pill" title="Tempo decorrido do treino">
+                <span>⏱️</span>
+                <span id="sessaoTempoDecorrido">00:00</span>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div id="sessaoProgressFill" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+
           <div id="listaExercicios"></div>
 
-          <button id="btnFinalizarTreino" class="btn" style="margin-top:8px;" onclick="finalizarTreino()">
-            ✓ Concluir Treino e Salvar Cargas
+          <button id="btnIniciarTreino" class="btn" style="margin-top:8px;" onclick="iniciarSessaoTreino()">
+            ▶ Iniciar Treino
           </button>
+
+          <div id="grupoBotoesFinalizar" class="hidden" style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <button id="btnFinalizarTreino" class="btn btn-success" style="flex:1; min-width:200px;" onclick="solicitarFinalizacaoTreino()">
+              ✓ Finalizar Treino e Salvar Cargas
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="cancelarSessaoTreino()" title="Cancelar treino em andamento">
+              Cancelar
+            </button>
+          </div>
+
           <div id="msgFinalizacao" class="alert-box hidden"></div>
         </div>
 
-        <!-- STATUS DE PRESENÇA (REGISTRADA APENAS AO CONCLUIR TREINO) -->
+        <!-- STATUS DE PRESENÇA (REGISTRADA APENAS AO FINALIZAR TREINO) -->
         <div id="cardCheckinAluno" class="checkin-box">
           <div style="flex:1; min-width:200px;">
             <strong id="checkinTitulo" style="display:block; font-size:0.95rem;">📅 Frequência &amp; Presença</strong>
             <span id="checkinSub" style="font-size:0.81rem; color:var(--text-secondary);">
-              Sua presença é registrada automaticamente ao clicar em "Concluir Treino e Salvar Cargas".
+              Inicie e finalize seu treino para registrar sua ficha no calendário de hoje.
             </span>
           </div>
-          <span id="badgePresencaHoje" class="badge badge-warning">Aguardando conclusão</span>
+          <span id="badgePresencaHoje" class="badge badge-warning">Aguardando treino</span>
         </div>
 
         <!-- CALENDÁRIO VISUAL DE FREQUÊNCIA -->
         <div class="card">
           <div class="card-header">
-            <h3>🗓️ Calendário de Frequência</h3>
+            <div>
+              <h3>🗓️ Calendário de Frequência</h3>
+              <p style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Toque em um dia marcado (A, B, C...) para ver os detalhes do treino.</p>
+            </div>
             <span id="alunoTotalDiasBadge" class="badge badge-success">0 dias registrados</span>
           </div>
           <div class="cal-header">
@@ -1043,6 +1211,7 @@
             <button type="button" class="cal-nav-btn" onclick="mudarMesCalendario(1)">›</button>
           </div>
           <div id="calendarioGridAluno" class="cal-grid"></div>
+          <div id="calDetalheDiaBox" class="cal-detail-box hidden"></div>
         </div>
 
         <!-- RANKING TOP 3 DA ACADEMIA -->
@@ -1333,6 +1502,62 @@
       </div>
     </main>
   </section>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE FINALIZAÇÃO PARCIAL -->
+  <div id="modalConfirmarFinalizacao" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalConfirmarFinalizacao()">
+    <div class="modal-card" style="max-width:420px; text-align:center;">
+      <div style="font-size:2.1rem; margin-bottom:8px;">⚠️</div>
+      <h3 style="margin-bottom:6px;">Finalizar treino incompleto?</h3>
+      <p id="textoConfirmarFinalizacao" style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:18px;">
+        Você ainda não marcou todos os exercícios desta ficha. Deseja finalizar e registrar no calendário mesmo assim?
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" style="flex:1;" onclick="fecharModalConfirmarFinalizacao()">
+          Continuar Treinando
+        </button>
+        <button type="button" class="btn btn-success" style="flex:1;" onclick="confirmarEFinalizarTreino()">
+          Sim, Finalizar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE RESUMO DE CONCLUSÃO DO TREINO -->
+  <div id="modalResumoTreino" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalResumoTreino()">
+    <div class="modal-card" style="max-width:450px;">
+      <div style="text-align:center; margin-bottom:12px;">
+        <div style="font-size:2.4rem; margin-bottom:4px;">🏆</div>
+        <h3 id="resumoTituloTreino" style="font-size:1.18rem;">Treino A Concluído!</h3>
+        <p id="resumoSubTreino" style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">
+          Registrado no seu calendário de frequência.
+        </p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-stat">
+          <strong id="resumoFichaLetra">A</strong>
+          <span>Ficha Feita</span>
+        </div>
+        <div class="summary-stat">
+          <strong id="resumoTempoTotal">45 min</strong>
+          <span>Duração</span>
+        </div>
+        <div class="summary-stat">
+          <strong id="resumoExerciciosFeitos">6/6</strong>
+          <span>Exercícios</span>
+        </div>
+      </div>
+
+      <div id="resumoEvolucaoCargasBox" class="hidden" style="background:var(--accent-soft); border:1px solid rgba(99, 208, 24, 0.35); border-radius:12px; padding:11px 13px; margin-bottom:14px;">
+        <strong style="display:block; font-size:0.82rem; color:var(--accent); margin-bottom:4px;">💪 Evolução de Carga Hoje:</strong>
+        <div id="resumoListaEvolucaoCargas" style="font-size:0.8rem; color:var(--text-primary); line-height:1.45;"></div>
+      </div>
+
+      <button type="button" class="btn" onclick="fecharModalResumoTreino()">
+        Ver no Calendário
+      </button>
+    </div>
+  </div>
 
   <!-- MODAL DE NOTIFICAÇÕES DO ALUNO -->
   <div id="modalNotifAluno" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalNotifAluno()">
@@ -1643,6 +1868,8 @@
     function sairPortal() {
       localStorage.removeItem('meu_espaco_matricula');
       estadoAluno = null;
+      sessaoTreinoAtiva = null;
+      clearInterval(sessaoTimerInterval);
       fecharTimer();
       document.getElementById('viewPortalAluno').classList.add('hidden');
       document.getElementById('viewLoginAluno').classList.remove('hidden');
@@ -1895,6 +2122,149 @@
       }
     }
 
+    let sessaoTreinoAtiva = null;
+    let sessaoTimerInterval = null;
+    let divisaoSugeridaHoje = null;
+    let diaCalendarioSelecionado = null;
+    let audioCtxCompartilhado = null;
+
+    function inicializarAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtxCompartilhado || audioCtxCompartilhado.state === 'closed') {
+          audioCtxCompartilhado = new AudioCtx();
+        }
+        if (audioCtxCompartilhado.state === 'suspended') {
+          audioCtxCompartilhado.resume().catch(() => {});
+        }
+        return audioCtxCompartilhado;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function obterChaveSessaoLocal() {
+      if (!estadoAluno || !estadoAluno.aluno) return 'meu_espaco_sessao_anon';
+      return 'meu_espaco_sessao_' + (estadoAluno.aluno.idAluno || estadoAluno.aluno.matricula);
+    }
+
+    function carregarSessaoSalvaLocal() {
+      try {
+        const raw = localStorage.getItem(obterChaveSessaoLocal());
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.divisao || !parsed.inicioTimestamp) return null;
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function salvarSessaoLocal() {
+      if (!sessaoTreinoAtiva) {
+        localStorage.removeItem(obterChaveSessaoLocal());
+        return;
+      }
+      try {
+        localStorage.setItem(obterChaveSessaoLocal(), JSON.stringify(sessaoTreinoAtiva));
+      } catch (e) {}
+    }
+
+    function obterChaveMapaCalendarioLocal() {
+      if (!estadoAluno || !estadoAluno.aluno) return 'meu_espaco_cal_map_anon';
+      return 'meu_espaco_cal_map_' + (estadoAluno.aluno.idAluno || estadoAluno.aluno.matricula);
+    }
+
+    function obterMapaCalendarioCompleto() {
+      const mapa = {};
+
+      // 1. Dias vindos do servidor (compatibilidade com histórico anterior)
+      const diasBackend = (estadoAluno && estadoAluno.diasFrequencia) ? estadoAluno.diasFrequencia : [];
+      diasBackend.forEach(iso => {
+        if (iso) {
+          mapa[iso] = {
+            dataIso: iso,
+            divisao: '✓',
+            nomeTreino: 'Treino Concluído',
+            duracao: '',
+            exerciciosFeitos: null
+          };
+        }
+      });
+
+      // 2. Histórico detalhado vindo do servidor (caso a API já retorne historicoTreinos)
+      const histBackend = (estadoAluno && estadoAluno.historicoTreinos) ? estadoAluno.historicoTreinos : [];
+      histBackend.forEach(item => {
+        const iso = item.dataIso || (item.data ? String(item.data).slice(0, 10) : '');
+        if (!iso) return;
+        let div = String(item.divisao || '').trim().toUpperCase();
+        if (!div && item.nomeTreino) {
+          const m = String(item.nomeTreino).match(/Treino\s+([A-Z0-9])/i);
+          if (m) div = m[1].toUpperCase();
+        }
+        mapa[iso] = {
+          dataIso: iso,
+          divisao: div || (mapa[iso] ? mapa[iso].divisao : '✓'),
+          nomeTreino: item.nomeTreino || (div ? `Treino ${div}` : 'Treino Concluído'),
+          duracao: item.duracao || '',
+          exerciciosFeitos: item.exerciciosFeitos || null
+        };
+      });
+
+      // 3. Registros locais detalhados (letra da ficha, duração, cargas do dia)
+      try {
+        const localMap = JSON.parse(localStorage.getItem(obterChaveMapaCalendarioLocal()) || '{}');
+        Object.entries(localMap).forEach(([iso, info]) => {
+          if (info && typeof info === 'object') {
+            mapa[iso] = { ...(mapa[iso] || {}), ...info, dataIso: iso };
+          }
+        });
+      } catch (e) {}
+
+      return mapa;
+    }
+
+    function salvarRegistroDiaCalendarioLocal(iso, dadosDia) {
+      try {
+        const localMap = JSON.parse(localStorage.getItem(obterChaveMapaCalendarioLocal()) || '{}');
+        localMap[iso] = dadosDia;
+        localStorage.setItem(obterChaveMapaCalendarioLocal(), JSON.stringify(localMap));
+      } catch (e) {}
+    }
+
+    function calcularProximoTreinoSugerido() {
+      const treinos = (estadoAluno && estadoAluno.treinos) ? estadoAluno.treinos : [];
+      if (!treinos.length) return null;
+
+      const divisoesDisponiveis = treinos.map(t => String(t.divisao || '').trim().toUpperCase()).filter(Boolean);
+      if (!divisoesDisponiveis.length) return null;
+
+      const mapa = obterMapaCalendarioCompleto();
+      const datasOrdenadas = Object.keys(mapa).sort();
+
+      let ultimaDivisao = '';
+      for (let i = datasOrdenadas.length - 1; i >= 0; i--) {
+        const reg = mapa[datasOrdenadas[i]];
+        const div = String(reg && reg.divisao || '').toUpperCase();
+        if (div && div !== '✓' && divisoesDisponiveis.includes(div)) {
+          ultimaDivisao = div;
+          break;
+        }
+      }
+
+      if (!ultimaDivisao && estadoAluno.ultimoTreinoDivisao) {
+        const dBack = String(estadoAluno.ultimoTreinoDivisao).trim().toUpperCase();
+        if (divisoesDisponiveis.includes(dBack)) ultimaDivisao = dBack;
+      }
+
+      if (!ultimaDivisao) return divisoesDisponiveis[0];
+
+      const idxAtual = divisoesDisponiveis.indexOf(ultimaDivisao);
+      const proximoIdx = (idxAtual + 1) % divisoesDisponiveis.length;
+      return divisoesDisponiveis[proximoIdx];
+    }
+
     function renderizarPortalAluno() {
       const al = estadoAluno.aluno;
       document.getElementById('alunoNomeHeader').textContent = al.nome;
@@ -1906,9 +2276,23 @@
       renderizarFrequenciaETop3Aluno();
 
       const treinos = estadoAluno.treinos || [];
-      if (treinos.length > 0) {
-        divisaoAtual = treinos[0].divisao;
+      divisaoSugeridaHoje = calcularProximoTreinoSugerido();
+
+      // Recuperação automática de sessão em andamento
+      const sessaoRecuperada = carregarSessaoSalvaLocal();
+      if (sessaoRecuperada && treinos.some(t => t.divisao === sessaoRecuperada.divisao)) {
+        sessaoTreinoAtiva = sessaoRecuperada;
+        divisaoAtual = sessaoRecuperada.divisao;
+        iniciarCronometroSessaoGeral();
+      } else {
+        sessaoTreinoAtiva = null;
+        if (divisaoSugeridaHoje && treinos.some(t => t.divisao === divisaoSugeridaHoje)) {
+          divisaoAtual = divisaoSugeridaHoje;
+        } else if (treinos.length > 0) {
+          divisaoAtual = treinos[0].divisao;
+        }
       }
+
       renderizarPillsDivisao();
       renderizarTreinoSelecionado();
       renderizarEvolucaoAluno();
@@ -1927,18 +2311,20 @@
         calMesAtual = 0;
         calAnoAtual++;
       }
+      diaCalendarioSelecionado = null;
       renderizarCalendarioFrequencia();
     }
 
     function renderizarCalendarioFrequencia() {
       const grid = document.getElementById('calendarioGridAluno');
       const lbl = document.getElementById('calMesAnoLabel');
+      const detalheBox = document.getElementById('calDetalheDiaBox');
       if (!grid || !lbl || !estadoAluno) return;
 
       const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
       lbl.textContent = `${meses[calMesAtual]} ${calAnoAtual}`;
 
-      const diasTreinados = new Set(estadoAluno.diasFrequencia || []);
+      const mapaDias = obterMapaCalendarioCompleto();
       const hojeIso = estadoAluno.hojeIso || new Date().toISOString().slice(0, 10);
 
       const primeiroDiaSemana = new Date(calAnoAtual, calMesAtual, 1).getDay();
@@ -1955,12 +2341,66 @@
         const mm = String(calMesAtual + 1).padStart(2, '0');
         const dd = String(dia).padStart(2, '0');
         const iso = `${calAnoAtual}-${mm}-${dd}`;
-        const treinou = diasTreinados.has(iso);
+        const reg = mapaDias[iso];
+        const treinou = Boolean(reg);
         const ehHoje = iso === hojeIso;
-        html += `<div class="cal-day ${treinou ? 'trained' : ''} ${ehHoje ? 'today' : ''}" title="${treinou ? 'Treino concluído em ' + dd + '/' + mm : dd + '/' + mm}">${dia}</div>`;
+        const selecionado = diaCalendarioSelecionado === iso;
+
+        if (treinou) {
+          const letra = escapeHtml(reg.divisao || '✓');
+          html += `
+            <div
+              class="cal-day trained ${ehHoje ? 'today' : ''} ${selecionado ? 'selected-day' : ''}"
+              onclick="selecionarDiaCalendario('${iso}')"
+              title="Treino ${letra} em ${dd}/${mm}"
+            >
+              <span class="cal-day-num">${dia}</span>
+              <span class="cal-day-letter">${letra}</span>
+            </div>
+          `;
+        } else {
+          html += `<div class="cal-day ${ehHoje ? 'today' : ''}">${dia}</div>`;
+        }
       }
 
       grid.innerHTML = html;
+
+      if (detalheBox) {
+        if (diaCalendarioSelecionado && mapaDias[diaCalendarioSelecionado]) {
+          const info = mapaDias[diaCalendarioSelecionado];
+          const partesData = diaCalendarioSelecionado.split('-');
+          const dataBr = `${partesData[2]}/${partesData[1]}/${partesData[0]}`;
+          const tituloFicha = info.divisao && info.divisao !== '✓'
+            ? `Treino ${escapeHtml(info.divisao)}${info.nomeTreino && info.nomeTreino !== 'Treino ' + info.divisao ? ' — ' + escapeHtml(info.nomeTreino) : ''}`
+            : escapeHtml(info.nomeTreino || 'Treino Concluído');
+
+          detalheBox.classList.remove('hidden');
+          detalheBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-size:0.74rem; color:var(--accent); font-weight:700; text-transform:uppercase;">
+                  📅 ${dataBr}
+                </div>
+                <strong style="display:block; font-size:0.92rem; margin-top:2px;">${tituloFicha}</strong>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:3px;">
+                  ${info.duracao ? `⏱️ Duração: <strong>${escapeHtml(info.duracao)}</strong>` : '✅ Presença confirmada'}
+                  ${info.exerciciosFeitos ? ` • 🏋️ ${escapeHtml(info.exerciciosFeitos)} exercícios` : ''}
+                  ${info.hora ? ` • Concluído às ${escapeHtml(info.hora)}` : ''}
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="diaCalendarioSelecionado=null; renderizarCalendarioFrequencia();" style="padding:4px 8px;">✕</button>
+            </div>
+          `;
+        } else {
+          detalheBox.classList.add('hidden');
+          detalheBox.innerHTML = '';
+        }
+      }
+    }
+
+    function selecionarDiaCalendario(iso) {
+      diaCalendarioSelecionado = (diaCalendarioSelecionado === iso) ? null : iso;
+      renderizarCalendarioFrequencia();
     }
 
     function renderizarFrequenciaETop3Aluno() {
@@ -1968,26 +2408,30 @@
       const titulo = document.getElementById('checkinTitulo');
       const sub = document.getElementById('checkinSub');
       const badgeHoje = document.getElementById('badgePresencaHoje');
-      const totalDias = (estadoAluno.diasFrequencia || []).length;
+      const mapaDias = obterMapaCalendarioCompleto();
+      const totalDias = Object.keys(mapaDias).length;
+      const hojeIso = (estadoAluno && estadoAluno.hojeIso) || new Date().toISOString().slice(0, 10);
 
       document.getElementById('alunoTotalDiasBadge').textContent =
         `${totalDias} ${totalDias === 1 ? 'dia registrado' : 'dias registrados'}`;
 
-      if (estadoAluno.treinouHoje) {
+      const regHoje = mapaDias[hojeIso];
+      if (estadoAluno.treinouHoje || regHoje) {
+        const letraHoje = regHoje && regHoje.divisao && regHoje.divisao !== '✓' ? ` (Treino ${regHoje.divisao})` : '';
         cardStatus.classList.add('checked');
-        titulo.textContent = '✅ Treino concluído hoje!';
-        sub.textContent = 'Sua presença de hoje foi confirmada automaticamente ao finalizar o treino.';
+        titulo.textContent = `✅ Treino concluído hoje${letraHoje}!`;
+        sub.textContent = 'Sua ficha e presença de hoje já estão marcadas no calendário.';
         if (badgeHoje) {
           badgeHoje.className = 'badge badge-success';
-          badgeHoje.textContent = '✓ Presente Hoje';
+          badgeHoje.textContent = regHoje && regHoje.divisao !== '✓' ? `✓ Treino ${regHoje.divisao}` : '✓ Presente Hoje';
         }
       } else {
         cardStatus.classList.remove('checked');
         titulo.textContent = '📅 Frequência & Presença';
-        sub.textContent = 'Sua presença é registrada automaticamente ao clicar em "Concluir Treino e Salvar Cargas".';
+        sub.textContent = 'Inicie e finalize seu treino para registrar sua ficha no calendário de hoje.';
         if (badgeHoje) {
           badgeHoje.className = 'badge badge-warning';
-          badgeHoje.textContent = 'Aguardando conclusão do treino';
+          badgeHoje.textContent = 'Aguardando treino';
         }
       }
 
@@ -2031,14 +2475,20 @@
         container.innerHTML = '';
         return;
       }
-      container.innerHTML = treinos.map(t => `
-        <button
-          class="pill ${t.divisao === divisaoAtual ? 'active' : ''}"
-          onclick="selecionarDivisao('${escapeHtml(t.divisao)}')"
-        >
-          Treino ${escapeHtml(t.divisao)}
-        </button>
-      `).join('');
+      container.innerHTML = treinos.map(t => {
+        const ehSugerido = divisaoSugeridaHoje && t.divisao === divisaoSugeridaHoje && !sessaoTreinoAtiva;
+        const ehEmAndamento = sessaoTreinoAtiva && sessaoTreinoAtiva.divisao === t.divisao;
+        return `
+          <button
+            class="pill ${t.divisao === divisaoAtual ? 'active' : ''}"
+            onclick="selecionarDivisao('${escapeHtml(t.divisao)}')"
+          >
+            Treino ${escapeHtml(t.divisao)}
+            ${ehEmAndamento ? '<span class="pill-suggested-tag">🔥 Ativo</span>' : ''}
+            ${ehSugerido ? '<span class="pill-suggested-tag">⭐ Hoje</span>' : ''}
+          </button>
+        `;
+      }).join('');
     }
 
     function selecionarDivisao(div) {
@@ -2067,46 +2517,182 @@
       return lista;
     }
 
-    function chaveChecklistLocal(divisao, idx) {
-      const hoje = new Date().toISOString().slice(0, 10);
-      return `chk_${estadoAluno.aluno.matricula}_${hoje}_${divisao}_${idx}`;
+    function formatarDuracaoSegundos(totalSeg) {
+      const s = Math.max(0, Math.floor(totalSeg));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const seg = s % 60;
+      if (h > 0) {
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+      }
+      return `${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+    }
+
+    function iniciarCronometroSessaoGeral() {
+      clearInterval(sessaoTimerInterval);
+      const atualizar = () => {
+        if (!sessaoTreinoAtiva) return;
+        const decorridoSeg = (Date.now() - sessaoTreinoAtiva.inicioTimestamp) / 1000;
+        const el = document.getElementById('sessaoTempoDecorrido');
+        if (el) el.textContent = formatarDuracaoSegundos(decorridoSeg);
+      };
+      atualizar();
+      sessaoTimerInterval = setInterval(atualizar, 1000);
+    }
+
+    function atualizarBarraProgressoSessao(totalExercicios) {
+      const barra = document.getElementById('barraSessaoAtiva');
+      if (!barra) return;
+
+      const sessaoNestaDivisao = sessaoTreinoAtiva && sessaoTreinoAtiva.divisao === divisaoAtual;
+      if (!sessaoNestaDivisao) {
+        barra.classList.add('hidden');
+        return;
+      }
+
+      barra.classList.remove('hidden');
+      const feitos = (sessaoTreinoAtiva.concluidos || []).length;
+      const pct = totalExercicios > 0 ? Math.min(100, Math.round((feitos / totalExercicios) * 100)) : 0;
+
+      document.getElementById('sessaoProgressoTexto').textContent =
+        `${feitos} de ${totalExercicios} ${totalExercicios === 1 ? 'exercício concluído' : 'exercícios concluídos'} (${pct}%)`;
+      document.getElementById('sessaoProgressFill').style.width = `${pct}%`;
+    }
+
+    function iniciarSessaoTreino() {
+      const treinos = estadoAluno.treinos || [];
+      const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
+      if (!treino) return;
+
+      // Desbloqueia áudio no clique do usuário para garantir bipe no fim das séries
+      inicializarAudioContext();
+
+      if (sessaoTreinoAtiva && sessaoTreinoAtiva.divisao !== treino.divisao) {
+        const confirmarTroca = confirm(
+          `Você já tem o Treino ${sessaoTreinoAtiva.divisao} em andamento. Deseja encerrar o anterior e iniciar o Treino ${treino.divisao}?`
+        );
+        if (!confirmarTroca) return;
+      }
+
+      // Captura cargas já visíveis na tela para manter na sessão
+      const cargasIniciais = {};
+      document.querySelectorAll('#listaExercicios .carga-input').forEach(inp => {
+        const ex = inp.getAttribute('data-exercicio');
+        const val = inp.value.trim();
+        if (ex && val) cargasIniciais[ex] = val;
+      });
+
+      sessaoTreinoAtiva = {
+        divisao: treino.divisao,
+        inicioTimestamp: Date.now(),
+        concluidos: [],
+        cargas: cargasIniciais
+      };
+      salvarSessaoLocal();
+      iniciarCronometroSessaoGeral();
+
+      document.getElementById('msgFinalizacao').classList.add('hidden');
+      renderizarPillsDivisao();
+      renderizarTreinoSelecionado();
+    }
+
+    function cancelarSessaoTreino() {
+      if (!sessaoTreinoAtiva) return;
+      if (!confirm('Deseja cancelar o treino em andamento? O progresso não salvo será descartado.')) return;
+      sessaoTreinoAtiva = null;
+      clearInterval(sessaoTimerInterval);
+      salvarSessaoLocal();
+      fecharTimer();
+      renderizarPillsDivisao();
+      renderizarTreinoSelecionado();
+    }
+
+    function registrarCargaSessao(inputEl) {
+      if (!sessaoTreinoAtiva || sessaoTreinoAtiva.divisao !== divisaoAtual) return;
+      const ex = inputEl.getAttribute('data-exercicio');
+      if (!ex) return;
+      sessaoTreinoAtiva.cargas = sessaoTreinoAtiva.cargas || {};
+      sessaoTreinoAtiva.cargas[ex] = inputEl.value.trim();
+      salvarSessaoLocal();
     }
 
     function renderizarTreinoSelecionado() {
       const treinos = estadoAluno.treinos || [];
       const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
       const listaEl = document.getElementById('listaExercicios');
+      const btnIniciar = document.getElementById('btnIniciarTreino');
+      const grupoFinalizar = document.getElementById('grupoBotoesFinalizar');
+      const badgeSugerido = document.getElementById('badgeSugeridoTreino');
 
       if (!treino) {
         document.getElementById('tituloTreinoAtual').textContent = 'Nenhum treino cadastrado';
         document.getElementById('descTreinoAtual').textContent = 'Peça ao seu professor para montar sua ficha no painel.';
         document.getElementById('badgeDuracaoTreino').textContent = '--';
+        if (badgeSugerido) badgeSugerido.classList.add('hidden');
+        if (btnIniciar) btnIniciar.classList.add('hidden');
+        if (grupoFinalizar) grupoFinalizar.classList.add('hidden');
         listaEl.innerHTML = '';
         return;
       }
 
+      const sessaoNestaDivisao = sessaoTreinoAtiva && sessaoTreinoAtiva.divisao === treino.divisao;
+      const ehSugerido = divisaoSugeridaHoje && treino.divisao === divisaoSugeridaHoje && !sessaoTreinoAtiva;
+
       document.getElementById('tituloTreinoAtual').textContent = treino.nomeTreino;
-      document.getElementById('descTreinoAtual').textContent =
-        estadoAluno.aluno.aquecimento ? `Aquecimento: ${estadoAluno.aluno.aquecimento}` : 'Marque os exercícios conforme concluir.';
+      if (badgeSugerido) {
+        badgeSugerido.classList.toggle('hidden', !ehSugerido);
+      }
+
+      if (sessaoNestaDivisao) {
+        document.getElementById('descTreinoAtual').textContent =
+          estadoAluno.aluno.aquecimento
+            ? `Aquecimento: ${estadoAluno.aluno.aquecimento}`
+            : 'Marque cada exercício ao concluir para disparar o descanso automático.';
+      } else {
+        document.getElementById('descTreinoAtual').textContent =
+          `Clique em "Iniciar Treino ${treino.divisao}" abaixo para começar e ativar o cronômetro.`;
+      }
+
       document.getElementById('badgeDuracaoTreino').textContent = treino.duracao || '50 min';
 
       const exercicios = parseExerciciosDescricao(treino.descricao);
+      atualizarBarraProgressoSessao(exercicios.length);
+
+      if (btnIniciar && grupoFinalizar) {
+        if (sessaoNestaDivisao) {
+          btnIniciar.classList.add('hidden');
+          grupoFinalizar.classList.remove('hidden');
+        } else {
+          btnIniciar.textContent = `▶ Iniciar Treino ${treino.divisao}`;
+          btnIniciar.classList.remove('hidden');
+          grupoFinalizar.classList.add('hidden');
+        }
+      }
+
       if (!exercicios.length) {
         listaEl.innerHTML = `<p style="color:var(--text-secondary); font-size:0.9rem;">${escapeHtml(treino.descricao)}</p>`;
         return;
       }
 
       const ultimasCargas = estadoAluno.ultimasCargas || {};
+      const concluidosSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.concluidos || []) : [];
+      const cargasSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.cargas || {}) : {};
 
       listaEl.innerHTML = exercicios.map((ex, idx) => {
-        const feito = localStorage.getItem(chaveChecklistLocal(treino.divisao, idx)) === '1';
-        const cargaSalva = ultimasCargas[ex.nome.toLowerCase()] || ex.carga || '';
+        const feito = sessaoNestaDivisao && concluidosSessao.includes(idx);
+        const cargaSalva = (cargasSessao[ex.nome] !== undefined ? cargasSessao[ex.nome] : '') ||
+          ultimasCargas[ex.nome.toLowerCase()] || ex.carga || '';
         const descansoSeg = parseInt(String(ex.descanso || '').replace(/\D/g, ''), 10) || 60;
 
         return `
-          <div class="exercise-item ${feito ? 'done' : ''}" id="exItem_${idx}">
-            <button type="button" class="check-btn" onclick="alternarExercicio(${idx}, ${descansoSeg})">
-              ${feito ? '✓' : ''}
+          <div class="exercise-item ${feito ? 'done' : ''} ${!sessaoNestaDivisao ? 'locked' : ''}" id="exItem_${idx}">
+            <button
+              type="button"
+              class="check-btn"
+              onclick="alternarExercicio(${idx}, ${descansoSeg})"
+              title="${sessaoNestaDivisao ? 'Marcar exercício concluído' : 'Inicie o treino para marcar'}"
+            >
+              ${feito ? '✓' : (!sessaoNestaDivisao ? '🔒' : '')}
             </button>
             <div class="ex-info">
               <div class="ex-name">${escapeHtml(ex.nome)}</div>
@@ -2114,6 +2700,11 @@
                 ${ex.seriesReps ? `Séries: <strong>${escapeHtml(ex.seriesReps)}</strong>` : ''}
                 ${ex.descanso ? ` • Pausa: ${escapeHtml(ex.descanso)}` : ''}
               </div>
+              ${sessaoNestaDivisao ? `
+                <button type="button" class="rest-mini-btn" onclick="iniciarDescanso(${descansoSeg})">
+                  ⏱️ Descansar ${descansoSeg}s
+                </button>
+              ` : ''}
             </div>
             <div class="carga-box">
               <input
@@ -2122,6 +2713,7 @@
                 data-exercicio="${escapeHtml(ex.nome)}"
                 value="${escapeHtml(cargaSalva)}"
                 placeholder="kg"
+                oninput="registrarCargaSessao(this)"
               />
               <span style="font-size:0.68rem; color:var(--text-muted);">Carga (kg)</span>
             </div>
@@ -2131,19 +2723,80 @@
     }
 
     function alternarExercicio(idx, descansoSeg) {
-      const chave = chaveChecklistLocal(divisaoAtual, idx);
-      const atual = localStorage.getItem(chave) === '1';
-      const novo = !atual;
-      localStorage.setItem(chave, novo ? '1' : '0');
+      if (!sessaoTreinoAtiva || sessaoTreinoAtiva.divisao !== divisaoAtual) {
+        const msgEl = document.getElementById('msgFinalizacao');
+        msgEl.style.background = 'var(--warning-soft)';
+        msgEl.style.borderColor = 'rgba(234, 179, 8, 0.45)';
+        msgEl.style.color = '#fef08a';
+        msgEl.textContent = `👆 Clique em "Iniciar Treino ${divisaoAtual}" primeiro para marcar os exercícios e usar o cronômetro.`;
+        msgEl.classList.remove('hidden');
+        document.getElementById('btnIniciarTreino').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      inicializarAudioContext();
+
+      sessaoTreinoAtiva.concluidos = sessaoTreinoAtiva.concluidos || [];
+      const pos = sessaoTreinoAtiva.concluidos.indexOf(idx);
+      const novo = pos === -1;
+
+      if (novo) {
+        sessaoTreinoAtiva.concluidos.push(idx);
+      } else {
+        sessaoTreinoAtiva.concluidos.splice(pos, 1);
+      }
+      salvarSessaoLocal();
 
       const itemEl = document.getElementById(`exItem_${idx}`);
-      const btn = itemEl.querySelector('.check-btn');
-      itemEl.classList.toggle('done', novo);
-      btn.textContent = novo ? '✓' : '';
+      if (itemEl) {
+        const btn = itemEl.querySelector('.check-btn');
+        itemEl.classList.toggle('done', novo);
+        btn.textContent = novo ? '✓' : '';
+      }
+
+      const treinos = estadoAluno.treinos || [];
+      const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
+      const totalEx = treino ? parseExerciciosDescricao(treino.descricao).length : 0;
+      atualizarBarraProgressoSessao(totalEx);
 
       if (novo && descansoSeg > 0) {
         iniciarDescanso(descansoSeg);
       }
+    }
+
+    function solicitarFinalizacaoTreino() {
+      const treinos = estadoAluno.treinos || [];
+      const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
+      if (!treino) return;
+
+      const exercicios = parseExerciciosDescricao(treino.descricao);
+      const totalEx = exercicios.length;
+      const feitos = (sessaoTreinoAtiva && sessaoTreinoAtiva.concluidos) ? sessaoTreinoAtiva.concluidos.length : 0;
+
+      if (totalEx > 0 && feitos < totalEx) {
+        const faltam = totalEx - feitos;
+        document.getElementById('textoConfirmarFinalizacao').textContent =
+          `Você concluiu ${feitos} de ${totalEx} exercícios (${faltam === 1 ? 'falta 1' : 'faltam ' + faltam}). Deseja finalizar o treino e registrar no calendário mesmo assim?`;
+        document.getElementById('modalConfirmarFinalizacao').classList.remove('hidden');
+        return;
+      }
+
+      finalizarTreino();
+    }
+
+    function fecharModalConfirmarFinalizacao() {
+      document.getElementById('modalConfirmarFinalizacao').classList.add('hidden');
+    }
+
+    function confirmarEFinalizarTreino() {
+      fecharModalConfirmarFinalizacao();
+      finalizarTreino();
+    }
+
+    function fecharModalResumoTreino() {
+      document.getElementById('modalResumoTreino').classList.add('hidden');
+      const calEl = document.getElementById('calendarioGridAluno');
+      if (calEl) calEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     async function finalizarTreino() {
@@ -2151,12 +2804,35 @@
       const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
       if (!treino) return;
 
+      const exercicios = parseExerciciosDescricao(treino.descricao);
+      const totalEx = exercicios.length;
+      const feitosCount = (sessaoTreinoAtiva && sessaoTreinoAtiva.concluidos) ? sessaoTreinoAtiva.concluidos.length : totalEx;
+
+      // Calcula duração real da sessão
+      let duracaoRealTexto = treino.duracao || '45 min';
+      if (sessaoTreinoAtiva && sessaoTreinoAtiva.inicioTimestamp) {
+        const mins = Math.max(1, Math.round((Date.now() - sessaoTreinoAtiva.inicioTimestamp) / 60000));
+        duracaoRealTexto = `${mins} min`;
+      }
+
+      // Detecta evoluções de carga antes de sobrescrever ultimasCargas
       const inputsCarga = document.querySelectorAll('#listaExercicios .carga-input');
       const cargas = [];
+      const evolucoesHoje = [];
+
       inputsCarga.forEach(inp => {
         const val = inp.value.trim();
         const ex = inp.getAttribute('data-exercicio');
         if (val && ex) {
+          const anteriorBruto = (estadoAluno.ultimasCargas || {})[ex.toLowerCase()];
+          const numNovo = parseFloat(val.replace(',', '.'));
+          const numAnt = parseFloat(String(anteriorBruto || '').replace(',', '.'));
+
+          if (!isNaN(numNovo) && !isNaN(numAnt) && numNovo > numAnt) {
+            const diff = (numNovo - numAnt).toFixed(1).replace('.0', '');
+            evolucoesHoje.push(`${ex}: ${anteriorBruto}kg → ${val}kg (+${diff}kg)`);
+          }
+
           cargas.push({ exercicio: ex, carga: val });
           estadoAluno.ultimasCargas[ex.toLowerCase()] = val;
         }
@@ -2177,29 +2853,73 @@
           idTreino: treino.idTreino,
           divisao: treino.divisao,
           nomeTreino: treino.nomeTreino,
-          duracao: treino.duracao,
+          duracao: duracaoRealTexto,
           cargas
         });
 
         if (resp.ok) {
+          const dataIsoFinal = resp.dataIso || estadoAluno.hojeIso || new Date().toISOString().slice(0, 10);
+          const horaFinal = resp.hora || new Date().toTimeString().slice(0, 5);
+
           estadoAluno.treinouHoje = true;
-          if (resp.dataIso && !estadoAluno.diasFrequencia.includes(resp.dataIso)) {
-            estadoAluno.diasFrequencia.push(resp.dataIso);
+          estadoAluno.ultimoTreinoDivisao = treino.divisao;
+          if (!estadoAluno.diasFrequencia.includes(dataIsoFinal)) {
+            estadoAluno.diasFrequencia.push(dataIsoFinal);
           }
+
+          // Salva detalhes completos do dia no calendário (Letra A/B/C, duração, horário, etc.)
+          salvarRegistroDiaCalendarioLocal(dataIsoFinal, {
+            dataIso: dataIsoFinal,
+            divisao: String(treino.divisao || '').toUpperCase(),
+            nomeTreino: treino.nomeTreino,
+            duracao: duracaoRealTexto,
+            exerciciosFeitos: `${feitosCount}/${totalEx}`,
+            hora: horaFinal
+          });
+
+          // Encerra sessão ativa e cronômetro
+          sessaoTreinoAtiva = null;
+          clearInterval(sessaoTimerInterval);
+          salvarSessaoLocal();
+          fecharTimer();
+
+          // Recalcula sugestão para o próximo dia e foca no mês atual do calendário
+          divisaoSugeridaHoje = calcularProximoTreinoSugerido();
+          diaCalendarioSelecionado = dataIsoFinal;
+          const partesIso = dataIsoFinal.split('-');
+          if (partesIso.length === 3) {
+            calAnoAtual = parseInt(partesIso[0], 10);
+            calMesAtual = parseInt(partesIso[1], 10) - 1;
+          }
+
           const idxTop = (estadoAluno.top3 || []).findIndex(t => t.idAluno === al.idAluno);
           if (idxTop !== -1 && !resp.jaRegistradoHoje) {
             estadoAluno.top3[idxTop].totalDias++;
             estadoAluno.top3.sort((a, b) => b.totalDias - a.totalDias);
           }
+
+          renderizarPillsDivisao();
+          renderizarTreinoSelecionado();
           renderizarFrequenciaETop3Aluno();
 
-          msgEl.style.background = 'var(--success-soft)';
-          msgEl.style.borderColor = 'rgba(99, 208, 24, 0.45)';
-          msgEl.style.color = '#bef264';
-          msgEl.textContent = resp.jaRegistradoHoje
-            ? '✅ Cargas atualizadas com sucesso! Sua presença de hoje já estava registrada.'
-            : `✅ Treino concluído às ${resp.hora}! Cargas e frequência salvas na sua ficha.`;
-          msgEl.classList.remove('hidden');
+          // Preenche e exibe Modal de Resumo de Conclusão
+          document.getElementById('resumoTituloTreino').textContent = `Treino ${treino.divisao} Concluído!`;
+          document.getElementById('resumoSubTreino').textContent =
+            `${treino.nomeTreino} • Registrado hoje às ${horaFinal} no calendário.`;
+          document.getElementById('resumoFichaLetra').textContent = String(treino.divisao || '✓').toUpperCase();
+          document.getElementById('resumoTempoTotal').textContent = duracaoRealTexto;
+          document.getElementById('resumoExerciciosFeitos').textContent = `${feitosCount}/${totalEx}`;
+
+          const boxEvo = document.getElementById('resumoEvolucaoCargasBox');
+          const listaEvo = document.getElementById('resumoListaEvolucaoCargas');
+          if (evolucoesHoje.length > 0) {
+            listaEvo.innerHTML = evolucoesHoje.map(item => `<div>• ${escapeHtml(item)}</div>`).join('');
+            boxEvo.classList.remove('hidden');
+          } else {
+            boxEvo.classList.add('hidden');
+          }
+
+          document.getElementById('modalResumoTreino').classList.remove('hidden');
         }
       } catch (e) {
         msgEl.style.background = 'var(--danger-soft)';
@@ -2208,12 +2928,13 @@
         msgEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = '✓ Concluir Treino e Salvar Cargas';
+        btn.textContent = '✓ Finalizar Treino e Salvar Cargas';
       }
     }
 
-    /* CRONÔMETRO */
+    /* CRONÔMETRO DE DESCANSO COM BIPE (WEB AUDIO API) */
     function iniciarDescanso(segundos) {
+      inicializarAudioContext();
       clearInterval(timerInterval);
       timerSegundos = segundos;
       timerPausado = false;
@@ -2258,16 +2979,26 @@
 
     function tocarBeepAlerta() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = 880;
-        gain.gain.value = 0.2;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 450);
+        const ctx = inicializarAudioContext();
+        if (!ctx) return;
+
+        const agora = ctx.currentTime;
+        // Bipe duplo nítido (880Hz -> 1174Hz) sem depender de arquivo MP3
+        [0, 0.24].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(idx === 0 ? 880 : 1174.66, agora + offset);
+
+          gain.gain.setValueAtTime(0.001, agora + offset);
+          gain.gain.exponentialRampToValueAtTime(0.28, agora + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, agora + offset + 0.19);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(agora + offset);
+          osc.stop(agora + offset + 0.2);
+        });
       } catch (e) {}
     }
 

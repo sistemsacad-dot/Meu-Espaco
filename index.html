@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0e11" />
+  <meta name="theme-color" content="#0a0c0a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Academia Meu Espaço • Portal do Aluno</title>
@@ -13,18 +13,18 @@
 
   <style>
     :root {
-      --bg-primary: #0d0e11;
-      --bg-card: #16181d;
-      --bg-elevated: #1e2128;
-      --border: #2a2e38;
-      --text-primary: #f4f6f9;
-      --text-secondary: #9ba3b2;
-      --text-muted: #687080;
-      --accent: #f97316;
-      --accent-hover: #ea580c;
-      --accent-soft: rgba(249, 115, 22, 0.14);
-      --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.14);
+      --bg-primary: #0a0c0a;
+      --bg-card: #121512;
+      --bg-elevated: #191e19;
+      --border: #262e26;
+      --text-primary: #ffffff;
+      --text-secondary: #a3b0a3;
+      --text-muted: #687568;
+      --accent: #63d018;
+      --accent-hover: #52b812;
+      --accent-soft: rgba(99, 208, 24, 0.14);
+      --success: #63d018;
+      --success-soft: rgba(99, 208, 24, 0.14);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.14);
       --warning: #eab308;
@@ -58,7 +58,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, #1f1916 0%, var(--bg-primary) 62%);
+      background: radial-gradient(circle at top, #131f10 0%, var(--bg-primary) 62%);
     }
 
     .login-card {
@@ -68,7 +68,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 32px 26px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
       text-align: center;
     }
 
@@ -84,8 +84,8 @@
       height: 112px;
       border-radius: 22px;
       object-fit: cover;
-      border: 2px solid rgba(249, 115, 22, 0.35);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(99, 208, 24, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
       cursor: pointer;
     }
 
@@ -93,6 +93,7 @@
       font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
     .brand-sub {
@@ -144,12 +145,12 @@
     .btn {
       width: 100%;
       background: var(--accent);
-      color: #fff;
+      color: #061003;
       border: none;
       border-radius: 11px;
       padding: 14px;
       font-size: 0.96rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -166,14 +167,15 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-primary);
+      font-weight: 700;
     }
-    .btn-secondary:hover { background: #262a33; }
+    .btn-secondary:hover { background: #222922; border-color: rgba(99, 208, 24, 0.35); }
 
     .btn-success {
       background: var(--success);
-      color: #052e16;
+      color: #061003;
     }
-    .btn-success:hover { background: #16a34a; }
+    .btn-success:hover { background: var(--accent-hover); }
 
     .btn-whatsapp {
       background: var(--whatsapp);
@@ -218,7 +220,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(13, 14, 17, 0.92);
+      background: rgba(10, 12, 10, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -245,7 +247,7 @@
       height: 40px;
       border-radius: 11px;
       object-fit: cover;
-      border: 1px solid rgba(249, 115, 22, 0.4);
+      border: 1px solid rgba(99, 208, 24, 0.45);
       flex-shrink: 0;
     }
 
@@ -285,12 +287,12 @@
 
     .notif-btn:hover {
       border-color: var(--accent);
-      background: #242832;
+      background: #202720;
     }
 
     .notif-btn.has-unread {
-      border-color: rgba(249, 115, 22, 0.6);
-      background: rgba(249, 115, 22, 0.12);
+      border-color: rgba(99, 208, 24, 0.65);
+      background: rgba(99, 208, 24, 0.14);
     }
 
     .notif-badge {
@@ -386,7 +388,8 @@
 
     .nav-tab.active {
       background: var(--accent);
-      color: #fff;
+      color: #061003;
+      font-weight: 800;
     }
 
     /* CARDS E GRIDS */
@@ -430,16 +433,16 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(22, 24, 29, 0.95));
-      border: 1px solid rgba(249, 115, 22, 0.35);
+      background: linear-gradient(135deg, rgba(99, 208, 24, 0.12), rgba(18, 21, 18, 0.96));
+      border: 1px solid rgba(99, 208, 24, 0.35);
       border-radius: var(--radius);
       padding: 14px 16px;
       margin-bottom: 14px;
     }
 
     .checkin-box.checked {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(22, 24, 29, 0.95));
-      border-color: rgba(34, 197, 94, 0.4);
+      background: linear-gradient(135deg, rgba(99, 208, 24, 0.18), rgba(18, 21, 18, 0.96));
+      border-color: rgba(99, 208, 24, 0.55);
     }
 
     .top3-grid {
@@ -460,8 +463,8 @@
     }
 
     .top3-card.rank-1 {
-      border-color: rgba(234, 179, 8, 0.55);
-      background: linear-gradient(135deg, rgba(234, 179, 8, 0.12), var(--bg-elevated));
+      border-color: rgba(99, 208, 24, 0.55);
+      background: linear-gradient(135deg, rgba(99, 208, 24, 0.12), var(--bg-elevated));
     }
 
     .top3-medal {
@@ -495,7 +498,8 @@
     .pill.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #061003;
+      font-weight: 800;
     }
 
     .exercise-item {
@@ -511,8 +515,8 @@
     }
 
     .exercise-item.done {
-      opacity: 0.6;
-      border-color: rgba(34, 197, 94, 0.45);
+      opacity: 0.65;
+      border-color: rgba(99, 208, 24, 0.5);
     }
 
     .check-btn {
@@ -533,7 +537,7 @@
     .exercise-item.done .check-btn {
       background: var(--success);
       border-color: var(--success);
-      color: #052e16;
+      color: #061003;
       font-weight: 800;
     }
 
@@ -577,7 +581,7 @@
       transform: translateX(-50%);
       width: calc(100% - 28px);
       max-width: 520px;
-      background: #181b22;
+      background: #141914;
       border: 1px solid var(--accent);
       border-radius: 16px;
       padding: 11px 16px;
@@ -585,7 +589,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
       z-index: 40;
     }
 
@@ -633,7 +637,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -651,7 +655,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
     }
 
     .notif-item {
@@ -666,7 +670,7 @@
     }
 
     .notif-item:hover {
-      background: #232730;
+      background: #1f261f;
       border-color: var(--accent);
     }
 
@@ -769,8 +773,8 @@
     .loader {
       width: 18px;
       height: 18px;
-      border: 2.5px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
+      border: 2.5px solid rgba(6, 16, 3, 0.25);
+      border-top-color: #061003;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
@@ -879,121 +883,6 @@
 
   <!-- TELA 3: PORTAL DO ALUNO -->
   <section id="viewPortalAluno" class="hidden">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="user-chip">
-          <img
-            src="data:image/jpeg;base64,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"
-            alt="Academia Meu Espaço"
-            class="topbar-logo"
-          />
-          <div class="user-meta">
-            <h2 id="alunoNomeHeader">Aluno</h2>
-            <p id="alunoSubHeader">Carteirinha • Nível</p>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button id="btnNotifAluno" class="notif-btn" onclick="abrirModalNotificacoesAluno()" title="Notificações e Avisos">
-            <span>🔔</span>
-            <span id="badgeNotifAluno" class="notif-badge hidden">0</span>
-          </button>
-          <button class="btn btn-secondary btn-sm" onclick="sairPortal()">Sair</button>
-        </div>
-      </div>
-    </header>
-
-    <main class="container">
-      <!-- BANNER AUTOMÁTICO DE VENCIMENTO DA FICHA -->
-      <div id="bannerFichaAluno" class="hidden"></div>
-
-      <div class="nav-tabs">
-        <button class="nav-tab active" data-tab="treinos" onclick="mudarAbaAluno('treinos', this)">
-          🏋️ Treinos
-        </button>
-        <button class="nav-tab" data-tab="evolucao" onclick="mudarAbaAluno('evolucao', this)">
-          📈 Evolução
-        </button>
-        <button class="nav-tab" data-tab="ficha" onclick="mudarAbaAluno('ficha', this)">
-          📋 Dados da Ficha
-        </button>
-      </div>
-
-      <!-- ABA TREINOS -->
-      <div id="abaAlunoTreinos">
-        <!-- CHECK-IN DE FREQUÊNCIA -->
-        <div id="cardCheckinAluno" class="checkin-box">
-          <div>
-            <div style="font-weight:800; font-size:0.95rem;" id="checkinTitulo">📅 Frequência de Treino</div>
-            <div style="font-size:0.8rem; color:var(--text-secondary);" id="checkinSub">
-              Marque sua presença hoje ou finalize seu treino abaixo.
-            </div>
-          </div>
-          <button id="btnCheckinHoje" class="btn btn-sm" onclick="registrarCheckinHoje()">
-            ✓ Marcar Presença Hoje
-          </button>
-        </div>
-
-        <!-- TOP 3 MAIS FREQUENTES -->
-        <div class="card" id="cardTop3Aluno" style="padding:14px 16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:0.9rem;">🏆 Top 3 Mais Frequentes da Academia</strong>
-            <span style="font-size:0.75rem; color:var(--text-secondary);" id="alunoTotalDiasBadge">0 dias registrados</span>
-          </div>
-          <div id="listaTop3Aluno" class="top3-grid"></div>
-        </div>
-
-        <div id="divisaoPills" class="divisao-pills"></div>
-
-        <div class="card" id="cardTreinoAtual">
-          <div class="card-header">
-            <div>
-              <h3 id="tituloTreinoAtual" style="font-size: 1.08rem;">Treino A</h3>
-              <p id="descTreinoAtual" style="font-size: 0.82rem; color: var(--text-secondary);"></p>
-            </div>
-            <span id="badgeDuracaoTreino" class="badge">50 min</span>
-          </div>
-
-          <div id="listaExercicios"></div>
-
-          <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
-            <button class="btn btn-secondary" style="flex: 1;" onclick="iniciarDescanso(60)">
-              ⏱ Descanso 60s
-            </button>
-            <button id="btnFinalizarTreino" class="btn btn-success" style="flex: 2;" onclick="finalizarTreino()">
-              ✓ Concluir Treino e Salvar Cargas
-            </button>
-          </div>
-          <div id="msgFinalizacao" class="alert-box hidden" style="margin-top: 12px;"></div>
-        </div>
-      </div>
-
-      <!-- ABA EVOLUÇÃO -->
-      <div id="abaAlunoEvolucao" class="hidden">
-        <div id="conteudoEvolucao"></div>
-      </div>
-
-      <!-- ABA DADOS DA FICHA -->
-      <div id="abaAlunoFicha" class="hidden">
-        <div id="conteudoDadosFicha"></div>
-      </div>
-    </main>
-
-    <!-- CRONÔMETRO DE DESCANSO -->
-    <div id="timerBar" class="timer-bar hidden">
-      <div>
-        <div style="font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase;">Descanso</div>
-        <div id="timerDisplay" class="timer-display">01:00</div>
-      </div>
-      <div style="display: flex; gap: 6px;">
-        <button class="btn btn-secondary btn-sm" onclick="ajustarTimer(15)">+15s</button>
-        <button class="btn btn-secondary btn-sm" onclick="alternarPausaTimer()" id="btnPausaTimer">Pausar</button>
-        <button class="btn btn-danger btn-sm" onclick="fecharTimer()">Fechar</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TELA 4: PAINEL DA EQUIPE (ADMIN E PROFESSORES) -->
-  <section id="viewPainelAdmin" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="user-chip">
@@ -1475,8 +1364,8 @@
           short_name: 'Meu Espaço',
           start_url: window.location.href,
           display: 'standalone',
-          background_color: '#0d0e11',
-          theme_color: '#0d0e11',
+          background_color: '#0a0c0a',
+          theme_color: '#0a0c0a',
           icons: [
             { src: logoUrl, sizes: '192x192', type: 'image/jpeg' },
             { src: logoUrl, sizes: '512x512', type: 'image/jpeg' }
@@ -1799,7 +1688,6 @@
         renderizarListaNotifAluno();
       }, 230);
 
-      // Se for notificação vinda da planilha (não automática), grava leitura no servidor
       if (!String(idNotif).startsWith('AUTO_')) {
         apiPost({
           action: 'marcarNotificacaoLida',
@@ -2082,8 +1970,8 @@
           renderizarFrequenciaETop3Aluno();
 
           msgEl.style.background = 'var(--success-soft)';
-          msgEl.style.borderColor = 'rgba(34, 197, 94, 0.4)';
-          msgEl.style.color = '#86efac';
+          msgEl.style.borderColor = 'rgba(99, 208, 24, 0.45)';
+          msgEl.style.color = '#bef264';
           msgEl.textContent = resp.jaRegistradoHoje
             ? '✅ Cargas atualizadas com sucesso! Sua presença de hoje já estava registrada.'
             : `✅ Treino concluído às ${resp.hora}! Cargas e frequência salvas na sua ficha.`;
@@ -2229,7 +2117,6 @@
         html += `<div class="card"><p style="color:var(--text-secondary); font-size:0.9rem;">Nenhuma avaliação física registrada ainda.</p></div>`;
       }
 
-      // Gráfico SVG de progressão de cargas
       if (cargas.length > 0) {
         const porEx = {};
         cargas.forEach(c => {
@@ -2569,8 +2456,8 @@
         renderizarNotifEnviadasEquipe();
 
         msgEl.style.background = 'var(--success-soft)';
-        msgEl.style.borderColor = 'rgba(34, 197, 94, 0.4)';
-        msgEl.style.color = '#86efac';
+        msgEl.style.borderColor = 'rgba(99, 208, 24, 0.45)';
+        msgEl.style.color = '#bef264';
         msgEl.textContent = '✅ Notificação enviada! Aparecerá imediatamente para o(s) aluno(s).';
         msgEl.classList.remove('hidden');
       } catch (e) {
@@ -2852,7 +2739,7 @@
           document.getElementById(id).value = '';
         });
         msgEl.style.background = 'var(--success-soft)';
-        msgEl.style.color = '#86efac';
+        msgEl.style.color = '#bef264';
         msgEl.textContent = '✅ Aluno cadastrado com sucesso!';
         msgEl.classList.remove('hidden');
         await fazerLoginAdmin(true);
@@ -2974,7 +2861,7 @@
         });
         if (resp.ok) {
           msgEl.style.background = 'var(--success-soft)';
-          msgEl.style.color = '#86efac';
+          msgEl.style.color = '#bef264';
           msgEl.textContent = '✅ Divisão de treino salva com sucesso!';
           msgEl.classList.remove('hidden');
           carregarTreinosDoAlunoAdmin();
@@ -3044,7 +2931,7 @@
           ['avPeso','avAltura','avGordura','avTorax','avCintura','avAbdomen','avQuadril','avBracoD','avBracoE','avCoxaD','avCoxaE','avPantD','avPantE','avObs']
             .forEach(id => document.getElementById(id).value = '');
           msgEl.style.background = 'var(--success-soft)';
-          msgEl.style.color = '#86efac';
+          msgEl.style.color = '#bef264';
           msgEl.textContent = '✅ Avaliação física registrada com sucesso!';
           msgEl.classList.remove('hidden');
         }

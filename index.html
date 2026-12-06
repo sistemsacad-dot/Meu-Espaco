@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0c0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Academia Meu Espaço • Portal do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #0a0c0a;
+      --bg-card: #121512;
+      --bg-elevated: #191e19;
+      --border: #262e26;
+      --text-primary: #ffffff;
+      --text-secondary: #a3b0a3;
+      --text-muted: #687568;
+      --accent: #63d018;
+      --accent-hover: #52b812;
+      --accent-soft: rgba(99, 208, 24, 0.14);
+      --success: #63d018;
+      --success-soft: rgba(99, 208, 24, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #eab308;
+      --warning-soft: rgba(234, 179, 8, 0.14);
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+
+    /* TELAS DE LOGIN */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #131f10 0%, var(--bg-primary) 62%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    .brand-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 2px solid rgba(99, 208, 24, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 11px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .code-input {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .btn {
+      width: 100%;
+      background: var(--accent);
+      color: #061003;
+      border: none;
+      border-radius: 11px;
+      padding: 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .btn-secondary:hover { background: #222922; border-color: rgba(99, 208, 24, 0.35); }
+
+    .btn-success {
+      background: var(--success);
+      color: #061003;
+    }
+    .btn-success:hover { background: var(--accent-hover); }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #052e16;
+      font-weight: 800;
+    }
+    .btn-whatsapp:hover { background: var(--whatsapp-hover); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      width: auto;
+      border-radius: 9px;
+    }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      text-align: left;
+    }
+
+    .helper-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* TOPBAR & PORTAL */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 12, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1px solid rgba(99, 208, 24, 0.45);
+      flex-shrink: 0;
+    }
+
+    .user-meta h2 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-meta p {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* BOTÃO NOTIFICAÇÕES COM BADGE */
+    .notif-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .notif-btn:hover {
+      border-color: var(--accent);
+      background: #202720;
+    }
+
+    .notif-btn.has-unread {
+      border-color: rgba(99, 208, 24, 0.65);
+      background: rgba(99, 208, 24, 0.14);
+    }
+
+    .notif-badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.55);
+      animation: pulseBadge 2s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 84px;
+    }
+
+    /* BANNER DE VENCIMENTO DA FICHA */
+    .ficha-banner {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .ficha-banner.warning {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fef08a;
+    }
+
+    .ficha-banner.expired {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    .ficha-banner-text strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .ficha-banner-text span {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      display: block;
+    }
+
+    /* TABS */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 13px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      flex: 1;
+      min-width: fit-content;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #061003;
+      font-weight: 800;
+    }
+
+    /* CARDS E GRIDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+
+    /* FREQUÊNCIA / CHECK-IN E RANKING TOP 3 */
+    .checkin-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(99, 208, 24, 0.12), rgba(18, 21, 18, 0.96));
+      border: 1px solid rgba(99, 208, 24, 0.35);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .checkin-box.checked {
+      background: linear-gradient(135deg, rgba(99, 208, 24, 0.18), rgba(18, 21, 18, 0.96));
+      border-color: rgba(99, 208, 24, 0.55);
+    }
+
+    .top3-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .top3-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top3-card.rank-1 {
+      border-color: rgba(99, 208, 24, 0.55);
+      background: linear-gradient(135deg, rgba(99, 208, 24, 0.12), var(--bg-elevated));
+    }
+
+    .top3-medal {
+      font-size: 1.45rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* DIVISÕES DE TREINO */
+    .divisao-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #061003;
+      font-weight: 800;
+    }
+
+    .exercise-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .exercise-item.done {
+      opacity: 0.65;
+      border-color: rgba(99, 208, 24, 0.5);
+    }
+
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--text-muted);
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .exercise-item.done .check-btn {
+      background: var(--success);
+      border-color: var(--success);
+      color: #061003;
+      font-weight: 800;
+    }
+
+    .ex-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ex-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .ex-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .carga-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .carga-input {
+      width: 82px;
+      padding: 7px 8px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* CRONÔMETRO FLUTUANTE */
+    .timer-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: #141914;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      z-index: 40;
+    }
+
+    .timer-display {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    /* AVALIAÇÃO / EVOLUÇÃO */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-diff {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* MODAIS E CENTRAL DE NOTIFICAÇÕES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .notif-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.2s, background 0.2s;
+    }
+
+    .notif-item:hover {
+      background: #1f261f;
+      border-color: var(--accent);
+    }
+
+    .notif-item.removing {
+      opacity: 0;
+      transform: translateX(28px);
+      pointer-events: none;
+    }
+
+    .notif-item.notif-expired {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.08);
+      cursor: default;
+    }
+
+    .notif-item.notif-warning {
+      border-left-color: var(--warning);
+    }
+
+    .notif-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .notif-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .notif-meta {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .builder-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 0.8fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .builder-row input {
+      padding: 9px 10px;
+      font-size: 0.85rem;
+    }
+
+    .preset-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .loader {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(6, 16, 3, 0.25);
+      border-top-color: #061003;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .builder-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    iframe[src*="netlify"],
+    div[style*="z-index: 2147483647"],
+    a[href*="netlify.com"][style*="fixed"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA 1: LOGIN DO ALUNO -->
+  <section id="viewLoginAluno" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-logo-wrap">
+        <img
+          id="logoPortal"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADcANwDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIBQYDBAkBAv/EAEEQAAEDBAECBAIGBwUIAwAAAAEAAgMEBQYRBxIhCBMxQSJRFDJCYXGBCRUXUleRlBgjYqHhFjNykrHB0dMkQ1P/xAAbAQEAAgMBAQAAAAAAAAAAAAAABAUBAgMGB//EADURAAICAQIEAwUGBgMAAAAAAAABAgMRBCEFEjFBUXGRFGGBobEGEyLB0fAkMkJSU+E0kuL/2gAMAwEAAhEDEQA/AKBoiLU2CIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCLe7VwvyrfLJS3i0YFe62gq4xLBUwQdTJGH0IO/Rdz9gXM/wDDXIv6U/8AlR3q6E8Oa9UcHqaU8Oa9URwikf8AYFzP/DXIv6U/+U/YFzP/AA1yL+lP/lY9s0/+SPqh7VT/AHr1RHCa7KSG8A8zOeGnjbIRs639F/1V7OOPDlxjx7b4Xx2KG83YNHmXK6xtneXa79DD8MY3vWhv5kqv4hx3TaKKlnmb6JNfPwIWt4vRpYp55m/A8y9b9NH80Xq7mXFWBZ1jM9lv2NUDo3sLY6mngZFPTnXZ8b2gEEfL0PoQQqCWLw28i5Z4gL3xVjVLBUVlokcamvqX+TTxQbHRK92iQHBzSGgEnZ0OxIxwnjdXEeaMY8sl29xjh3Fa9blJYa7EOortWD9G9nk16DMo5Ax2it4AJltkU1VK77g17YwPxJP4LZMn/RtxssUkuH8lSS3JgJZBdaEMilOuw643Es/Hpd+Cu8FpkoCilKu8OXN1vudRQz8b3syQSOicY4g9pIOttcDoj5Eeq6/9n7mn+G1//p/9VGesoTw7F6o4vVUp4c16ojVFJX9n7mn+G1//AKf/AFT+z9zT/Da//wBP/qse26f/ACR9UPaqP716ojVFJX9n7mn+G2Qf0/8AqtNybFchw6+GzZPaKm13ARtlNNUgNeGu+qSN9trevUVWPlhNN+5o2hfXN4hJN+Zh0RF2OoREQBERAEREAREQBERAWr8LfINVesVvHCFVkFXZqmthkqLBdKeUskpZ/rPjafkSOvXv/eD7QUU5Dyvzvi+UV+PXrkPJ6a4UM76eeJ1c/wCFzTo6+YPqD7ggqNrTdK6yXykvFsqX01bRzNngmYdGN7TtpH5hW4ym045zGzjzn2koIJGNulFbMvtzG9QaRMxnW5vu3bg372Pj+RVHfTVpdQ7JwThZ7ltL/wBfXzKi6qvT3OyUU4z93SX+/qdPizDfFByPaWXyu5RyHGrNKwup6muqJHy1HyLIgQej/ESN+21GXIecc/ca8gV2I3/kvIHVdL0ubLBXvMc0bh1Mkb76I9j3HcH0VrvEPzxdeGH2ihtOOUdxmudPO5k9TM5jad0bmNHwNHxD4vTY9AqIcgch5RyZln+0WW1cNRWiJsDDDA2FjI2kkNDWj5uPc7Pf1UTg/wB/rJPUW1QVTWyws9f3nJG4ardTL76yuKrfTZZ/fmbbjHOPMMubWeJ3IGRVgdXQN+jS1jnNm3I0dBB7EH01969OnfXdr5leOlLU1FDXQ1tLPJBUQvbLFLG7pcxzTsOafYggHa9AeEfEfiN14is9NnuXwQ5NHKaGZs/XJNVHq+CUhjT2LXAFx92kkqH9qOGSlCFunh02aS3377eRG4/oHKMZ0x6dcIsSfRYTw61Nqu/K/Md9t7GmQ3yktkkuu7vo1GxhH5PdIs139Nd/TS13iTMcGxy5cwZTUXW322xUN4p/p1e6QNiNQ2jj87R+0/q00gdy7ehsqv8Ash/yp7f0/miF9m1/ES27fmif7Xd6C80stRb52ythnlpZQPWOWN5Y9hHsQ5p/yPoV3j3CpZ4N+RMp5H8RHLmRUn0mPCbhV/rCGmlZ8MVS+Tpj072eYY/jA9dN36Ddq855GwnjWzU12znIqOyUVTUClhnqurpfIWud09gdfC1x7/JfRT2hR/x1XTlPjzl62ZFiWSZJa8bu1Cxsj6SocymbWMc8OYNdmuMYY7XbfxEb0dVvoM78TN0ssV4tl75ErbdMXNjrKZlRLC8tOiA9rSDo9vVTj49uYMXz6pwyw4PlNvvdtpop6+qkttZ50YleWsjD2j4Q5rWvI38Q6z2G++/8VeN3hrAPDhimNVFiv8d1tlC2imttBTtczrYDuXzXvaCHu+I+pBcdjtsx3pKG8uC9Ecnp6nu4L0RTar5q5uoK2SjruQsrpqiJ3TJDNVSMew/ItOiD+K4P27cx/wAS8m/rnK03jHs9l5Z8POD+JbFbaYDURMpLk3sXsjeSGCRwHcxytfH1e/WPbSqNxlgF15L5NtmI2oOa6qk3PP07FPC3u+Q/gPQe5IHuuVmn01cXOcIpLd7I0nTRCLnKKwvciyfCGc53auOMg5s5OzW/3DHbdE6ltlsqaxzm3CqPw60fUAkNH3lx+wVVTKclu2X5jcslvlQZ7hcJ3TzP9tn0aB7NA0APYAKY/Enntqrr1buKsLLYsSxFv0SNsTttqKlo6XyEj63T3bv3JeftKBVF4bp0ubUuPK59F0xHsvPu/f5HDQULe9xw5dF4Lt+rCIitSxCIiAIiIAiIgCIiAIiIAp18L/KLcH5UZjt4Ikx7Inx0dTE9vU2Obeopen/iPSfudv2CgpZCw3D9U5VbLpvX0SriqN/LoeHf9lH1enjqKZVSWzRw1NMbqpVy7noZ4quNH59wrNdaFpN2x3zLhC3/APWLp/vmfj0tDh97Ne6rpxR4RMkzzFafJslvQxu31cYlo4RT+fUTMPcSFpc0MaR3GzsjvoDW78tkpLlQ+Yzy6ikqY+obAc2RjxsdvcEH/NcrWsYwMaGta0aDQNABfM9Lx7U6TTPTVbb9fD3ep4TT8Xv01Dor8evgR9x3wtx/xpZI6SxWOnmrOgCe51kbZamc+5LiPhH+FugP81udFY7Lba2Wst1nt9HUzHcs9NTMifJ/xOaASuC6ZPj9lvVqtF1u1NSV92mMFBTSO0+oeGlxDR8tD19NkD1ICyyrLr75vntk3zePcgW22zfPY3v8yCPEBk2YV+S4nwrx1VOo8gy+ZzJaxji11PTA6cQ4d2g6e5xHfpjIHqps4/8ACXw7hWF0NkuGPsyqWAmZ899JqY3zOAD5GU7iYo969m71rZOtqGcekkuf6VyzRNiZK21YtIS4dzF1RvOz8juUD8HD5q7a+n/Z/TRo0Vbit5LL+J7vg9EatLDC3e7OhaLJZsftrbdYrTQ2yjaS5tPRU7IIwT6kNaAF0sqw3FM5sX6lzDHbbfLf1iQU1wp2zMa8AgOAcOztE9x37lZxFdFoQpffCT4fL7YZ7Y/ja1W/zW9Laq2h1PPEfZzXtPqPvBHzBCpXmf6Pnl215TVxYbWWa/WfqLqWomqxSzlvs2RjhoO9tgkH17egtd4qfEtffD7Ni0VmxWiu4vH0h0stZM+NrBEYx0t6B9Y+ZvZ9NehWrYB+kG4kyChbHnFDdMQrmt+MmJ1dTOP+F8Q6/wDmYPxKwDP8RcO3yp/R3T8OZpaJrbeJaa5UclNU6PlSuqJZIXtcNhzdmN4cCQqmUUEnhn8MlRc6xn0XkjMmup4I3DUtuph6nXsRvf8AxuYPsFegmL8/cP5pQXKuxnOrfW0tsh8+tnLJYmU7NOPU9z2NA7NcfyK8pvEdyLDyZ4jcjyC23B1ZZWVDqW1u6S1v0Zh+EtBAIDndT+/f4u6g6qj2lxr5lyp5kvHul5d2Rb6vaGoZ/CnuvoiKXOLnlziST3JJ2viIppMCIiAIiIAiIgCIiAIiIAiIgCe6LvUFBBWSET3ahoG631VPmHf/ACMcVhvBhvBNOD+LDk3DrBZsd1bLlard0RAVNOTUPgaf935gd7N+Fp1sdvXSlbxGcocoWGKwZvx7m9VFhGSUbHU30eCHdPMG7cwvLC4Ejv67BDx9lVvtuG8fyjd15ftVH8IOoLRXTnfy/wB20KcLFlHBtB4c7zxNfOV6m+UlS81NtnfYKiA26fXUC3u7bevvrt2c8faXntZpNPC6F9dOXn8S5G8p9+mMp7+pSanT0xtjbXXl53XK90+/TGUVwnzPKazNYMtr79X1l6gmZURV1VMZZGvY7qb3d7Aj09F6S8Z8yWfPOCZeRa+L9XMt8cv61i3sQyRM65C0+7S0hzffvr2XmRTUE1XP5cI6yT26R6qebTyJbsV8Gl+4uZQ3KPI7rWPkdJ5GoDC50W9v3vfRGRrXus8c4dXq4VwivxJpeSfX4GeLaKGojCMVumvgu5bzwW4y7J5sv8RN8p3NuuVV81LQsd3FPRRvALWn73tDPwhHzKlPFOeLXlfi8y3h+gfC+KxWyKUTD1lqmyaqWg+4YJYW6/ea9QFw14u+MePeDMYweHEMxnfaaBkNRNBSwdD5vrSubuXei9zj3+agThDkGDBfFpduWr5Y7tVUFe64SfR6JjXzNdUSFzd9TgO2+/dXcbaq4qCaSRaKdcEop7I9Xd/cvqqzL46OPIRuTCM4b+NNB/7V0Kn9IFxXTHonw/NmEjtump//AHLeN8JdGbKyMujIy/SQ5dY6ifDMJp5mTXekdPcahjSCYIpGtYwO+RcWuOvk3fuFQ6jpKmvuEFFRwST1M8jYoooxtz3uOmtA+ZJAUj825TNyjznk/IdLTVkdDc6vrpm1LA2RkLWNZG1wBIBDWj0JXzg/MMJ485Siy7NbXc7l9BjLqCnoWRu6Zz2Ej+tzfqjZGt/EQfZaXWuNcpQXM12XdmLLHGDlBZa7EqcvVlPwp4e7RwZZqhpv93YLlktREe/xa1FsexLQNfux7+2qvE7Oyp3zzLfD5nuYXHKK39qFLdK+XzZX/wDw54wfTQa5wIAAAA6uwAUXXeiwJoe+wZBf5exLY7ha4oz9w6mTu/M6/JQuGxddWJxfM922urf7wvcRdCvu4YmnzPd5XdmsovpADiAdj5r4rMsAiIgCIiAIiIAiIgCIiAIiIAiIgG19DXH0BX2NvU7SmXirg6u5Jxm+X/8A2jslhtlm8kVVVdpXxsHmlwbotY73aR+YWlligss0nNQ6mR8LNHBP4kcPbUQskb+sovhe0EHv8ld3nji7GuX5brT4zRU8WYY29sc1JE1rXVdO4BwIA1sgu7fmPcKpliwmTiTNbBlOJ57huW3aC4xNprXbJ5ppHvJ+HbXMZ8O9Dsd7IUxXuzcu3Hma6ZJZ88xG255IwmXH7Vci2oBawB0TQ4Fjnab3b1nuFTX2czaXRv8AePeVl0nJ7dyeeHcEw3jO2ycdxU1FXZM+3uuN3m6Gv8o9gyLZHoOo/wCZ91i+HY7ZZPDBNXtrrVZy26TD6fW0YqGM28di317+ihTiG4Z/YaGt5YueZYnSPvj6i2Pfk88wfJI1zS8joae/p6n8lzP5Vz3g/FqLDq+x4rkVlubn3CirwDVwVbXO7lrgQDojWiAQuCseVnsn88Y8H8TjzPPwfzxg37kXNKKqw2W3s5FxC8NqZ4YZKCksvkyyMMjdlshPw61v8Ao18bmMRVHLFkqKSgjijda2AGKMNDtSP+Q7+qyXN+cZtjnHVHR37j7BaOLIKbTKm2UZE9G8Bjywu38EoD2nXfsVn8I5Bz65cUWas5Jo+O32p7Om1VOYSeXNUNb8PUwNBLmjWuogb+ZWIylFNt+Hi+mfFt9wnJZ38PH83nua1drHRW/9F0wVFFDHO65bZI6MB7v70nsdb9j/ACVBq9nTWOAHYFXg5orObuTM1s/FEtkttNSyxCsttHZS0UU0OjqcS7ILA3fxEgN79gVEl18LuQyWyvqMby/EMnr6GF09Ta7NchNUsY0bcWsLR169+klWGmuUXv5EzT2KPUrei7ldSuppnMe0gtOiF01Zp5WUT087hERZMhERAEREAREQBERAEREAREQHLBTzVM4hgYXvPoNgf9Vm6bB8qrCBS2Wom36dBaf+619PyH8liXN/SatS7GUuVluWP3+S03ikdS1kXSXwvIJaHNDh6EjuCCreeGia3R+GrlB9yx6fIKZrrb5ltp5nwvm/vn605gLho9+w9lTBp07a3jC+Us3wNlSMRyi6Wb6T0+d9BqXw+Z071vpI3rZ/mVG1FUpxx3OVtblHHcna9/RLhlGOx4FxhX4ZdxcohDcK+5TSROkJAjaXTMayP4tHqJUv2+3RcjcrOxDk3hm4WXKKmdzKrI7E6anDX991D43AxuZv4i4EA77KqlZzdkWX2n9UciZ1nNxofMEphirGTx9bfqnolOtjZ77W+27k/DrtjYsFy8RHKVstxZ5RpK6gMkXSPsnypn7H3aVbbVKv+ZN+Sz9EyDZFw6pv4Z+hLFd+zey+FOxUecT32roKfJLlDTTWR8LTIW9ILneZ20QARr5rE4lkeL8u8s4nYLZaZ7XgWEUc9wn+nSiaZ0DHedK+VzQBtzg1oA9NqGedMOyDjzHscpbfmFdkeD3GM11tqHfDEyZ4BfpgJaC5nQ4Eeo38ioktOZX+yUtfS2m7VdFDcIfo9ZHBIWNqI9g9DwPrN2AdH5LfTUxvrVkHlP8AL59jaiuN0FODyv0L43u4Yby3xvntls2ay5De/pL8qo6aW2vpPJ8sdM0bC5x6h5Rb2GvqLR+ecZyTNLXgmW4dbq262CTH6ShhdQROlFNNG0tkhcGA9Lurv39VU/HsyyOw3yOux25V1FcCHRMlonubIesdJaC3v8QOte+1b7BJ7B4bZLZVchcqXehuN0t5nrcXooHvaQ8EFvUx22uGi0SdiHA67Da53xVEoxl1fTCbe3fv4/Q0tSpai+r83+py8RYhlmHZPfcJyivipcoyPDKiGzUU1SDNTOcQ5tO5p/3T3ta7TPvWtcAYVmtg8Q1uyK8Wm42a02KWSqutdXQvgip4WMd1tc5wA7jtr32ogynKONZcknvVuzHkC6XF8hlFTLSU8B6vUHrdK55IOu+t9lgMo5nz/KbZ+qbpmuSXG1jXTS3GvfMO3psb6T/JdqqZSxJLHnsdK65S3xjzMDntdQ3HObvW26MR0s9XLLC0DXSwvJA/kQuKfj3MqenhnlsU7Ypo2yxv62EOa4bB+t8iFrs0zpXkk+q4vyH8lZRhKMUosnKLSSTMjW2K626Lza2kdCwHWy5p/wChWOT8h/JF1We5us9wiIhkIiIAiIgCIiAIiIAiIgCIiAIiIBslfQSDtfEQFpODLtQcwcJ3nw/ZRVMbXwxurscqpf8A6nt27oB/wkk6/cfIPYKtF2tdfZL7WWe6Ur6Wto5n088LxoxvadOH8wuxjWQ3XE8ut2R2SpNPcKCdtRBIPZwPofmCNgj3BKsxy/x7+26HEOXeNLeHyZNJFbbtSsG/olWPh65NegABa53yax32lUOS0OobltXZv5S7/wDZfPzKzK0l7ztCfyl/v6mq+GjCLVFWXXmbNm+VjGJMM8ZeO1RVgbY1u/Ut206/fdGPmol5Czm78h8j3TL7u8ieul6mxA7EEY7Mjb9zWgD7+591M/iNye04hjVl8P2Fz7tVhY2W7zs7GqrCOrTtepBcXkfvOA+wq3rpoYu6T1k1/NtFeEe3r1fwN9HF2yepn36e6P8AvqCSfUoiKzLAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIi2fjvC67kLk+y4db3dEtxqRG+Y+kEQ+KWV2+waxjXuJPbTUBrCKcLzwHDQ+LCycWQ32Wnst+kp5rbd6prHvfTTNLh2Yeh0oc18WgdF7dbWu8n8eWrF6OxXHH7LnluiuklRTihyu3Mp53SROa3cRYfjB6wCOgdLhrbvVARipm4Q58unEFqyO2sp31lNcKV0lHFv4YK0DTJCD9gjs4e/S35L9c2cDVHEmN41dW1s1aKyJ1JdQ4sLaK4sY2SSEFhOm9L9Dq04mOTt2WwctcA4zhOCZBebJU5ZTz4/W2+kmkvtNGylugq4i/qpHtAJLC34mnfwkHYXHUaevUQddqzFnK6mF8OSxZRX+uraq5XKor66okqKqokdNNNIduke47c4n5kklddTxnXDGIYl4ccdzanuF8qb3drbRV7on6FPD57j1DQh+qA3QPm72R2W24F4VLFmFs48vc+VV1Lar1Q+ffS1kZlo5ppHR0ccII+ITPaWje9eW9dsY2Oi2KtIt0teG0VfwvlmZPqqllVZbrbqCGFoHlyNqRUlxcdb2Po7da/eK3W+cBV1n8LFt5SdU1DrnK+KrrbY4M1T0E7nMp5tA9YJc1hJIDemeLXqUMkLIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiALnpa2soZXy0VVPTPfG6JzoZCwuY4dLmkg9wQSCPQgrgRAdmS418zKVktbUSNpG9FO10jiIG9Rdpg38I6iToa7kldm4ZBfrtdYrndL3ca6tiDRHVVNS+WVgadtAe4kjR7jR7LGogO5NdrpUwTwVFxq5Yqif6VNHJM5zZZe48xwJ05/xO+I9+57912LpkuRXymgp71frpcYqftDHWVckzYu2vhDiQ38li0QGYmyvKKjHW2CfI7vLaWBobQPrJXQNDTtoEZd0jR9O3ZcUOR5DTMhZT325xNh8vymx1UjRH5Zc5nTo9ukvcW69C4ka2VjEQHO2trG0U1GyqnbTTvbJLCHkMkc3fSXN9CR1O0T6bPzXO+9XiR07pLtXPM8DaWYuqHkyRN6emN3f4mDoZpp7DpHbsuiiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgP//Z"
+          alt="Logo Academia Meu Espaço"
+          class="brand-logo"
+          onclick="contarToqueLogo()"
+        />
+      </div>
+      <h1 class="brand-title">Academia Meu Espaço</h1>
+      <p class="brand-sub">Portal do Aluno • Fichas &amp; Evolução</p>
+
+      <div class="input-group">
+        <label for="inputMatricula">Código da Carteirinha</label>
+        <input
+          type="text"
+          id="inputMatricula"
+          class="code-input"
+          placeholder="Ex: 162"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter') fazerLoginAluno()"
+        />
+      </div>
+
+      <button id="btnLoginAluno" class="btn" onclick="fazerLoginAluno()">
+        Acessar Minha Ficha
+      </button>
+
+      <div id="erroLoginAluno" class="alert-box hidden"></div>
+
+      <p class="helper-note">
+        Informe o número da sua carteirinha para visualizar seus treinos e sua evolução física.
+      </p>
+    </div>
+  </section>
+
+  <!-- TELA 2: LOGIN RESTRITO DA EQUIPE -->
+  <section id="viewLoginAdmin" class="login-wrapper hidden">
+    <div class="login-card">
+      <div class="brand-logo-wrap">
+        <img
+          src="data:image/jpeg;base64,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"
+          alt="Logo Academia Meu Espaço"
+          class="brand-logo"
+        />
+      </div>
+      <h1 class="brand-title">Acesso da Equipe</h1>
+      <p class="brand-sub">Professores &amp; Administração • Academia Meu Espaço</p>
+
+      <div class="input-group">
+        <label for="inputAdminEmail">Matrícula ou E-mail</label>
+        <input type="text" id="inputAdminEmail" placeholder="Ex: PROF01 ou seu e-mail" />
+      </div>
+
+      <div class="input-group">
+        <label for="inputAdminSenha">Senha</label>
+        <input
+          type="password"
+          id="inputAdminSenha"
+          placeholder="••••••••"
+          onkeydown="if(event.key==='Enter') fazerLoginAdmin()"
+        />
+      </div>
+
+      <button id="btnLoginAdmin" class="btn" onclick="fazerLoginAdmin()">
+        Entrar no Painel
+      </button>
+
+      <button class="btn btn-secondary" style="margin-top: 10px;" onclick="voltarParaAluno()">
+        ← Voltar para Login do Aluno
+      </button>
+
+      <div id="erroLoginAdmin" class="alert-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- TELA 3: PORTAL DO ALUNO -->
+  <section id="viewPortalAluno" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="user-chip">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="Academia Meu Espaço"
+            class="topbar-logo"
+          />
+          <div class="user-meta">
+            <h2 id="adminHeaderNome">Painel da Equipe</h2>
+            <p id="adminHeaderPerfil">Gestão de Alunos e Fichas</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items:center;">
+          <button id="btnNotifEquipe" class="notif-btn" onclick="abrirModalNotificacoesEquipe()" title="Notificações e Envio de Avisos">
+            <span>🔔</span>
+            <span id="badgeNotifEquipe" class="notif-badge hidden">0</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="sairAdmin()">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="nav-tabs" id="adminTabs">
+        <button class="nav-tab active" onclick="mudarAbaAdmin('alunos', this)">👥 Alunos</button>
+        <button class="nav-tab" onclick="mudarAbaAdmin('novoAluno', this)">➕ Novo Aluno</button>
+        <button class="nav-tab" onclick="mudarAbaAdmin('treinosAdmin', this)">🏋️ Montar Treino</button>
+        <button class="nav-tab" onclick="mudarAbaAdmin('avaliacaoAdmin', this)">📏 Avaliação</button>
+        <button class="nav-tab" onclick="mudarAbaAdmin('historicoAdmin', this)">📊 Frequência</button>
+        <button class="nav-tab hidden" id="tabEquipeAdmin" onclick="mudarAbaAdmin('equipeAdmin', this)">🔐 Equipe</button>
+      </div>
+
+      <!-- ADMIN: LISTA DE ALUNOS -->
+      <div id="abaAdminAlunos">
+        <div class="card">
+          <div class="form-grid-2">
+            <input type="text" id="buscaAlunoAdmin" placeholder="🔍 Buscar aluno por nome ou carteirinha..." oninput="renderizarListaAlunosAdmin()" />
+            <select id="filtroProfAdmin" onchange="renderizarListaAlunosAdmin()">
+              <option value="TODOS">Todos os Professores</option>
+            </select>
+          </div>
+          <div id="listaAlunosAdmin" style="margin-top: 14px;"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN: NOVO ALUNO -->
+      <div id="abaAdminNovoAluno" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom: 14px;">Cadastrar Novo Aluno</h3>
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label>Nome Completo *</label>
+              <input type="text" id="cadNome" placeholder="Ex: João Silva" />
+            </div>
+            <div class="input-group">
+              <label>Código da Carteirinha *</label>
+              <input type="text" id="cadMatricula" placeholder="Ex: 205" />
+            </div>
+            <div class="input-group">
+              <label>Sexo (Define a Caixa)</label>
+              <select id="cadSexo">
+                <option value="Masculino">Masculino (Caixa Masculina)</option>
+                <option value="Feminino">Feminino (Caixa Feminina)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Idade</label>
+              <input type="number" id="cadIdade" placeholder="Ex: 28" />
+            </div>
+            <div class="input-group">
+              <label>Nível</label>
+              <select id="cadNivel">
+                <option value="NI - Básico">NI - Básico</option>
+                <option value="NII - Intermediário">NII - Intermediário</option>
+                <option value="NIII - Avançado">NIII - Avançado</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Professor Responsável</label>
+              <select id="cadProfessor"></select>
+            </div>
+            <div class="input-group">
+              <label>Objetivo</label>
+              <input type="text" id="cadObjetivo" placeholder="Ex: Hipertrofia / Emagrecimento" />
+            </div>
+            <div class="input-group">
+              <label>Frequência Semanal</label>
+              <input type="text" id="cadFrequencia" placeholder="Ex: 4x" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Aquecimento / Mobilidade</label>
+            <input type="text" id="cadAquecimento" placeholder="Ex: 5 min esteira + mobilidade de ombro" />
+          </div>
+          <button id="btnSalvarNovoAluno" class="btn" onclick="salvarNovoAlunoAdmin()">Cadastrar Aluno</button>
+          <div id="msgCadAluno" class="alert-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN: MONTAR TREINO -->
+      <div id="abaAdminTreinos" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Montar / Atualizar Ficha de Treino</h3>
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label>Selecionar Aluno</label>
+              <select id="selAlunoTreino" onchange="carregarTreinosDoAlunoAdmin()"></select>
+            </div>
+            <div class="input-group">
+              <label>Divisão</label>
+              <select id="selDivisaoTreino">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Título do Treino</label>
+              <input type="text" id="inpTituloTreino" placeholder="Ex: Peito e Tríceps" />
+            </div>
+            <div class="input-group">
+              <label>Duração Estimada</label>
+              <input type="text" id="inpDuracaoTreino" value="50 min" />
+            </div>
+          </div>
+
+          <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px; text-transform:uppercase;">
+            Modelos Prontos (Clique para preencher)
+          </label>
+          <div class="preset-bar">
+            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('peito_triceps')">Peito + Tríceps</button>
+            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('costas_biceps')">Costas + Bíceps</button>
+            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('pernas')">Pernas Completo</button>
+            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('ombros_abs')">Ombros + Abdômen</button>
+            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('fullbody')">Full Body</button>
+          </div>
+
+          <div id="builderExercicios"></div>
+
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adicionarLinhaExercicio()">+ Exercício</button>
+            <button type="button" id="btnSalvarTreinoAdmin" class="btn" style="flex:1;" onclick="salvarTreinoAdmin()">Salvar Divisão de Treino</button>
+          </div>
+          <div id="msgTreinoAdmin" class="alert-box hidden"></div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-bottom: 10px;">Divisões Atuais do Aluno</h4>
+          <div id="listaTreinosAtuaisAdmin"><p style="color:var(--text-secondary); font-size:0.86rem;">Selecione um aluno acima.</p></div>
+        </div>
+      </div>
+
+      <!-- ADMIN: AVALIAÇÃO FÍSICA -->
+      <div id="abaAdminAvaliacao" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom: 14px;">Nova Avaliação Física</h3>
+          <div class="input-group">
+            <label>Selecionar Aluno</label>
+            <select id="selAlunoAvaliacao"></select>
+          </div>
+          <div class="form-grid-2">
+            <div class="input-group"><label>Peso Atual (kg)</label><input type="text" id="avPeso" placeholder="Ex: 76.5" /></div>
+            <div class="input-group"><label>Altura (cm)</label><input type="text" id="avAltura" placeholder="Ex: 175" /></div>
+            <div class="input-group"><label>% Gordura</label><input type="text" id="avGordura" placeholder="Ex: 14.5" /></div>
+            <div class="input-group"><label>Tórax (cm)</label><input type="text" id="avTorax" /></div>
+            <div class="input-group"><label>Cintura (cm)</label><input type="text" id="avCintura" /></div>
+            <div class="input-group"><label>Abdômen (cm)</label><input type="text" id="avAbdomen" /></div>
+            <div class="input-group"><label>Quadril (cm)</label><input type="text" id="avQuadril" /></div>
+            <div class="input-group"><label>Braço Dir. (cm)</label><input type="text" id="avBracoD" /></div>
+            <div class="input-group"><label>Braço Esq. (cm)</label><input type="text" id="avBracoE" /></div>
+            <div class="input-group"><label>Coxa Dir. (cm)</label><input type="text" id="avCoxaD" /></div>
+            <div class="input-group"><label>Coxa Esq. (cm)</label><input type="text" id="avCoxaE" /></div>
+            <div class="input-group"><label>Panturrilha Dir. (cm)</label><input type="text" id="avPantD" /></div>
+            <div class="input-group"><label>Panturrilha Esq. (cm)</label><input type="text" id="avPantE" /></div>
+          </div>
+          <div class="input-group">
+            <label>Observações da Avaliação</label>
+            <textarea id="avObs" rows="2" placeholder="Anotações sobre postura, evolução, metas..."></textarea>
+          </div>
+          <button id="btnSalvarAvaliacao" class="btn" onclick="salvarAvaliacaoAdmin()">Salvar Avaliação</button>
+          <div id="msgAvaliacaoAdmin" class="alert-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN: HISTÓRICO E FREQUÊNCIA -->
+      <div id="abaAdminHistorico" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">🏆 Top 3 Alunos Mais Frequentes</h3>
+          <div id="listaTop3Admin" class="top3-grid"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Últimos Treinos Concluídos</h3>
+          <div id="listaHistoricoAdmin"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN: GESTÃO DA EQUIPE E PERMISSÕES -->
+      <div id="abaAdminEquipe" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom: 6px;">Cadastrar / Editar Membro da Equipe</h3>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Defina matrícula, senha e nível de permissão. Professores acessam o painel para montar fichas e avaliações.
+          </p>
+          <input type="hidden" id="eqCodigoOriginal" />
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label>Nome do Professor / Admin *</label>
+              <input type="text" id="eqNome" placeholder="Ex: Carlos Mendes" />
+            </div>
+            <div class="input-group">
+              <label>Matrícula / Código de Acesso *</label>
+              <input type="text" id="eqCodigo" placeholder="Ex: PROF04 (ou deixe vazio)" />
+            </div>
+            <div class="input-group">
+              <label>Senha de Acesso *</label>
+              <input type="text" id="eqSenha" placeholder="Ex: 1234" />
+            </div>
+            <div class="input-group">
+              <label>Nível de Permissão</label>
+              <select id="eqNivel">
+                <option value="Professor">Professor (Monta Treinos e Avaliações)</option>
+                <option value="Admin">Administrador (Acesso Total + Equipe)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Status</label>
+              <select id="eqStatus">
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo (Bloqueado)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnSalvarEquipe" class="btn" style="flex:1;" onclick="salvarMembroEquipeAdmin()">Salvar Membro da Equipe</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="limparFormEquipe()">Limpar</button>
+          </div>
+          <div id="msgEquipeAdmin" class="alert-box hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Membros da Equipe Cadastrados</h3>
+            <button class="btn btn-secondary btn-sm" onclick="recarregarEquipeAdmin()">Atualizar Lista</button>
+          </div>
+          <div id="listaEquipeAdmin"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- MODAL DE NOTIFICAÇÕES DO ALUNO -->
+  <div id="modalNotifAluno" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalNotifAluno()">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:8px;">
+        <div>
+          <h3>🔔 Notificações</h3>
+          <p style="font-size:0.78rem; color:var(--text-secondary);">Clique em um aviso para marcar como lido e removê-lo.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="fecharModalNotifAluno()">✕</button>
+      </div>
+      <div id="listaNotifAluno" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE NOTIFICAÇÕES DA EQUIPE (ADMIN E PROFESSOR) -->
+  <div id="modalNotifEquipe" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalNotifEquipe()">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="card-header" style="margin-bottom:10px;">
+        <div>
+          <h3>🔔 Central de Avisos da Equipe</h3>
+          <p style="font-size:0.78rem; color:var(--text-secondary);">Alertas de fichas vencendo e envio de mensagens aos alunos.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="fecharModalNotifEquipe()">✕</button>
+      </div>
+
+      <div class="nav-tabs" style="margin-bottom:14px;">
+        <button class="nav-tab active" id="tabEqNotifRecebidas" onclick="mudarSubAbaNotifEquipe('recebidas', this)">
+          📥 Recebidas
+        </button>
+        <button class="nav-tab" id="tabEqNotifEnviar" onclick="mudarSubAbaNotifEquipe('enviar', this)">
+          ✉️ Enviar Aviso
+        </button>
+        <button class="nav-tab" id="tabEqNotifEnviados" onclick="mudarSubAbaNotifEquipe('enviados', this)">
+          📤 Enviados
+        </button>
+      </div>
+
+      <!-- SUB-ABA: RECEBIDAS (VENCIMENTOS) -->
+      <div id="subEqNotifRecebidas">
+        <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">
+          Clique sobre um alerta para dispensá-lo da lista ou abra diretamente a ficha do aluno.
+        </p>
+        <div id="listaAlertasEquipeModal"></div>
+      </div>
+
+      <!-- SUB-ABA: ENVIAR AVISO -->
+      <div id="subEqNotifEnviar" class="hidden">
+        <div class="input-group">
+          <label>Destinatário</label>
+          <select id="notifDestinoTipo" onchange="atualizarCampoDestinoNotif()">
+            <option value="GERAL">📢 Todos os Alunos (Geral)</option>
+            <option value="PROF_ALUNOS">🏋️ Meus Alunos (Turma do Professor)</option>
+            <option value="INDIVIDUAL">👤 Aluno Específico</option>
+          </select>
+        </div>
+
+        <div id="wrapNotifDestinoEspecifico" class="input-group hidden">
+          <label id="lblNotifDestinoEspecifico">Selecionar Aluno</label>
+          <select id="notifDestinoId"></select>
+        </div>
+
+        <div class="input-group">
+          <label>Título do Aviso *</label>
+          <input type="text" id="notifTituloInput" placeholder="Ex: Funcionamento no feriado / Lembrete de treino" />
+        </div>
+
+        <div class="input-group">
+          <label>Mensagem *</label>
+          <textarea id="notifMensagemInput" rows="3" placeholder="Escreva o comunicado para o(s) aluno(s)..."></textarea>
+        </div>
+
+        <button id="btnEnviarNotificacao" class="btn" onclick="enviarNotificacaoEquipe()">
+          Enviar Notificação
+        </button>
+        <div id="msgEnvioNotif" class="alert-box hidden"></div>
+      </div>
+
+      <!-- SUB-ABA: ENVIADOS -->
+      <div id="subEqNotifEnviados" class="hidden">
+        <div id="listaNotifEnviadasEquipe"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR ALUNO (ADMIN / PROFESSOR) -->
+  <div id="modalEditarAluno" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3>Editar Cadastro do Aluno</h3>
+        <button class="btn btn-secondary btn-sm" onclick="fecharModalEditarAluno()">✕</button>
+      </div>
+
+      <input type="hidden" id="editIdOriginal" />
+      <input type="hidden" id="editMatriculaOriginal" />
+
+      <div class="form-grid-2">
+        <div class="input-group">
+          <label>Nome Completo *</label>
+          <input type="text" id="editNome" />
+        </div>
+        <div class="input-group">
+          <label>Código da Carteirinha *</label>
+          <input type="text" id="editMatricula" />
+        </div>
+        <div class="input-group">
+          <label>Status</label>
+          <select id="editStatus">
+            <option value="Ativo">Ativo</option>
+            <option value="Inativo">Inativo</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Nível</label>
+          <select id="editNivel">
+            <option value="NI - Básico">NI - Básico</option>
+            <option value="NII - Intermediário">NII - Intermediário</option>
+            <option value="NIII - Avançado">NIII - Avançado</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Professor Responsável</label>
+          <select id="editProfessor"></select>
+        </div>
+        <div class="input-group">
+          <label>Frequência Semanal</label>
+          <input type="text" id="editFrequencia" placeholder="Ex: 5x" />
+        </div>
+        <div class="input-group">
+          <label>Idade</label>
+          <input type="number" id="editIdade" />
+        </div>
+        <div class="input-group">
+          <label>Sexo</label>
+          <select id="editSexo">
+            <option value="Masculino">Masculino</option>
+            <option value="Feminino">Feminino</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Objetivo</label>
+        <input type="text" id="editObjetivo" />
+      </div>
+
+      <div class="input-group">
+        <label>Aquecimento / Mobilidade</label>
+        <input type="text" id="editAquecimento" />
+      </div>
+
+      <div class="input-group" style="display:flex; align-items:center; gap:8px; background:var(--bg-elevated); padding:10px 12px; border-radius:10px; border:1px solid var(--border);">
+        <input type="checkbox" id="editRenovarFicha" style="width:18px; height:18px; accent-color:var(--accent);" />
+        <label for="editRenovarFicha" style="margin:0; text-transform:none; font-size:0.84rem; color:var(--text-primary); cursor:pointer;">
+          🔄 Renovar data da ficha para hoje (reinicia contagem de 30 dias)
+        </label>
+      </div>
+
+      <button id="btnSalvarEdicaoAluno" class="btn" onclick="salvarEdicaoAlunoAdmin()">Salvar Alterações</button>
+      <div id="msgEditarAluno" class="alert-box hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxVIbHt2XSD6ULSJERw9KbHpjpLeCnkxN8scwOlY5KkO4AiOHY4AoIoWaKO2KjtHA2RSw/exec';
+    const WHATSAPP_PADRAO = '5531986986053';
+
+    let estadoAluno = null;
+    let divisaoAtual = 'A';
+    let estadoAdmin = null;
+
+    let timerSegundos = 60;
+    let timerInterval = null;
+    let timerPausado = false;
+
+    let toquesLogo = 0;
+    let timerToques = null;
+
+    const MODELOS_TREINO = {
+      peito_triceps: [
+        { nome: 'Supino Reto com Barra', sr: '4x10-12', carga: '', desc: '60s' },
+        { nome: 'Supino Inclinado com Halteres', sr: '4x10-12', carga: '', desc: '60s' },
+        { nome: 'Crucifixo Máquina / Peck Deck', sr: '3x12-15', carga: '', desc: '45s' },
+        { nome: 'Cross Over Polia Alta', sr: '3x12', carga: '', desc: '45s' },
+        { nome: 'Tríceps Pulley Corda', sr: '4x12', carga: '', desc: '45s' },
+        { nome: 'Tríceps Testa com Barra W', sr: '3x10-12', carga: '', desc: '60s' }
+      ],
+      costas_biceps: [
+        { nome: 'Puxada Frontal Aberta', sr: '4x10-12', carga: '', desc: '60s' },
+        { nome: 'Remada Curvada / Baixa Triângulo', sr: '4x10-12', carga: '', desc: '60s' },
+        { nome: 'Remada Unilateral (Serrote)', sr: '3x12', carga: '', desc: '45s' },
+        { nome: 'Pulldown na Polia', sr: '3x12-15', carga: '', desc: '45s' },
+        { nome: 'Rosca Direta com Barra', sr: '4x10-12', carga: '', desc: '60s' },
+        { nome: 'Rosca Martelo Alternada', sr: '3x12', carga: '', desc: '45s' }
+      ],
+      pernas: [
+        { nome: 'Agachamento Livre / Guiado', sr: '4x10', carga: '', desc: '90s' },
+        { nome: 'Leg Press 45°', sr: '4x12', carga: '', desc: '75s' },
+        { nome: 'Cadeira Extensora', sr: '4x12-15', carga: '', desc: '45s' },
+        { nome: 'Mesa Flexora', sr: '4x12', carga: '', desc: '60s' },
+        { nome: 'Cadeira Abdutora', sr: '3x15', carga: '', desc: '45s' },
+        { nome: 'Panturrilha em Pé / Sentado', sr: '4x15-20', carga: '', desc: '45s' }
+      ],
+      ombros_abs: [
+        { nome: 'Desenvolvimento com Halteres', sr: '4x10-12', carga: '', desc: '60s' },
+        { nome: 'Elevação Lateral', sr: '4x12-15', carga: '', desc: '45s' },
+        { nome: 'Elevação Frontal', sr: '3x12', carga: '', desc: '45s' },
+        { nome: 'Crucifixo Inverso', sr: '3x12-15', carga: '', desc: '45s' },
+        { nome: 'Abdominal Supra no Solo', sr: '4x15-20', carga: '', desc: '40s' },
+        { nome: 'Prancha Isométrica', sr: '3x45s', carga: 'Peso Corporal', desc: '45s' }
+      ],
+      fullbody: [
+        { nome: 'Agachamento Globet', sr: '3x12', carga: '', desc: '60s' },
+        { nome: 'Supino Reto', sr: '3x12', carga: '', desc: '60s' },
+        { nome: 'Puxada Frontal', sr: '3x12', carga: '', desc: '60s' },
+        { nome: 'Desenvolvimento Halteres', sr: '3x12', carga: '', desc: '60s' },
+        { nome: 'Cadeira Flexora', sr: '3x12', carga: '', desc: '45s' },
+        { nome: 'Abdominal Infra', sr: '3x15', carga: '', desc: '45s' }
+      ]
+    };
+
+    function registrarManifestPWA() {
+      try {
+        const logoUrl = document.getElementById('logoPortal').src;
+        const manifest = {
+          name: 'Academia Meu Espaço',
+          short_name: 'Meu Espaço',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#0a0c0a',
+          theme_color: '#0a0c0a',
+          icons: [
+            { src: logoUrl, sizes: '192x192', type: 'image/jpeg' },
+            { src: logoUrl, sizes: '512x512', type: 'image/jpeg' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    function removerBannerNetlify() {
+      document.querySelectorAll('iframe[src*="netlify"], a[href*="netlify.com"]').forEach(el => {
+        const parent = el.closest('div[style*="fixed"]');
+        if (parent) parent.remove();
+        else el.remove();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      registrarManifestPWA();
+      removerBannerNetlify();
+      setTimeout(removerBannerNetlify, 1200);
+      setTimeout(removerBannerNetlify, 3500);
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('acesso') === 'equipe' || params.get('admin') === '1') {
+        abrirTelaAdmin();
+        return;
+      }
+
+      const adminSalvo = localStorage.getItem('meu_espaco_admin_auth');
+      if (adminSalvo) {
+        try {
+          const cred = JSON.parse(adminSalvo);
+          if (cred && cred.codigo && cred.senha) {
+            document.getElementById('inputAdminEmail').value = cred.codigo;
+            document.getElementById('inputAdminSenha').value = cred.senha;
+            abrirTelaAdmin();
+            fazerLoginAdmin(true);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const matSalva = localStorage.getItem('meu_espaco_matricula');
+      if (matSalva) {
+        document.getElementById('inputMatricula').value = matSalva;
+        fazerLoginAluno(true);
+      }
+    });
+
+    function contarToqueLogo() {
+      toquesLogo++;
+      clearTimeout(timerToques);
+      if (toquesLogo >= 4) {
+        toquesLogo = 0;
+        abrirTelaAdmin();
+        return;
+      }
+      timerToques = setTimeout(() => { toquesLogo = 0; }, 1500);
+    }
+
+    function abrirTelaAdmin() {
+      document.getElementById('viewLoginAluno').classList.add('hidden');
+      document.getElementById('viewPortalAluno').classList.add('hidden');
+      document.getElementById('viewLoginAdmin').classList.remove('hidden');
+    }
+
+    function voltarParaAluno() {
+      document.getElementById('viewLoginAdmin').classList.add('hidden');
+      document.getElementById('viewLoginAluno').classList.remove('hidden');
+    }
+
+    function sairPortal() {
+      localStorage.removeItem('meu_espaco_matricula');
+      estadoAluno = null;
+      fecharTimer();
+      document.getElementById('viewPortalAluno').classList.add('hidden');
+      document.getElementById('viewLoginAluno').classList.remove('hidden');
+    }
+
+    function sairAdmin() {
+      localStorage.removeItem('meu_espaco_admin_auth');
+      estadoAdmin = null;
+      document.getElementById('viewPainelAdmin').classList.add('hidden');
+      document.getElementById('viewLoginAluno').classList.remove('hidden');
+    }
+
+    async function apiGet(params) {
+      const url = new URL(API_URL);
+      Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+      const resp = await fetch(url.toString(), { method: 'GET' });
+      return resp.json();
+    }
+
+    async function apiPost(payload) {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return resp.json();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function construirLinkWhatsapp(numeroBruto, mensagem) {
+      const limpo = String(numeroBruto || WHATSAPP_PADRAO).replace(/\D/g, '');
+      const tel = limpo.startsWith('55') ? limpo : '55' + limpo;
+      return `https://wa.me/${tel}?text=${encodeURIComponent(mensagem)}`;
+    }
+
+    /* =========================================================
+       PORTAL DO ALUNO + NOTIFICAÇÕES (LEU -> SUMIU)
+    ========================================================= */
+    async function fazerLoginAluno(silencioso = false) {
+      const matricula = document.getElementById('inputMatricula').value.trim();
+      const erroEl = document.getElementById('erroLoginAluno');
+      const btn = document.getElementById('btnLoginAluno');
+
+      if (!matricula) {
+        if (!silencioso) {
+          erroEl.textContent = 'Por favor, informe o código da sua carteirinha.';
+          erroEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      erroEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Carregando ficha...';
+
+      try {
+        const data = await apiGet({ action: 'login', matricula });
+        if (!data.ok) {
+          localStorage.removeItem('meu_espaco_matricula');
+          erroEl.textContent = data.erro || 'Não foi possível localizar sua ficha.';
+          erroEl.classList.remove('hidden');
+          return;
+        }
+
+        localStorage.setItem('meu_espaco_matricula', matricula);
+        estadoAluno = data;
+        filtrarNotificacoesLocaisAluno();
+        renderizarPortalAluno();
+
+        document.getElementById('viewLoginAluno').classList.add('hidden');
+        document.getElementById('viewPortalAluno').classList.remove('hidden');
+      } catch (err) {
+        erroEl.textContent = 'Erro de conexão com o servidor. Tente novamente em instantes.';
+        erroEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Acessar Minha Ficha';
+      }
+    }
+
+    function obterChaveLidasLocalAluno() {
+      if (!estadoAluno || !estadoAluno.aluno) return 'meu_espaco_lidas_anon';
+      return 'meu_espaco_lidas_' + (estadoAluno.aluno.idAluno || estadoAluno.aluno.matricula);
+    }
+
+    function obterIdsLidosLocalAluno() {
+      try {
+        return JSON.parse(localStorage.getItem(obterChaveLidasLocalAluno()) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarIdLidoLocalAluno(idNotif) {
+      const arr = obterIdsLidosLocalAluno();
+      if (!arr.includes(idNotif)) {
+        arr.push(idNotif);
+        localStorage.setItem(obterChaveLidasLocalAluno(), JSON.stringify(arr));
+      }
+    }
+
+    function filtrarNotificacoesLocaisAluno() {
+      if (!estadoAluno) return;
+      const lidosLocais = obterIdsLidosLocalAluno();
+      const bruta = Array.isArray(estadoAluno.notificacoes) ? estadoAluno.notificacoes : [];
+      estadoAluno.notificacoes = bruta.filter(n => {
+        if (n.fixa || n.tipo === 'FICHA_VENCIDA') return true;
+        return !lidosLocais.includes(n.idNotif);
+      });
+    }
+
+    function atualizarBadgeNotifAluno() {
+      const lista = (estadoAluno && estadoAluno.notificacoes) ? estadoAluno.notificacoes : [];
+      const total = lista.length;
+      const btn = document.getElementById('btnNotifAluno');
+      const badge = document.getElementById('badgeNotifAluno');
+
+      if (total > 0) {
+        badge.textContent = total;
+        badge.classList.remove('hidden');
+        btn.classList.add('has-unread');
+      } else {
+        badge.classList.add('hidden');
+        btn.classList.remove('has-unread');
+      }
+    }
+
+    function renderizarBannerFichaAluno() {
+      const box = document.getElementById('bannerFichaAluno');
+      const al = estadoAluno.aluno;
+      const wpp = estadoAluno.whatsappAcademia || WHATSAPP_PADRAO;
+
+      if (al.diasRestantes === null || al.diasRestantes > 5) {
+        box.className = 'hidden';
+        box.innerHTML = '';
+        return;
+      }
+
+      if (al.diasRestantes <= 0) {
+        const msgWpp = `Olá! Sou o aluno ${al.nome} (carteirinha ${al.matricula}), minha ficha de treino venceu e gostaria de renovar.`;
+        const linkWpp = construirLinkWhatsapp(wpp, msgWpp);
+        box.className = 'ficha-banner expired';
+        box.innerHTML = `
+          <div class="ficha-banner-text">
+            <strong>🚨 Sua ficha de treino venceu!</strong>
+            <span>Entre em contato com a recepção ou com seu professor para montar sua nova rotina.</span>
+          </div>
+          <a href="${linkWpp}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="text-decoration:none;">
+            📲 WhatsApp da Academia
+          </a>
+        `;
+      } else {
+        box.className = 'ficha-banner warning';
+        box.innerHTML = `
+          <div class="ficha-banner-text">
+            <strong>⚠️ Atenção: sua ficha vence em ${al.diasRestantes} dia(s) (${al.dataVencimentoFmt})</strong>
+            <span>Avise seu professor para atualizar seu programa de treino.</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="abrirModalNotificacoesAluno()">Ver Avisos</button>
+        `;
+      }
+    }
+
+    function abrirModalNotificacoesAluno() {
+      renderizarListaNotifAluno();
+      document.getElementById('modalNotifAluno').classList.remove('hidden');
+    }
+
+    function fecharModalNotifAluno() {
+      document.getElementById('modalNotifAluno').classList.add('hidden');
+    }
+
+    function renderizarListaNotifAluno() {
+      const cont = document.getElementById('listaNotifAluno');
+      const lista = (estadoAluno && estadoAluno.notificacoes) ? estadoAluno.notificacoes : [];
+      const al = estadoAluno.aluno;
+      const wpp = estadoAluno.whatsappAcademia || WHATSAPP_PADRAO;
+
+      if (!lista.length) {
+        cont.innerHTML = `
+          <div style="text-align:center; padding:26px 12px; color:var(--text-secondary);">
+            <div style="font-size:2rem; margin-bottom:8px;">✨</div>
+            <strong style="display:block; color:var(--text-primary); margin-bottom:4px;">Tudo em dia!</strong>
+            <span style="font-size:0.84rem;">Você não possui notificações pendentes no momento.</span>
+          </div>
+        `;
+        return;
+      }
+
+      cont.innerHTML = lista.map((n, idx) => {
+        const ehVencida = n.tipo === 'FICHA_VENCIDA' || n.fixa;
+        const ehAvisoFicha = n.tipo === 'FICHA_AVISO';
+        const classeExtra = ehVencida ? 'notif-expired' : (ehAvisoFicha ? 'notif-warning' : '');
+        const msgWpp = `Olá! Sou o aluno ${al.nome} (carteirinha ${al.matricula}), minha ficha venceu e gostaria de renovar.`;
+        const linkWpp = construirLinkWhatsapp(wpp, msgWpp);
+
+        return `
+          <div id="notifCard_${idx}" class="notif-item ${classeExtra}" onclick="${ehVencida ? '' : `lerESumirNotifAluno('${escapeHtml(n.idNotif)}', ${idx})`}">
+            <div class="notif-header">
+              <div class="notif-title">${escapeHtml(n.titulo)}</div>
+              ${ehVencida
+                ? '<span class="badge badge-danger">Ação Necessária</span>'
+                : '<span class="badge">Clique p/ dispensar</span>'}
+            </div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); line-height:1.45;">
+              ${escapeHtml(n.mensagem)}
+            </div>
+            ${ehVencida ? `
+              <div style="margin-top:12px;">
+                <a href="${linkWpp}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="width:100%; text-decoration:none;">
+                  📲 Falar no WhatsApp da Academia ((31) 9 8698-6053)
+                </a>
+              </div>
+            ` : ''}
+            <div class="notif-meta">
+              <span>De: <strong>${escapeHtml(n.remetente || 'Academia')}</strong></span>
+              <span>${escapeHtml(n.dataFmt || '')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function lerESumirNotifAluno(idNotif, idx) {
+      const card = document.getElementById(`notifCard_${idx}`);
+      if (card) card.classList.add('removing');
+
+      salvarIdLidoLocalAluno(idNotif);
+
+      setTimeout(() => {
+        estadoAluno.notificacoes = (estadoAluno.notificacoes || []).filter(n => n.idNotif !== idNotif);
+        atualizarBadgeNotifAluno();
+        renderizarListaNotifAluno();
+      }, 230);
+
+      if (!String(idNotif).startsWith('AUTO_')) {
+        apiPost({
+          action: 'marcarNotificacaoLida',
+          idNotif,
+          idAluno: estadoAluno.aluno.idAluno || estadoAluno.aluno.matricula
+        }).catch(() => {});
+      }
+    }
+
+    function renderizarPortalAluno() {
+      const al = estadoAluno.aluno;
+      document.getElementById('alunoNomeHeader').textContent = al.nome;
+      document.getElementById('alunoSubHeader').textContent =
+        `Carteirinha ${al.matricula} • ${al.nivel || 'Aluno'}`;
+
+      atualizarBadgeNotifAluno();
+      renderizarBannerFichaAluno();
+      renderizarFrequenciaETop3Aluno();
+
+      const treinos = estadoAluno.treinos || [];
+      if (treinos.length > 0) {
+        divisaoAtual = treinos[0].divisao;
+      }
+      renderizarPillsDivisao();
+      renderizarTreinoSelecionado();
+      renderizarEvolucaoAluno();
+      renderizarDadosFichaAluno();
+    }
+
+    function renderizarFrequenciaETop3Aluno() {
+      const cardCheckin = document.getElementById('cardCheckinAluno');
+      const titulo = document.getElementById('checkinTitulo');
+      const sub = document.getElementById('checkinSub');
+      const btn = document.getElementById('btnCheckinHoje');
+      const totalDias = (estadoAluno.diasFrequencia || []).length;
+
+      document.getElementById('alunoTotalDiasBadge').textContent =
+        `${totalDias} ${totalDias === 1 ? 'dia registrado' : 'dias registrados'}`;
+
+      if (estadoAluno.treinouHoje) {
+        cardCheckin.classList.add('checked');
+        titulo.textContent = '✅ Presença confirmada hoje!';
+        sub.textContent = 'Seu treino de hoje já está contabilizado na sua frequência.';
+        btn.disabled = true;
+        btn.className = 'btn btn-success btn-sm';
+        btn.textContent = '✓ Presente Hoje';
+      } else {
+        cardCheckin.classList.remove('checked');
+        titulo.textContent = '📅 Frequência de Treino';
+        sub.textContent = 'Registre sua presença hoje ao chegar ou concluir o treino.';
+        btn.disabled = false;
+        btn.className = 'btn btn-sm';
+        btn.textContent = '✓ Marcar Presença Hoje';
+      }
+
+      const top3 = estadoAluno.top3 || [];
+      const contTop3 = document.getElementById('listaTop3Aluno');
+      if (!top3.length) {
+        contTop3.innerHTML = '<p style="font-size:0.82rem; color:var(--text-secondary);">Ainda não há registros de frequência neste período.</p>';
+        return;
+      }
+      const medalhas = ['🥇', '🥈', '🥉'];
+      contTop3.innerHTML = top3.map((item, i) => `
+        <div class="top3-card ${i === 0 ? 'rank-1' : ''}">
+          <div class="top3-medal">${medalhas[i] || '🏅'}</div>
+          <div style="min-width:0;">
+            <div style="font-weight:700; font-size:0.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${escapeHtml(item.nome)}
+            </div>
+            <div style="font-size:0.76rem; color:var(--text-secondary);">
+              ${item.totalDias} ${item.totalDias === 1 ? 'treino' : 'treinos'}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function registrarCheckinHoje() {
+      const btn = document.getElementById('btnCheckinHoje');
+      btn.disabled = true;
+      btn.textContent = 'Registrando...';
+      try {
+        const al = estadoAluno.aluno;
+        const resp = await apiPost({
+          action: 'finalizarTreino',
+          idAluno: al.idAluno,
+          matricula: al.matricula,
+          divisao: divisaoAtual || 'A',
+          nomeTreino: 'Check-in Presença',
+          cargas: []
+        });
+        if (resp.ok) {
+          estadoAluno.treinouHoje = true;
+          if (resp.dataIso && !estadoAluno.diasFrequencia.includes(resp.dataIso)) {
+            estadoAluno.diasFrequencia.push(resp.dataIso);
+          }
+          const idxTop = (estadoAluno.top3 || []).findIndex(t => t.idAluno === al.idAluno);
+          if (idxTop !== -1 && !resp.jaRegistradoHoje) {
+            estadoAluno.top3[idxTop].totalDias++;
+            estadoAluno.top3.sort((a, b) => b.totalDias - a.totalDias);
+          }
+          renderizarFrequenciaETop3Aluno();
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = '✓ Marcar Presença Hoje';
+      }
+    }
+
+    function mudarAbaAluno(aba, btnEl) {
+      document.querySelectorAll('#viewPortalAluno .nav-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.getElementById('abaAlunoTreinos').classList.toggle('hidden', aba !== 'treinos');
+      document.getElementById('abaAlunoEvolucao').classList.toggle('hidden', aba !== 'evolucao');
+      document.getElementById('abaAlunoFicha').classList.toggle('hidden', aba !== 'ficha');
+    }
+
+    function renderizarPillsDivisao() {
+      const container = document.getElementById('divisaoPills');
+      const treinos = estadoAluno.treinos || [];
+      if (!treinos.length) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = treinos.map(t => `
+        <button
+          class="pill ${t.divisao === divisaoAtual ? 'active' : ''}"
+          onclick="selecionarDivisao('${escapeHtml(t.divisao)}')"
+        >
+          Treino ${escapeHtml(t.divisao)}
+        </button>
+      `).join('');
+    }
+
+    function selecionarDivisao(div) {
+      divisaoAtual = div;
+      renderizarPillsDivisao();
+      renderizarTreinoSelecionado();
+    }
+
+    function parseExerciciosDescricao(desc) {
+      if (!desc) return [];
+      const linhas = String(desc).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const lista = [];
+      for (const linha of linhas) {
+        if (linha.includes(';;')) {
+          const partes = linha.split(';;').map(p => p.trim());
+          lista.push({
+            nome: partes[0] || 'Exercício',
+            seriesReps: partes[1] || '',
+            carga: partes[2] || '',
+            descanso: partes[3] || ''
+          });
+        } else {
+          lista.push({ nome: linha, seriesReps: '', carga: '', descanso: '' });
+        }
+      }
+      return lista;
+    }
+
+    function chaveChecklistLocal(divisao, idx) {
+      const hoje = new Date().toISOString().slice(0, 10);
+      return `chk_${estadoAluno.aluno.matricula}_${hoje}_${divisao}_${idx}`;
+    }
+
+    function renderizarTreinoSelecionado() {
+      const treinos = estadoAluno.treinos || [];
+      const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
+      const listaEl = document.getElementById('listaExercicios');
+
+      if (!treino) {
+        document.getElementById('tituloTreinoAtual').textContent = 'Nenhum treino cadastrado';
+        document.getElementById('descTreinoAtual').textContent = 'Peça ao seu professor para montar sua ficha no painel.';
+        document.getElementById('badgeDuracaoTreino').textContent = '--';
+        listaEl.innerHTML = '';
+        return;
+      }
+
+      document.getElementById('tituloTreinoAtual').textContent = treino.nomeTreino;
+      document.getElementById('descTreinoAtual').textContent =
+        estadoAluno.aluno.aquecimento ? `Aquecimento: ${estadoAluno.aluno.aquecimento}` : 'Marque os exercícios conforme concluir.';
+      document.getElementById('badgeDuracaoTreino').textContent = treino.duracao || '50 min';
+
+      const exercicios = parseExerciciosDescricao(treino.descricao);
+      if (!exercicios.length) {
+        listaEl.innerHTML = `<p style="color:var(--text-secondary); font-size:0.9rem;">${escapeHtml(treino.descricao)}</p>`;
+        return;
+      }
+
+      const ultimasCargas = estadoAluno.ultimasCargas || {};
+
+      listaEl.innerHTML = exercicios.map((ex, idx) => {
+        const feito = localStorage.getItem(chaveChecklistLocal(treino.divisao, idx)) === '1';
+        const cargaSalva = ultimasCargas[ex.nome.toLowerCase()] || ex.carga || '';
+        const descansoSeg = parseInt(String(ex.descanso || '').replace(/\D/g, ''), 10) || 60;
+
+        return `
+          <div class="exercise-item ${feito ? 'done' : ''}" id="exItem_${idx}">
+            <button type="button" class="check-btn" onclick="alternarExercicio(${idx}, ${descansoSeg})">
+              ${feito ? '✓' : ''}
+            </button>
+            <div class="ex-info">
+              <div class="ex-name">${escapeHtml(ex.nome)}</div>
+              <div class="ex-meta">
+                ${ex.seriesReps ? `Séries: <strong>${escapeHtml(ex.seriesReps)}</strong>` : ''}
+                ${ex.descanso ? ` • Pausa: ${escapeHtml(ex.descanso)}` : ''}
+              </div>
+            </div>
+            <div class="carga-box">
+              <input
+                type="text"
+                class="carga-input"
+                data-exercicio="${escapeHtml(ex.nome)}"
+                value="${escapeHtml(cargaSalva)}"
+                placeholder="kg"
+              />
+              <span style="font-size:0.68rem; color:var(--text-muted);">Carga (kg)</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function alternarExercicio(idx, descansoSeg) {
+      const chave = chaveChecklistLocal(divisaoAtual, idx);
+      const atual = localStorage.getItem(chave) === '1';
+      const novo = !atual;
+      localStorage.setItem(chave, novo ? '1' : '0');
+
+      const itemEl = document.getElementById(`exItem_${idx}`);
+      const btn = itemEl.querySelector('.check-btn');
+      itemEl.classList.toggle('done', novo);
+      btn.textContent = novo ? '✓' : '';
+
+      if (novo && descansoSeg > 0) {
+        iniciarDescanso(descansoSeg);
+      }
+    }
+
+    async function finalizarTreino() {
+      const treinos = estadoAluno.treinos || [];
+      const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
+      if (!treino) return;
+
+      const inputsCarga = document.querySelectorAll('#listaExercicios .carga-input');
+      const cargas = [];
+      inputsCarga.forEach(inp => {
+        const val = inp.value.trim();
+        const ex = inp.getAttribute('data-exercicio');
+        if (val && ex) {
+          cargas.push({ exercicio: ex, carga: val });
+          estadoAluno.ultimasCargas[ex.toLowerCase()] = val;
+        }
+      });
+
+      const btn = document.getElementById('btnFinalizarTreino');
+      const msgEl = document.getElementById('msgFinalizacao');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Salvando treino...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const al = estadoAluno.aluno;
+        const resp = await apiPost({
+          action: 'finalizarTreino',
+          idAluno: al.idAluno,
+          matricula: al.matricula,
+          idTreino: treino.idTreino,
+          divisao: treino.divisao,
+          nomeTreino: treino.nomeTreino,
+          duracao: treino.duracao,
+          cargas
+        });
+
+        if (resp.ok) {
+          estadoAluno.treinouHoje = true;
+          if (resp.dataIso && !estadoAluno.diasFrequencia.includes(resp.dataIso)) {
+            estadoAluno.diasFrequencia.push(resp.dataIso);
+          }
+          renderizarFrequenciaETop3Aluno();
+
+          msgEl.style.background = 'var(--success-soft)';
+          msgEl.style.borderColor = 'rgba(99, 208, 24, 0.45)';
+          msgEl.style.color = '#bef264';
+          msgEl.textContent = resp.jaRegistradoHoje
+            ? '✅ Cargas atualizadas com sucesso! Sua presença de hoje já estava registrada.'
+            : `✅ Treino concluído às ${resp.hora}! Cargas e frequência salvas na sua ficha.`;
+          msgEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Erro ao salvar treino. Verifique sua conexão.';
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✓ Concluir Treino e Salvar Cargas';
+      }
+    }
+
+    /* CRONÔMETRO */
+    function iniciarDescanso(segundos) {
+      clearInterval(timerInterval);
+      timerSegundos = segundos;
+      timerPausado = false;
+      document.getElementById('btnPausaTimer').textContent = 'Pausar';
+      document.getElementById('timerBar').classList.remove('hidden');
+      atualizarDisplayTimer();
+
+      timerInterval = setInterval(() => {
+        if (timerPausado) return;
+        timerSegundos--;
+        atualizarDisplayTimer();
+        if (timerSegundos <= 0) {
+          clearInterval(timerInterval);
+          tocarBeepAlerta();
+          if (navigator.vibrate) navigator.vibrate([250, 120, 250]);
+          setTimeout(fecharTimer, 1800);
+        }
+      }, 1000);
+    }
+
+    function atualizarDisplayTimer() {
+      const s = Math.max(0, timerSegundos);
+      const min = String(Math.floor(s / 60)).padStart(2, '0');
+      const seg = String(s % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${min}:${seg}`;
+    }
+
+    function ajustarTimer(delta) {
+      timerSegundos = Math.max(5, timerSegundos + delta);
+      atualizarDisplayTimer();
+    }
+
+    function alternarPausaTimer() {
+      timerPausado = !timerPausado;
+      document.getElementById('btnPausaTimer').textContent = timerPausado ? 'Continuar' : 'Pausar';
+    }
+
+    function fecharTimer() {
+      clearInterval(timerInterval);
+      document.getElementById('timerBar').classList.add('hidden');
+    }
+
+    function tocarBeepAlerta() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.value = 0.2;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 450);
+      } catch (e) {}
+    }
+
+    /* EVOLUÇÃO E DADOS DA FICHA */
+    function renderizarEvolucaoAluno() {
+      const cont = document.getElementById('conteudoEvolucao');
+      const av = estadoAluno.avaliacao;
+      const avIni = estadoAluno.avaliacaoInicial;
+      const cargas = estadoAluno.historicoCargas || [];
+
+      let html = '';
+
+      if (av) {
+        const calcDiff = (atual, ini, unit = '') => {
+          const a = parseFloat(String(atual || '').replace(',', '.'));
+          const i = parseFloat(String(ini || '').replace(',', '.'));
+          if (isNaN(a) || isNaN(i)) return '';
+          const d = (a - i).toFixed(1);
+          if (Number(d) === 0) return 'Sem alteração';
+          return `${Number(d) > 0 ? '+' : ''}${d}${unit} desde 1ª av.`;
+        };
+
+        html += `
+          <div class="card">
+            <div class="card-header">
+              <h3>📏 Avaliação Física Atual</h3>
+              <span class="badge">${escapeHtml(av.data || 'Recente')}</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label">Peso Atual</div>
+                <div class="stat-value">${av.pesoAtual ? av.pesoAtual + ' kg' : '--'}</div>
+                <div class="stat-diff">${avIni ? calcDiff(av.pesoAtual, avIni.pesoAtual, ' kg') : ''}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Altura</div>
+                <div class="stat-value">${av.altura ? av.altura + ' cm' : '--'}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">IMC</div>
+                <div class="stat-value">${av.imc || '--'}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">% Gordura</div>
+                <div class="stat-value">${av.gordura ? av.gordura + '%' : '--'}</div>
+                <div class="stat-diff">${avIni ? calcDiff(av.gordura, avIni.gordura, '%') : ''}</div>
+              </div>
+            </div>
+        `;
+
+        const medidas = av.medidas || {};
+        const entradasMed = Object.entries(medidas).filter(([, v]) => String(v || '').trim() !== '');
+        if (entradasMed.length > 0) {
+          html += `<h4 style="margin:14px 0 8px; font-size:0.88rem; color:var(--text-secondary);">Perimetria (cm)</h4>
+            <div class="stats-grid">
+              ${entradasMed.map(([k, v]) => `
+                <div class="stat-box">
+                  <div class="stat-label">${escapeHtml(k)}</div>
+                  <div class="stat-value">${escapeHtml(v)} cm</div>
+                  <div class="stat-diff">${avIni && avIni.medidas ? calcDiff(v, avIni.medidas[k], ' cm') : ''}</div>
+                </div>
+              `).join('')}
+            </div>`;
+        }
+
+        if (av.observacoes) {
+          html += `<p style="margin-top:12px; font-size:0.84rem; color:var(--text-secondary);"><strong>Obs.:</strong> ${escapeHtml(av.observacoes)}</p>`;
+        }
+        html += `</div>`;
+      } else {
+        html += `<div class="card"><p style="color:var(--text-secondary); font-size:0.9rem;">Nenhuma avaliação física registrada ainda.</p></div>`;
+      }
+
+      if (cargas.length > 0) {
+        const porEx = {};
+        cargas.forEach(c => {
+          if (!porEx[c.exercicio]) porEx[c.exercicio] = [];
+          porEx[c.exercicio].push(c);
+        });
+        const exComHistorico = Object.entries(porEx).filter(([, arr]) => arr.length >= 1);
+
+        html += `
+          <div class="card">
+            <h3 style="margin-bottom:10px;">🏋️ Evolução de Cargas</h3>
+            ${exComHistorico.slice(0, 6).map(([nomeEx, pontos]) => {
+              const ult = pontos[pontos.length - 1];
+              const pri = pontos[0];
+              const diff = (ult.carga - pri.carga).toFixed(1);
+              return `
+                <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:11px; padding:11px 13px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(nomeEx)}</div>
+                    <div style="font-size:0.76rem; color:var(--text-secondary);">Inicial: ${pri.carga} kg • Atual: ${ult.carga} kg</div>
+                  </div>
+                  <span class="badge ${Number(diff) >= 0 ? 'badge-success' : 'badge-warning'}">
+                    ${Number(diff) > 0 ? '+' : ''}${diff} kg
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      cont.innerHTML = html;
+    }
+
+    function renderizarDadosFichaAluno() {
+      const al = estadoAluno.aluno;
+      const cont = document.getElementById('conteudoDadosFicha');
+      const statusTexto = al.statusFicha === 'VENCIDA'
+        ? 'Vencida (Renovar)'
+        : (al.statusFicha === 'VENCENDO' ? `Vence em ${al.diasRestantes} dia(s)` : 'Em dia');
+
+      cont.innerHTML = `
+        <div class="card">
+          <h3 style="margin-bottom:12px;">📋 Informações da Matrícula</h3>
+          <div class="stats-grid">
+            <div class="stat-box"><div class="stat-label">Aluno</div><div class="stat-value" style="font-size:0.98rem;">${escapeHtml(al.nome)}</div></div>
+            <div class="stat-box"><div class="stat-label">Carteirinha</div><div class="stat-value">${escapeHtml(al.matricula)}</div></div>
+            <div class="stat-box"><div class="stat-label">Nível</div><div class="stat-value" style="font-size:0.95rem;">${escapeHtml(al.nivel || '--')}</div></div>
+            <div class="stat-box"><div class="stat-label">Professor</div><div class="stat-value" style="font-size:0.95rem;">${escapeHtml(al.professor || 'Equipe')}</div></div>
+            <div class="stat-box"><div class="stat-label">Início da Ficha</div><div class="stat-value" style="font-size:0.95rem;">${escapeHtml(al.dataFicha || '--')}</div></div>
+            <div class="stat-box"><div class="stat-label">Vencimento</div><div class="stat-value" style="font-size:0.95rem;">${escapeHtml(al.dataVencimentoFmt || '--')}</div><div class="stat-diff">${statusTexto}</div></div>
+          </div>
+          ${al.objetivo ? `<p style="margin-top:12px; font-size:0.86rem;"><strong>Objetivo:</strong> ${escapeHtml(al.objetivo)}</p>` : ''}
+          ${al.aquecimento ? `<p style="margin-top:6px; font-size:0.86rem;"><strong>Aquecimento:</strong> ${escapeHtml(al.aquecimento)}</p>` : ''}
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       PAINEL DA EQUIPE (ADMIN & PROFESSORES) + NOTIFICAÇÕES
+    ========================================================= */
+    async function fazerLoginAdmin(silencioso = false) {
+      const codigo = document.getElementById('inputAdminEmail').value.trim();
+      const senha = document.getElementById('inputAdminSenha').value.trim();
+      const erroEl = document.getElementById('erroLoginAdmin');
+      const btn = document.getElementById('btnLoginAdmin');
+
+      if (!codigo || !senha) {
+        if (!silencioso) {
+          erroEl.textContent = 'Preencha matrícula/e-mail e senha.';
+          erroEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      erroEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Entrando...';
+
+      try {
+        const data = await apiGet({ action: 'adminLogin', codigo, senha });
+        if (!data.ok) {
+          localStorage.removeItem('meu_espaco_admin_auth');
+          erroEl.textContent = data.erro || 'Acesso negado.';
+          erroEl.classList.remove('hidden');
+          return;
+        }
+
+        localStorage.setItem('meu_espaco_admin_auth', JSON.stringify({ codigo, senha }));
+        estadoAdmin = {
+          ...data,
+          credenciais: { codigo, senha }
+        };
+
+        filtrarAlertasLocaisEquipe();
+        renderizarPainelAdmin();
+
+        document.getElementById('viewLoginAdmin').classList.add('hidden');
+        document.getElementById('viewPainelAdmin').classList.remove('hidden');
+      } catch (e) {
+        erroEl.textContent = 'Erro de conexão ao autenticar.';
+        erroEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar no Painel';
+      }
+    }
+
+    function obterChaveDispensadosEquipe() {
+      const cod = (estadoAdmin && estadoAdmin.usuario) ? estadoAdmin.usuario.codigo : 'equipe';
+      return 'meu_espaco_eq_disp_' + cod;
+    }
+
+    function obterDispensadosEquipe() {
+      try {
+        return JSON.parse(localStorage.getItem(obterChaveDispensadosEquipe()) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarDispensadoEquipe(idAlerta) {
+      const arr = obterDispensadosEquipe();
+      if (!arr.includes(idAlerta)) {
+        arr.push(idAlerta);
+        localStorage.setItem(obterChaveDispensadosEquipe(), JSON.stringify(arr));
+      }
+    }
+
+    function filtrarAlertasLocaisEquipe() {
+      if (!estadoAdmin) return;
+      const disp = obterDispensadosEquipe();
+      estadoAdmin.alertasEquipe = (estadoAdmin.alertasEquipe || []).filter(a => !disp.includes(a.idNotif));
+    }
+
+    function atualizarBadgeNotifEquipe() {
+      const total = (estadoAdmin && estadoAdmin.alertasEquipe) ? estadoAdmin.alertasEquipe.length : 0;
+      const btn = document.getElementById('btnNotifEquipe');
+      const badge = document.getElementById('badgeNotifEquipe');
+
+      if (total > 0) {
+        badge.textContent = total;
+        badge.classList.remove('hidden');
+        btn.classList.add('has-unread');
+      } else {
+        badge.classList.add('hidden');
+        btn.classList.remove('has-unread');
+      }
+    }
+
+    function abrirModalNotificacoesEquipe() {
+      renderizarAlertasEquipeModal();
+      renderizarNotifEnviadasEquipe();
+      configurarFormularioEnvioNotifEquipe();
+      document.getElementById('modalNotifEquipe').classList.remove('hidden');
+    }
+
+    function fecharModalNotifEquipe() {
+      document.getElementById('modalNotifEquipe').classList.add('hidden');
+    }
+
+    function mudarSubAbaNotifEquipe(sub, btnEl) {
+      document.querySelectorAll('#modalNotifEquipe .nav-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.getElementById('subEqNotifRecebidas').classList.toggle('hidden', sub !== 'recebidas');
+      document.getElementById('subEqNotifEnviar').classList.toggle('hidden', sub !== 'enviar');
+      document.getElementById('subEqNotifEnviados').classList.toggle('hidden', sub !== 'enviados');
+    }
+
+    function renderizarAlertasEquipeModal() {
+      const cont = document.getElementById('listaAlertasEquipeModal');
+      const alertas = (estadoAdmin && estadoAdmin.alertasEquipe) ? estadoAdmin.alertasEquipe : [];
+
+      if (!alertas.length) {
+        cont.innerHTML = `
+          <div style="text-align:center; padding:24px 12px; color:var(--text-secondary);">
+            <div style="font-size:1.8rem; margin-bottom:6px;">✅</div>
+            <strong style="color:var(--text-primary); display:block;">Nenhuma ficha vencendo nos próximos 5 dias</strong>
+            <span style="font-size:0.82rem;">Todos os alertas pendentes já foram lidos ou estão em dia.</span>
+          </div>
+        `;
+        return;
+      }
+
+      cont.innerHTML = alertas.map((a, idx) => `
+        <div id="eqAlerta_${idx}" class="notif-item ${a.vencida ? 'notif-expired' : 'notif-warning'}" onclick="dispensarAlertaEquipe('${escapeHtml(a.idNotif)}', ${idx})">
+          <div class="notif-header">
+            <div class="notif-title">${escapeHtml(a.titulo)}</div>
+            <span class="badge ${a.vencida ? 'badge-danger' : 'badge-warning'}">
+              ${a.vencida ? 'Vencida' : `${a.diasRestantes}d`}
+            </span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--text-secondary);">${escapeHtml(a.mensagem)}</div>
+          <div style="display:flex; gap:8px; margin-top:10px;" onclick="event.stopPropagation()">
+            <button class="btn btn-sm" onclick="abrirTreinoDoAlunoPeloAlerta('${escapeHtml(a.idAluno)}', '${escapeHtml(a.idNotif)}', ${idx})">
+              🏋️ Atualizar Treino
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="dispensarAlertaEquipe('${escapeHtml(a.idNotif)}', ${idx})">
+              ✓ Marcar como lida
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function dispensarAlertaEquipe(idNotif, idx) {
+      const card = document.getElementById(`eqAlerta_${idx}`);
+      if (card) card.classList.add('removing');
+      salvarDispensadoEquipe(idNotif);
+
+      setTimeout(() => {
+        estadoAdmin.alertasEquipe = (estadoAdmin.alertasEquipe || []).filter(a => a.idNotif !== idNotif);
+        atualizarBadgeNotifEquipe();
+        renderizarAlertasEquipeModal();
+      }, 220);
+    }
+
+    function abrirTreinoDoAlunoPeloAlerta(idAluno, idNotif, idx) {
+      dispensarAlertaEquipe(idNotif, idx);
+      fecharModalNotifEquipe();
+      const tabTreino = document.querySelector('#adminTabs .nav-tab:nth-child(3)');
+      if (tabTreino) mudarAbaAdmin('treinosAdmin', tabTreino);
+      const sel = document.getElementById('selAlunoTreino');
+      if (sel) {
+        sel.value = idAluno;
+        carregarTreinosDoAlunoAdmin();
+      }
+    }
+
+    function configurarFormularioEnvioNotifEquipe() {
+      const ehAdmin = estadoAdmin && estadoAdmin.usuario && estadoAdmin.usuario.nivel === 'Admin';
+      const selTipo = document.getElementById('notifDestinoTipo');
+
+      if (ehAdmin) {
+        selTipo.innerHTML = `
+          <option value="GERAL">📢 Todos os Alunos da Academia (Geral)</option>
+          <option value="PROF_ALUNOS">🏋️ Alunos de um Professor Específico</option>
+          <option value="INDIVIDUAL">👤 Aluno Específico</option>
+        `;
+      } else {
+        selTipo.innerHTML = `
+          <option value="PROF_ALUNOS">🏋️ Todos os Meus Alunos</option>
+          <option value="INDIVIDUAL">👤 Aluno Específico</option>
+        `;
+      }
+      atualizarCampoDestinoNotif();
+    }
+
+    function atualizarCampoDestinoNotif() {
+      const tipo = document.getElementById('notifDestinoTipo').value;
+      const wrap = document.getElementById('wrapNotifDestinoEspecifico');
+      const lbl = document.getElementById('lblNotifDestinoEspecifico');
+      const selId = document.getElementById('notifDestinoId');
+      const ehAdmin = estadoAdmin && estadoAdmin.usuario && estadoAdmin.usuario.nivel === 'Admin';
+
+      if (tipo === 'GERAL' || (tipo === 'PROF_ALUNOS' && !ehAdmin)) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      if (tipo === 'PROF_ALUNOS' && ehAdmin) {
+        lbl.textContent = 'Selecionar Professor';
+        const profs = (estadoAdmin.equipe || []).filter(m => m.status !== 'Inativo');
+        selId.innerHTML = profs.map(p =>
+          `<option value="${escapeHtml(p.codigo)}">${escapeHtml(p.nome)} (${escapeHtml(p.codigo)})</option>`
+        ).join('');
+      } else {
+        lbl.textContent = 'Selecionar Aluno';
+        const ativos = (estadoAdmin.alunos || []).filter(a => String(a.status).toLowerCase() !== 'inativo');
+        selId.innerHTML = ativos.map(a =>
+          `<option value="${escapeHtml(a.idAluno)}">${escapeHtml(a.nome)} (Carteirinha ${escapeHtml(a.matricula)})</option>`
+        ).join('');
+      }
+    }
+
+    async function enviarNotificacaoEquipe() {
+      const tipoDestino = document.getElementById('notifDestinoTipo').value;
+      const ehAdmin = estadoAdmin && estadoAdmin.usuario && estadoAdmin.usuario.nivel === 'Admin';
+      let idDestino = 'TODOS';
+
+      if (tipoDestino === 'INDIVIDUAL' || (tipoDestino === 'PROF_ALUNOS' && ehAdmin)) {
+        idDestino = document.getElementById('notifDestinoId').value;
+      } else if (tipoDestino === 'PROF_ALUNOS' && !ehAdmin) {
+        idDestino = estadoAdmin.usuario.codigo;
+      }
+
+      const titulo = document.getElementById('notifTituloInput').value.trim();
+      const mensagem = document.getElementById('notifMensagemInput').value.trim();
+      const msgEl = document.getElementById('msgEnvioNotif');
+      const btn = document.getElementById('btnEnviarNotificacao');
+
+      if (!titulo || !mensagem) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Preencha o título e a mensagem antes de enviar.';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Enviando...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const resp = await apiPost({
+          action: 'enviarNotificacao',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          tipoDestino,
+          idDestino,
+          titulo,
+          mensagem
+        });
+
+        if (!resp.ok) {
+          msgEl.style.background = 'var(--danger-soft)';
+          msgEl.style.color = '#fca5a5';
+          msgEl.textContent = resp.erro || 'Erro ao enviar aviso.';
+          msgEl.classList.remove('hidden');
+          return;
+        }
+
+        document.getElementById('notifTituloInput').value = '';
+        document.getElementById('notifMensagemInput').value = '';
+
+        estadoAdmin.notificacoesEnviadas = estadoAdmin.notificacoesEnviadas || [];
+        estadoAdmin.notificacoesEnviadas.unshift({
+          idNotif: resp.idNotif,
+          dataCriacao: new Date().toISOString().slice(0, 10),
+          remetente: estadoAdmin.usuario.nome,
+          tipoDestino,
+          idDestino,
+          titulo,
+          mensagem
+        });
+        renderizarNotifEnviadasEquipe();
+
+        msgEl.style.background = 'var(--success-soft)';
+        msgEl.style.borderColor = 'rgba(99, 208, 24, 0.45)';
+        msgEl.style.color = '#bef264';
+        msgEl.textContent = '✅ Notificação enviada! Aparecerá imediatamente para o(s) aluno(s).';
+        msgEl.classList.remove('hidden');
+      } catch (e) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Erro de conexão ao enviar.';
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enviar Notificação';
+      }
+    }
+
+    function renderizarNotifEnviadasEquipe() {
+      const cont = document.getElementById('listaNotifEnviadasEquipe');
+      const lista = (estadoAdmin && estadoAdmin.notificacoesEnviadas) ? estadoAdmin.notificacoesEnviadas : [];
+      if (!lista.length) {
+        cont.innerHTML = '<p style="color:var(--text-secondary); font-size:0.85rem;">Nenhum comunicado enviado recentemente.</p>';
+        return;
+      }
+
+      cont.innerHTML = lista.map(n => {
+        const destLabel = n.tipoDestino === 'GERAL'
+          ? 'Todos os Alunos'
+          : (n.tipoDestino === 'PROF_ALUNOS' ? `Turma (${n.idDestino})` : `Aluno (${n.idDestino})`);
+
+        return `
+          <div class="admin-row">
+            <div style="flex:1; min-width:200px;">
+              <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(n.titulo)}</div>
+              <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">${escapeHtml(n.mensagem)}</div>
+              <div style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+                Para: <strong>${escapeHtml(destLabel)}</strong> • Por: ${escapeHtml(n.remetente)} (${escapeHtml(n.dataCriacao)})
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="excluirNotificacaoEnviada('${escapeHtml(n.idNotif)}')">Excluir</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function excluirNotificacaoEnviada(idNotif) {
+      if (!confirm('Deseja remover este aviso para todos os alunos?')) return;
+      try {
+        const resp = await apiPost({
+          action: 'excluirNotificacao',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          idNotif
+        });
+        if (resp.ok) {
+          estadoAdmin.notificacoesEnviadas = (estadoAdmin.notificacoesEnviadas || []).filter(n => n.idNotif !== idNotif);
+          renderizarNotifEnviadasEquipe();
+        }
+      } catch (e) {}
+    }
+
+    function renderizarPainelAdmin() {
+      const u = estadoAdmin.usuario;
+      document.getElementById('adminHeaderNome').textContent = u.nome;
+      document.getElementById('adminHeaderPerfil').textContent = `${u.nivel} • Academia Meu Espaço`;
+
+      const ehAdmin = u.nivel === 'Admin';
+      document.getElementById('tabEquipeAdmin').classList.toggle('hidden', !ehAdmin);
+
+      atualizarBadgeNotifEquipe();
+      popularSelectsAdmin();
+      renderizarListaAlunosAdmin();
+      renderizarHistoricoETop3Admin();
+      if (ehAdmin) renderizarListaEquipeAdmin();
+
+      if (!document.getElementById('builderExercicios').children.length) {
+        adicionarLinhaExercicio();
+        adicionarLinhaExercicio();
+        adicionarLinhaExercicio();
+      }
+    }
+
+    function mudarAbaAdmin(aba, btnEl) {
+      document.querySelectorAll('#adminTabs .nav-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const mapa = {
+        alunos: 'abaAdminAlunos',
+        novoAluno: 'abaAdminNovoAluno',
+        treinosAdmin: 'abaAdminTreinos',
+        avaliacaoAdmin: 'abaAdminAvaliacao',
+        historicoAdmin: 'abaAdminHistorico',
+        equipeAdmin: 'abaAdminEquipe'
+      };
+      Object.entries(mapa).forEach(([k, id]) => {
+        document.getElementById(id).classList.toggle('hidden', k !== aba);
+      });
+    }
+
+    function popularSelectsAdmin() {
+      const alunos = estadoAdmin.alunos || [];
+      const equipe = (estadoAdmin.equipe || []).filter(m => m.status !== 'Inativo');
+
+      const optsAlunos = '<option value="">-- Selecione um aluno --</option>' +
+        alunos.map(a => `<option value="${escapeHtml(a.idAluno)}">${escapeHtml(a.nome)} (Carteirinha ${escapeHtml(a.matricula)})</option>`).join('');
+
+      document.getElementById('selAlunoTreino').innerHTML = optsAlunos;
+      document.getElementById('selAlunoAvaliacao').innerHTML = optsAlunos;
+
+      const optsProfs = '<option value="">-- Sem professor definido --</option>' +
+        equipe.map(p => `<option value="${escapeHtml(p.codigo)}">${escapeHtml(p.nome)} (${escapeHtml(p.codigo)})</option>`).join('');
+
+      document.getElementById('cadProfessor').innerHTML = optsProfs;
+      document.getElementById('editProfessor').innerHTML = optsProfs;
+
+      const filtroProf = document.getElementById('filtroProfAdmin');
+      filtroProf.innerHTML = '<option value="TODOS">Todos os Professores</option>' +
+        equipe.map(p => `<option value="${escapeHtml(p.codigo)}">${escapeHtml(p.nome)}</option>`).join('');
+    }
+
+    function renderizarListaAlunosAdmin() {
+      const busca = (document.getElementById('buscaAlunoAdmin').value || '').trim().toLowerCase();
+      const profFiltro = document.getElementById('filtroProfAdmin').value;
+      const cont = document.getElementById('listaAlunosAdmin');
+
+      let lista = estadoAdmin.alunos || [];
+      if (busca) {
+        lista = lista.filter(a =>
+          String(a.nome).toLowerCase().includes(busca) ||
+          String(a.matricula).toLowerCase().includes(busca)
+        );
+      }
+      if (profFiltro && profFiltro !== 'TODOS') {
+        lista = lista.filter(a => String(a.professor || '').toLowerCase() === profFiltro.toLowerCase());
+      }
+
+      if (!lista.length) {
+        cont.innerHTML = '<p style="color:var(--text-secondary); font-size:0.88rem;">Nenhum aluno encontrado.</p>';
+        return;
+      }
+
+      cont.innerHTML = lista.map(a => {
+        let badgeFicha = '<span class="badge badge-success">Ficha em dia</span>';
+        if (a.statusFicha === 'VENCIDA') {
+          badgeFicha = '<span class="badge badge-danger">Ficha Vencida</span>';
+        } else if (a.statusFicha === 'VENCENDO') {
+          badgeFicha = `<span class="badge badge-warning">Vence em ${a.diasRestantes}d</span>`;
+        }
+
+        return `
+          <div class="admin-row">
+            <div style="flex:1; min-width:200px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong>${escapeHtml(a.nome)}</strong>
+                <span class="badge">Cart. ${escapeHtml(a.matricula)}</span>
+                ${badgeFicha}
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">
+                ${escapeHtml(a.nivel || 'Nível N/I')} • Prof.: ${escapeHtml(a.professor || 'Não atribuído')} • Venc.: ${escapeHtml(a.dataVencimentoFmt || '--')}
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="abrirModalEditarAluno('${escapeHtml(a.idAluno)}')">✏️ Editar</button>
+              <button class="btn btn-sm" onclick="atalhoTreinoAluno('${escapeHtml(a.idAluno)}')">🏋️ Treino</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function atalhoTreinoAluno(idAluno) {
+      const tabTreino = document.querySelector('#adminTabs .nav-tab:nth-child(3)');
+      if (tabTreino) mudarAbaAdmin('treinosAdmin', tabTreino);
+      document.getElementById('selAlunoTreino').value = idAluno;
+      carregarTreinosDoAlunoAdmin();
+    }
+
+    function abrirModalEditarAluno(idAluno) {
+      const al = (estadoAdmin.alunos || []).find(a => a.idAluno === idAluno);
+      if (!al) return;
+
+      document.getElementById('editIdOriginal').value = al.idAluno;
+      document.getElementById('editMatriculaOriginal').value = al.matricula;
+      document.getElementById('editNome').value = al.nome || '';
+      document.getElementById('editMatricula').value = al.matricula || '';
+      document.getElementById('editStatus').value = al.status || 'Ativo';
+      document.getElementById('editNivel').value = al.nivel || 'NI - Básico';
+      document.getElementById('editProfessor').value = al.professor || '';
+      document.getElementById('editFrequencia').value = al.frequenciaTreino || '';
+      document.getElementById('editIdade').value = al.idade || '';
+      document.getElementById('editSexo').value = al.sexo || 'Masculino';
+      document.getElementById('editObjetivo').value = al.objetivo || '';
+      document.getElementById('editAquecimento').value = al.aquecimento || '';
+      document.getElementById('editRenovarFicha').checked = false;
+      document.getElementById('msgEditarAluno').classList.add('hidden');
+
+      document.getElementById('modalEditarAluno').classList.remove('hidden');
+    }
+
+    function fecharModalEditarAluno() {
+      document.getElementById('modalEditarAluno').classList.add('hidden');
+    }
+
+    async function salvarEdicaoAlunoAdmin() {
+      const btn = document.getElementById('btnSalvarEdicaoAluno');
+      const msgEl = document.getElementById('msgEditarAluno');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Salvando...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const payload = {
+          action: 'adminEditarAluno',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          idOriginal: document.getElementById('editIdOriginal').value,
+          matriculaOriginal: document.getElementById('editMatriculaOriginal').value,
+          nome: document.getElementById('editNome').value.trim(),
+          matricula: document.getElementById('editMatricula').value.trim(),
+          status: document.getElementById('editStatus').value,
+          nivel: document.getElementById('editNivel').value,
+          professor: document.getElementById('editProfessor').value,
+          frequenciaTreino: document.getElementById('editFrequencia').value.trim(),
+          idade: document.getElementById('editIdade').value.trim(),
+          sexo: document.getElementById('editSexo').value,
+          objetivo: document.getElementById('editObjetivo').value.trim(),
+          aquecimento: document.getElementById('editAquecimento').value.trim(),
+          renovarDataFicha: document.getElementById('editRenovarFicha').checked
+        };
+
+        const resp = await apiPost(payload);
+        if (!resp.ok) {
+          msgEl.style.background = 'var(--danger-soft)';
+          msgEl.style.color = '#fca5a5';
+          msgEl.textContent = resp.erro || 'Erro ao editar aluno.';
+          msgEl.classList.remove('hidden');
+          return;
+        }
+
+        fecharModalEditarAluno();
+        await fazerLoginAdmin(true);
+      } catch (e) {
+        msgEl.textContent = 'Erro de conexão.';
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Alterações';
+      }
+    }
+
+    async function salvarNovoAlunoAdmin() {
+      const btn = document.getElementById('btnSalvarNovoAluno');
+      const msgEl = document.getElementById('msgCadAluno');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Cadastrando...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const resp = await apiPost({
+          action: 'adminCadastrarAluno',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          nome: document.getElementById('cadNome').value.trim(),
+          matricula: document.getElementById('cadMatricula').value.trim(),
+          sexo: document.getElementById('cadSexo').value,
+          idade: document.getElementById('cadIdade').value.trim(),
+          nivel: document.getElementById('cadNivel').value,
+          professor: document.getElementById('cadProfessor').value,
+          objetivo: document.getElementById('cadObjetivo').value.trim(),
+          frequenciaTreino: document.getElementById('cadFrequencia').value.trim(),
+          aquecimento: document.getElementById('cadAquecimento').value.trim()
+        });
+
+        if (!resp.ok) {
+          msgEl.style.background = 'var(--danger-soft)';
+          msgEl.style.color = '#fca5a5';
+          msgEl.textContent = resp.erro || 'Erro ao cadastrar.';
+          msgEl.classList.remove('hidden');
+          return;
+        }
+
+        ['cadNome', 'cadMatricula', 'cadIdade', 'cadObjetivo', 'cadFrequencia', 'cadAquecimento'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        msgEl.style.background = 'var(--success-soft)';
+        msgEl.style.color = '#bef264';
+        msgEl.textContent = '✅ Aluno cadastrado com sucesso!';
+        msgEl.classList.remove('hidden');
+        await fazerLoginAdmin(true);
+      } catch (e) {
+        msgEl.textContent = 'Erro de conexão.';
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Cadastrar Aluno';
+      }
+    }
+
+    /* BUILDER DE TREINOS */
+    function adicionarLinhaExercicio(dados = {}) {
+      const cont = document.getElementById('builderExercicios');
+      const row = document.createElement('div');
+      row.className = 'builder-row';
+      row.innerHTML = `
+        <input type="text" class="b-nome" placeholder="Exercício" value="${escapeHtml(dados.nome || '')}" />
+        <input type="text" class="b-sr" placeholder="Séries (4x12)" value="${escapeHtml(dados.sr || '4x12')}" />
+        <input type="text" class="b-carga" placeholder="Carga" value="${escapeHtml(dados.carga || '')}" />
+        <input type="text" class="b-desc" placeholder="Pausa" value="${escapeHtml(dados.desc || '60s')}" />
+        <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
+      `;
+      cont.appendChild(row);
+    }
+
+    function aplicarModeloTreino(chave) {
+      const itens = MODELOS_TREINO[chave] || [];
+      const cont = document.getElementById('builderExercicios');
+      cont.innerHTML = '';
+      itens.forEach(it => adicionarLinhaExercicio(it));
+    }
+
+    async function carregarTreinosDoAlunoAdmin() {
+      const idAluno = document.getElementById('selAlunoTreino').value;
+      const cont = document.getElementById('listaTreinosAtuaisAdmin');
+      if (!idAluno) {
+        cont.innerHTML = '<p style="color:var(--text-secondary); font-size:0.86rem;">Selecione um aluno acima.</p>';
+        return;
+      }
+      cont.innerHTML = '<p style="color:var(--text-secondary); font-size:0.86rem;">Carregando fichas...</p>';
+      try {
+        const resp = await apiGet({
+          action: 'adminAlunoDetalhes',
+          codigo: estadoAdmin.credenciais.codigo,
+          senha: estadoAdmin.credenciais.senha,
+          id: idAluno
+        });
+        const treinos = (resp && resp.treinos) ? resp.treinos : [];
+        if (!treinos.length) {
+          cont.innerHTML = '<p style="color:var(--text-secondary); font-size:0.86rem;">Este aluno ainda não possui treinos cadastrados.</p>';
+          return;
+        }
+        cont.innerHTML = treinos.map(t => `
+          <div class="admin-row">
+            <div>
+              <strong>${escapeHtml(t.nomeTreino)}</strong>
+              <span class="badge" style="margin-left:6px;">${escapeHtml(t.duracao || '50 min')}</span>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px; white-space:pre-line;">
+                ${escapeHtml(t.descricao)}
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="excluirTreinoAdmin(${t.row})">Excluir</button>
+          </div>
+        `).join('');
+      } catch (e) {
+        cont.innerHTML = '<p style="color:var(--danger); font-size:0.86rem;">Erro ao carregar treinos.</p>';
+      }
+    }
+
+    async function salvarTreinoAdmin() {
+      const idAluno = document.getElementById('selAlunoTreino').value;
+      const divisao = document.getElementById('selDivisaoTreino').value;
+      const titulo = document.getElementById('inpTituloTreino').value.trim();
+      const duracao = document.getElementById('inpDuracaoTreino').value.trim();
+      const msgEl = document.getElementById('msgTreinoAdmin');
+      const btn = document.getElementById('btnSalvarTreinoAdmin');
+
+      if (!idAluno) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Selecione um aluno primeiro.';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const linhas = [];
+      document.querySelectorAll('#builderExercicios .builder-row').forEach(r => {
+        const nome = r.querySelector('.b-nome').value.trim();
+        const sr = r.querySelector('.b-sr').value.trim();
+        const carga = r.querySelector('.b-carga').value.trim();
+        const desc = r.querySelector('.b-desc').value.trim();
+        if (nome) linhas.push(`${nome} ;; ${sr} ;; ${carga} ;; ${desc}`);
+      });
+
+      if (!linhas.length) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Adicione pelo menos um exercício.';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Salvando...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const resp = await apiPost({
+          action: 'adminSalvarTreino',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          idAluno,
+          divisao,
+          titulo,
+          duracao,
+          descricao: linhas.join('\n')
+        });
+        if (resp.ok) {
+          msgEl.style.background = 'var(--success-soft)';
+          msgEl.style.color = '#bef264';
+          msgEl.textContent = '✅ Divisão de treino salva com sucesso!';
+          msgEl.classList.remove('hidden');
+          carregarTreinosDoAlunoAdmin();
+        }
+      } catch (e) {
+        msgEl.textContent = 'Erro ao salvar treino.';
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Divisão de Treino';
+      }
+    }
+
+    async function excluirTreinoAdmin(row) {
+      if (!confirm('Deseja excluir esta divisão de treino?')) return;
+      try {
+        const resp = await apiPost({
+          action: 'adminExcluirTreino',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          row
+        });
+        if (resp.ok) carregarTreinosDoAlunoAdmin();
+      } catch (e) {}
+    }
+
+    async function salvarAvaliacaoAdmin() {
+      const idAluno = document.getElementById('selAlunoAvaliacao').value;
+      const msgEl = document.getElementById('msgAvaliacaoAdmin');
+      const btn = document.getElementById('btnSalvarAvaliacao');
+
+      if (!idAluno) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Selecione um aluno.';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Salvando...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const resp = await apiPost({
+          action: 'adminSalvarAvaliacao',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          idAluno,
+          pesoAtual: document.getElementById('avPeso').value.trim(),
+          altura: document.getElementById('avAltura').value.trim(),
+          gordura: document.getElementById('avGordura').value.trim(),
+          torax: document.getElementById('avTorax').value.trim(),
+          cintura: document.getElementById('avCintura').value.trim(),
+          abdomen: document.getElementById('avAbdomen').value.trim(),
+          quadril: document.getElementById('avQuadril').value.trim(),
+          bracoD: document.getElementById('avBracoD').value.trim(),
+          bracoE: document.getElementById('avBracoE').value.trim(),
+          coxaD: document.getElementById('avCoxaD').value.trim(),
+          coxaE: document.getElementById('avCoxaE').value.trim(),
+          panturrilhaD: document.getElementById('avPantD').value.trim(),
+          panturrilhaE: document.getElementById('avPantE').value.trim(),
+          observacoes: document.getElementById('avObs').value.trim()
+        });
+
+        if (resp.ok) {
+          ['avPeso','avAltura','avGordura','avTorax','avCintura','avAbdomen','avQuadril','avBracoD','avBracoE','avCoxaD','avCoxaE','avPantD','avPantE','avObs']
+            .forEach(id => document.getElementById(id).value = '');
+          msgEl.style.background = 'var(--success-soft)';
+          msgEl.style.color = '#bef264';
+          msgEl.textContent = '✅ Avaliação física registrada com sucesso!';
+          msgEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        msgEl.textContent = 'Erro ao salvar avaliação.';
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Avaliação';
+      }
+    }
+
+    function renderizarHistoricoETop3Admin() {
+      const top3 = estadoAdmin.top3 || [];
+      const contTop = document.getElementById('listaTop3Admin');
+      const medalhas = ['🥇', '🥈', '🥉'];
+      contTop.innerHTML = top3.length
+        ? top3.map((t, i) => `
+            <div class="top3-card ${i === 0 ? 'rank-1' : ''}">
+              <div class="top3-medal">${medalhas[i] || '🏅'}</div>
+              <div>
+                <strong>${escapeHtml(t.nome)}</strong>
+                <div style="font-size:0.78rem; color:var(--text-secondary);">${t.totalDias} dias treinados</div>
+              </div>
+            </div>
+          `).join('')
+        : '<p style="color:var(--text-secondary); font-size:0.85rem;">Sem dados de frequência ainda.</p>';
+
+      const hist = estadoAdmin.historico || [];
+      const contHist = document.getElementById('listaHistoricoAdmin');
+      contHist.innerHTML = hist.length
+        ? hist.map(h => `
+            <div class="admin-row">
+              <div>
+                <strong>${escapeHtml(h.nome)}</strong>
+                <div style="font-size:0.8rem; color:var(--text-secondary);">${escapeHtml(h.treino)}</div>
+              </div>
+              <span class="badge">${escapeHtml(h.timestamp || h.data)}</span>
+            </div>
+          `).join('')
+        : '<p style="color:var(--text-secondary); font-size:0.85rem;">Nenhum treino finalizado recentemente.</p>';
+    }
+
+    /* GESTÃO DA EQUIPE */
+    function renderizarListaEquipeAdmin() {
+      const cont = document.getElementById('listaEquipeAdmin');
+      const equipe = estadoAdmin.equipe || [];
+      cont.innerHTML = equipe.map(m => `
+        <div class="admin-row">
+          <div>
+            <strong>${escapeHtml(m.nome)}</strong>
+            <span class="badge" style="margin-left:6px;">${escapeHtml(m.codigo)}</span>
+            <span class="badge ${m.nivel === 'Admin' ? 'badge-warning' : 'badge-success'}" style="margin-left:4px;">${escapeHtml(m.nivel)}</span>
+            <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:3px;">
+              Senha: <strong>${escapeHtml(m.senha)}</strong> • Status: ${escapeHtml(m.status)}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="editarMembroEquipe('${escapeHtml(m.codigo)}')">Editar</button>
+            ${m.codigo !== 'sistemsacad@gmail.com' ? `<button class="btn btn-danger btn-sm" onclick="excluirMembroEquipe('${escapeHtml(m.codigo)}')">Excluir</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editarMembroEquipe(codigo) {
+      const m = (estadoAdmin.equipe || []).find(x => x.codigo === codigo);
+      if (!m) return;
+      document.getElementById('eqCodigoOriginal').value = m.codigo;
+      document.getElementById('eqNome').value = m.nome;
+      document.getElementById('eqCodigo').value = m.codigo;
+      document.getElementById('eqSenha').value = m.senha;
+      document.getElementById('eqNivel').value = m.nivel;
+      document.getElementById('eqStatus').value = m.status;
+    }
+
+    function limparFormEquipe() {
+      ['eqCodigoOriginal', 'eqNome', 'eqCodigo', 'eqSenha'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('eqNivel').value = 'Professor';
+      document.getElementById('eqStatus').value = 'Ativo';
+    }
+
+    async function salvarMembroEquipeAdmin() {
+      const btn = document.getElementById('btnSalvarEquipe');
+      const msgEl = document.getElementById('msgEquipeAdmin');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Salvando...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const resp = await apiPost({
+          action: 'adminSalvarEquipe',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          codigoOriginal: document.getElementById('eqCodigoOriginal').value,
+          nome: document.getElementById('eqNome').value.trim(),
+          codigo: document.getElementById('eqCodigo').value.trim(),
+          senha: document.getElementById('eqSenha').value.trim(),
+          nivel: document.getElementById('eqNivel').value,
+          status: document.getElementById('eqStatus').value
+        });
+        if (!resp.ok) {
+          msgEl.style.background = 'var(--danger-soft)';
+          msgEl.style.color = '#fca5a5';
+          msgEl.textContent = resp.erro || 'Erro ao salvar membro.';
+          msgEl.classList.remove('hidden');
+          return;
+        }
+        limparFormEquipe();
+        await recarregarEquipeAdmin();
+      } catch (e) {} finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Membro da Equipe';
+      }
+    }
+
+    async function excluirMembroEquipe(codigoAlvo) {
+      if (!confirm('Remover este membro da equipe?')) return;
+      try {
+        const resp = await apiPost({
+          action: 'adminExcluirEquipe',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          codigoAlvo
+        });
+        if (resp.ok) await recarregarEquipeAdmin();
+      } catch (e) {}
+    }
+
+    async function recarregarEquipeAdmin() {
+      const resp = await apiGet({
+        action: 'adminListarEquipe',
+        codigoAuth: estadoAdmin.credenciais.codigo,
+        senhaAuth: estadoAdmin.credenciais.senha
+      });
+      if (resp.ok) {
+        estadoAdmin.equipe = resp.equipe;
+        renderizarListaEquipeAdmin();
+        popularSelectsAdmin();
+      }
+    }
+  </script>
+</body>
+</html>

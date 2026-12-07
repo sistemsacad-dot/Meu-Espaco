@@ -1047,7 +1047,7 @@
       </div>
 
       <button id="btnLoginAluno" class="btn" onclick="fazerLoginAluno()">
-        Acessar Ficha
+        Acessar Minha Ficha
       </button>
 
       <div id="erroLoginAluno" class="alert-box hidden"></div>
@@ -1072,8 +1072,8 @@
       <p class="brand-sub">Professores &amp; Administração • Academia Meu Espaço</p>
 
       <div class="input-group">
-        <label for="inputAdminEmail">Matrícula</label>
-        <input type="text" id="inputAdminEmail" placeholder="Ex: PROF01" />
+        <label for="inputAdminEmail">Matrícula ou E-mail</label>
+        <input type="text" id="inputAdminEmail" placeholder="Ex: PROF01 ou seu e-mail" />
       </div>
 
       <div class="input-group">
@@ -1088,6 +1088,10 @@
 
       <button id="btnLoginAdmin" class="btn" onclick="fazerLoginAdmin()">
         Entrar no Painel
+      </button>
+
+      <button class="btn btn-secondary" style="margin-top: 10px;" onclick="voltarParaAluno()">
+        ← Voltar para Login do Aluno
       </button>
 
       <div id="erroLoginAdmin" class="alert-box hidden"></div>
@@ -1348,8 +1352,14 @@
 
       <!-- ADMIN: MONTAR TREINO -->
       <div id="abaAdminTreinos" class="hidden">
-        <div class="card">
-          <h3 style="margin-bottom: 12px;">Montar / Atualizar Ficha de Treino</h3>
+        <div class="card" id="cardFormTreinoAdmin">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+            <h3 id="tituloCardFormTreino" style="margin:0;">Montar / Atualizar Ficha de Treino</h3>
+            <button type="button" id="btnCancelarEdicaoTreino" class="btn btn-secondary btn-sm hidden" onclick="cancelarEdicaoTreinoAdmin()">
+              ✕ Cancelar Edição
+            </button>
+          </div>
+          <div id="avisoModoEdicaoTreino" class="hidden" style="background:var(--accent-soft); border:1px solid rgba(99, 208, 24, 0.4); color:#bef264; border-radius:10px; padding:9px 12px; font-size:0.82rem; margin-bottom:12px;"></div>
           <div class="form-grid-2">
             <div class="input-group">
               <label>Selecionar Aluno</label>
@@ -1413,7 +1423,7 @@
             <div class="input-group"><label>Peso Atual (kg)</label><input type="text" id="avPeso" placeholder="Ex: 76.5" /></div>
             <div class="input-group"><label>Altura (cm)</label><input type="text" id="avAltura" placeholder="Ex: 175" /></div>
             <div class="input-group"><label>% Gordura</label><input type="text" id="avGordura" placeholder="Ex: 14.5" /></div>
-            <div class="input-group"><label>Peitoral (cm)</label><input type="text" id="avPeitoral" /></div>
+            <div class="input-group"><label>Tórax (cm)</label><input type="text" id="avTorax" /></div>
             <div class="input-group"><label>Cintura (cm)</label><input type="text" id="avCintura" /></div>
             <div class="input-group"><label>Abdômen (cm)</label><input type="text" id="avAbdomen" /></div>
             <div class="input-group"><label>Quadril (cm)</label><input type="text" id="avQuadril" /></div>
@@ -3944,7 +3954,95 @@
       itens.forEach(it => adicionarLinhaExercicio(it));
     }
 
+    let treinosAtuaisAlunoCache = [];
+    let treinoEmEdicao = null;
+
+    function cancelarEdicaoTreinoAdmin(limparCampos = true) {
+      treinoEmEdicao = null;
+      const aviso = document.getElementById('avisoModoEdicaoTreino');
+      const btnCancelar = document.getElementById('btnCancelarEdicaoTreino');
+      const btnSalvar = document.getElementById('btnSalvarTreinoAdmin');
+      if (aviso) aviso.classList.add('hidden');
+      if (btnCancelar) btnCancelar.classList.add('hidden');
+      if (btnSalvar) btnSalvar.textContent = 'Salvar Divisão de Treino';
+
+      if (limparCampos) {
+        document.getElementById('selDivisaoTreino').value = 'A';
+        document.getElementById('inpTituloTreino').value = '';
+        document.getElementById('inpDuracaoTreino').value = '50 min';
+        const cont = document.getElementById('builderExercicios');
+        cont.innerHTML = '';
+        adicionarLinhaExercicio();
+        adicionarLinhaExercicio();
+        adicionarLinhaExercicio();
+      }
+    }
+
+    function editarTreinoAdmin(idx) {
+      const t = treinosAtuaisAlunoCache[idx];
+      if (!t) return;
+
+      let div = String(t.divisao || '').trim().toUpperCase();
+      if (!div && t.nomeTreino) {
+        const m = String(t.nomeTreino).match(/Treino\s+([A-Z0-9])/i);
+        if (m) div = m[1].toUpperCase();
+      }
+      if (!div) div = 'A';
+
+      let tituloLimpo = String(t.titulo || '').trim();
+      if (!tituloLimpo && t.nomeTreino) {
+        tituloLimpo = String(t.nomeTreino)
+          .replace(new RegExp(`^Treino\\s+${div}\\s*[-–:]\\s*`, 'i'), '')
+          .replace(new RegExp(`^Treino\\s+${div}$`, 'i'), '')
+          .trim();
+      }
+
+      treinoEmEdicao = {
+        row: t.row,
+        divisaoOriginal: div
+      };
+
+      const selDiv = document.getElementById('selDivisaoTreino');
+      if ([...selDiv.options].some(o => o.value === div)) {
+        selDiv.value = div;
+      }
+      document.getElementById('inpTituloTreino').value = tituloLimpo;
+      document.getElementById('inpDuracaoTreino').value = t.duracao || '50 min';
+
+      const cont = document.getElementById('builderExercicios');
+      cont.innerHTML = '';
+      const exercicios = parseExerciciosDescricao(t.descricao);
+      if (exercicios.length > 0) {
+        exercicios.forEach(ex => {
+          adicionarLinhaExercicio({
+            nome: ex.nome,
+            sr: ex.seriesReps,
+            carga: ex.carga,
+            desc: ex.descanso
+          });
+        });
+      } else {
+        adicionarLinhaExercicio();
+      }
+
+      const aviso = document.getElementById('avisoModoEdicaoTreino');
+      const btnCancelar = document.getElementById('btnCancelarEdicaoTreino');
+      const btnSalvar = document.getElementById('btnSalvarTreinoAdmin');
+      if (aviso) {
+        aviso.innerHTML = `✏️ <strong>Editando ${escapeHtml(t.nomeTreino || 'Treino ' + div)}:</strong> altere os exercícios, séries, cargas ou descanso abaixo e clique em <strong>Salvar Alterações do Treino</strong>.`;
+        aviso.classList.remove('hidden');
+      }
+      if (btnCancelar) btnCancelar.classList.remove('hidden');
+      if (btnSalvar) btnSalvar.textContent = '💾 Salvar Alterações do Treino';
+      document.getElementById('msgTreinoAdmin').classList.add('hidden');
+
+      const cardForm = document.getElementById('cardFormTreinoAdmin');
+      if (cardForm) cardForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     async function carregarTreinosDoAlunoAdmin() {
+      cancelarEdicaoTreinoAdmin(false);
+      treinosAtuaisAlunoCache = [];
       const idAluno = document.getElementById('selAlunoTreino').value;
       const cont = document.getElementById('listaTreinosAtuaisAdmin');
       if (!idAluno) {
@@ -3960,20 +4058,24 @@
           id: idAluno
         });
         const treinos = (resp && resp.treinos) ? resp.treinos : [];
+        treinosAtuaisAlunoCache = treinos;
         if (!treinos.length) {
           cont.innerHTML = '<p style="color:var(--text-secondary); font-size:0.86rem;">Este aluno ainda não possui treinos cadastrados.</p>';
           return;
         }
-        cont.innerHTML = treinos.map(t => `
+        cont.innerHTML = treinos.map((t, idx) => `
           <div class="admin-row">
-            <div>
+            <div style="flex:1; min-width:200px;">
               <strong>${escapeHtml(t.nomeTreino)}</strong>
               <span class="badge" style="margin-left:6px;">${escapeHtml(t.duracao || '50 min')}</span>
               <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px; white-space:pre-line;">
                 ${escapeHtml(t.descricao)}
               </div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="excluirTreinoAdmin(${t.row})">Excluir</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="editarTreinoAdmin(${idx})">✏️ Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="excluirTreinoAdmin(${t.row})">Excluir</button>
+            </div>
           </div>
         `).join('');
       } catch (e) {
@@ -4014,6 +4116,8 @@
         return;
       }
 
+      const edicaoAnterior = treinoEmEdicao ? { ...treinoEmEdicao } : null;
+
       btn.disabled = true;
       btn.innerHTML = '<span class="loader"></span> Salvando...';
       msgEl.classList.add('hidden');
@@ -4030,9 +4134,22 @@
           descricao: linhas.join('\n')
         });
         if (resp.ok) {
+          // Se estava editando e mudou a letra da divisão (ex: de A para B), remove o registro antigo
+          if (edicaoAnterior && edicaoAnterior.row && edicaoAnterior.divisaoOriginal !== divisao) {
+            await apiPost({
+              action: 'adminExcluirTreino',
+              codigoAuth: estadoAdmin.credenciais.codigo,
+              senhaAuth: estadoAdmin.credenciais.senha,
+              row: edicaoAnterior.row
+            }).catch(() => {});
+          }
+
+          cancelarEdicaoTreinoAdmin(false);
           msgEl.style.background = 'var(--success-soft)';
           msgEl.style.color = '#bef264';
-          msgEl.textContent = '✅ Divisão de treino salva com sucesso!';
+          msgEl.textContent = edicaoAnterior
+            ? '✅ Treino atualizado com sucesso!'
+            : '✅ Divisão de treino salva com sucesso!';
           msgEl.classList.remove('hidden');
           carregarTreinosDoAlunoAdmin();
         }
@@ -4041,7 +4158,7 @@
         msgEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Salvar Divisão de Treino';
+        btn.textContent = treinoEmEdicao ? '💾 Salvar Alterações do Treino' : 'Salvar Divisão de Treino';
       }
     }
 

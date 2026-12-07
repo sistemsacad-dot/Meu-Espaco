@@ -1423,7 +1423,7 @@
             <div class="input-group"><label>Peso Atual (kg)</label><input type="text" id="avPeso" placeholder="Ex: 76.5" /></div>
             <div class="input-group"><label>Altura (cm)</label><input type="text" id="avAltura" placeholder="Ex: 175" /></div>
             <div class="input-group"><label>% Gordura</label><input type="text" id="avGordura" placeholder="Ex: 14.5" /></div>
-            <div class="input-group"><label>Peitoral (cm)</label><input type="text" id="avPEitoral" /></div>
+            <div class="input-group"><label>Tórax (cm)</label><input type="text" id="avTorax" /></div>
             <div class="input-group"><label>Cintura (cm)</label><input type="text" id="avCintura" /></div>
             <div class="input-group"><label>Abdômen (cm)</label><input type="text" id="avAbdomen" /></div>
             <div class="input-group"><label>Quadril (cm)</label><input type="text" id="avQuadril" /></div>
@@ -1816,64 +1816,45 @@
       });
     }
 
-   window.addEventListener('DOMContentLoaded', () => {
+    function ehUrlEquipe() {
+      const params = new URLSearchParams(window.location.search);
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      return (
+        params.get('acesso') === 'equipe' ||
+        params.get('admin') === '1' ||
+        path.includes('equipe') ||
+        path.includes('admin') ||
+        hash.includes('equipe')
+      );
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
       registrarManifestPWA();
       removerBannerNetlify();
       setTimeout(removerBannerNetlify, 1200);
       setTimeout(removerBannerNetlify, 3500);
 
-      // 1. Verifica primeiro se já existe sessão ativa de Professor/Admin salva
-      const adminSalvo = localStorage.getItem('meu_espaco_admin_auth');
-      if (adminSalvo) {
-        try {
-          const cred = JSON.parse(adminSalvo);
-          if (cred && cred.codigo && cred.senha) {
-            document.getElementById('inputAdminEmail').value = cred.codigo;
-            document.getElementById('inputAdminSenha').value = cred.senha;
-            // Oculta a tela de login do aluno imediatamente para não piscar
-            document.getElementById('viewLoginAluno').classList.add('hidden');
-            document.getElementById('viewLoginAdmin').classList.remove('hidden');
-            fazerLoginAdmin(true);
-            return;
-          }
-        } catch (e) {}
-      }
-
-      // 2. Verifica se já existe sessão ativa de Aluno salva
-      const matSalva = localStorage.getItem('meu_espaco_matricula');
-      if (matSalva) {
-        document.getElementById('inputMatricula').value = matSalva;
-        fazerLoginAluno(true);
-        return;
-      }
-
-      // 3. Só abre a tela de login da equipe pela URL se NÃO houver ninguém logado
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('acesso') === 'equipe' || params.get('admin') === '1') {
-        abrirTelaAdmin();
-      }
-    });
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('acesso') === 'equipe' || params.get('admin') === '1') {
+      // 1. Link da Equipe/Professores (?acesso=equipe)
+      if (ehUrlEquipe()) {
+        const adminSalvo = localStorage.getItem('meu_espaco_admin_auth');
+        if (adminSalvo) {
+          try {
+            const cred = JSON.parse(adminSalvo);
+            if (cred && cred.codigo && cred.senha) {
+              document.getElementById('inputAdminEmail').value = cred.codigo;
+              document.getElementById('inputAdminSenha').value = cred.senha;
+              abrirTelaAdmin();
+              fazerLoginAdmin(true);
+              return;
+            }
+          } catch (e) {}
+        }
         abrirTelaAdmin();
         return;
       }
 
-      const adminSalvo = localStorage.getItem('meu_espaco_admin_auth');
-      if (adminSalvo) {
-        try {
-          const cred = JSON.parse(adminSalvo);
-          if (cred && cred.codigo && cred.senha) {
-            document.getElementById('inputAdminEmail').value = cred.codigo;
-            document.getElementById('inputAdminSenha').value = cred.senha;
-            abrirTelaAdmin();
-            fazerLoginAdmin(true);
-            return;
-          }
-        } catch (e) {}
-      }
-
+      // 2. Link dos Alunos (domínio principal)
       const matSalva = localStorage.getItem('meu_espaco_matricula');
       if (matSalva) {
         document.getElementById('inputMatricula').value = matSalva;
@@ -1915,9 +1896,11 @@
 
     function sairAdmin() {
       localStorage.removeItem('meu_espaco_admin_auth');
+      localStorage.removeItem('meu_espaco_admin_aba');
       estadoAdmin = null;
       document.getElementById('viewPainelAdmin').classList.add('hidden');
-      document.getElementById('viewLoginAluno').classList.remove('hidden');
+      document.getElementById('viewLoginAluno').classList.add('hidden');
+      document.getElementById('viewLoginAdmin').classList.remove('hidden');
     }
 
     async function apiGet(params) {
@@ -3426,6 +3409,14 @@
         filtrarAlertasLocaisEquipe();
         renderizarPainelAdmin();
 
+        const abaSalva = localStorage.getItem('meu_espaco_admin_aba');
+        if (abaSalva && abaSalva !== 'alunos') {
+          const btnAba = document.querySelector(`#adminTabs .nav-tab[onclick*="'${abaSalva}'"]`);
+          if (btnAba && !btnAba.classList.contains('hidden')) {
+            mudarAbaAdmin(abaSalva, btnAba);
+          }
+        }
+
         document.getElementById('viewLoginAdmin').classList.add('hidden');
         document.getElementById('viewPainelAdmin').classList.remove('hidden');
       } catch (e) {
@@ -3749,6 +3740,7 @@
     }
 
     function mudarAbaAdmin(aba, btnEl) {
+      localStorage.setItem('meu_espaco_admin_aba', aba);
       document.querySelectorAll('#adminTabs .nav-tab').forEach(b => b.classList.remove('active'));
       btnEl.classList.add('active');
 

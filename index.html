@@ -1816,11 +1816,43 @@
       });
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+   window.addEventListener('DOMContentLoaded', () => {
       registrarManifestPWA();
       removerBannerNetlify();
       setTimeout(removerBannerNetlify, 1200);
       setTimeout(removerBannerNetlify, 3500);
+
+      // 1. Verifica primeiro se já existe sessão ativa de Professor/Admin salva
+      const adminSalvo = localStorage.getItem('meu_espaco_admin_auth');
+      if (adminSalvo) {
+        try {
+          const cred = JSON.parse(adminSalvo);
+          if (cred && cred.codigo && cred.senha) {
+            document.getElementById('inputAdminEmail').value = cred.codigo;
+            document.getElementById('inputAdminSenha').value = cred.senha;
+            // Oculta a tela de login do aluno imediatamente para não piscar
+            document.getElementById('viewLoginAluno').classList.add('hidden');
+            document.getElementById('viewLoginAdmin').classList.remove('hidden');
+            fazerLoginAdmin(true);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Verifica se já existe sessão ativa de Aluno salva
+      const matSalva = localStorage.getItem('meu_espaco_matricula');
+      if (matSalva) {
+        document.getElementById('inputMatricula').value = matSalva;
+        fazerLoginAluno(true);
+        return;
+      }
+
+      // 3. Só abre a tela de login da equipe pela URL se NÃO houver ninguém logado
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('acesso') === 'equipe' || params.get('admin') === '1') {
+        abrirTelaAdmin();
+      }
+    });
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('acesso') === 'equipe' || params.get('admin') === '1') {

@@ -1414,16 +1414,36 @@
       <!-- ADMIN: AVALIAÇÃO FÍSICA -->
       <div id="abaAdminAvaliacao" class="hidden">
         <div class="card">
-          <h3 style="margin-bottom: 14px;">Nova Avaliação Física</h3>
+          <div class="card-header" style="margin-bottom:14px;">
+            <div>
+              <h3>Nova Avaliação Física</h3>
+              <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Preencha as medidas, capture as fotos e gere o relatório Antes x Depois.</p>
+            </div>
+            <button type="button" id="btnRelatorioAvAdmin" class="btn btn-secondary btn-sm" onclick="gerarRelatorioAntesDepoisAdmin()">
+              🖨️ Relatório Antes x Depois
+            </button>
+          </div>
+
           <div class="input-group">
             <label>Selecionar Aluno</label>
             <select id="selAlunoAvaliacao"></select>
           </div>
+
           <div class="form-grid-2">
-            <div class="input-group"><label>Peso Atual (kg)</label><input type="text" id="avPeso" placeholder="Ex: 76.5" /></div>
-            <div class="input-group"><label>Altura (cm)</label><input type="text" id="avAltura" placeholder="Ex: 175" /></div>
-            <div class="input-group"><label>% Gordura</label><input type="text" id="avGordura" placeholder="Ex: 14.5" /></div>
-            <div class="input-group"><label>Tórax (cm)</label><input type="text" id="avTorax" /></div>
+            <div class="input-group"><label>Peso Atual (kg)</label><input type="text" id="avPeso" placeholder="Ex: 76.5" oninput="atualizarImcTempoReal()" /></div>
+            <div class="input-group"><label>Altura (cm)</label><input type="text" id="avAltura" placeholder="Ex: 175" oninput="atualizarImcTempoReal()" /></div>
+          </div>
+
+          <div id="boxImcTempoReal" style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span style="font-size:0.72rem; color:var(--text-secondary); text-transform:uppercase; font-weight:700; display:block;">IMC Calculado Automaticamente</span>
+              <strong id="avImcValor" style="font-size:1.1rem; color:var(--text-primary);">--</strong>
+            </div>
+            <span id="avImcClassificacao" class="badge">Informe peso e altura</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="input-group"><label>Peito (cm)</label><input type="text" id="avPeito" /></div>
             <div class="input-group"><label>Cintura (cm)</label><input type="text" id="avCintura" /></div>
             <div class="input-group"><label>Abdômen (cm)</label><input type="text" id="avAbdomen" /></div>
             <div class="input-group"><label>Quadril (cm)</label><input type="text" id="avQuadril" /></div>
@@ -1434,6 +1454,46 @@
             <div class="input-group"><label>Panturrilha Dir. (cm)</label><input type="text" id="avPantD" /></div>
             <div class="input-group"><label>Panturrilha Esq. (cm)</label><input type="text" id="avPantE" /></div>
           </div>
+
+          <!-- REGISTRO FOTOGRÁFICO DA AVALIAÇÃO (SALVO NA PASTA DO ALUNO NO DRIVE) -->
+          <div style="margin: 6px 0 14px; padding: 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+              <strong style="font-size:0.86rem;">📸 Fotos da Avaliação (Opcional)</strong>
+              <span style="font-size:0.74rem; color:var(--text-secondary);">Salvas automaticamente na pasta do aluno no Google Drive</span>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+              <div style="background:var(--bg-card); border:1px dashed var(--border); border-radius:10px; padding:10px; text-align:center;">
+                <div style="font-size:0.78rem; font-weight:700; margin-bottom:6px;">Frente</div>
+                <img id="prevFotoFrente" class="hidden" style="width:100%; height:120px; object-fit:cover; border-radius:8px; margin-bottom:6px;" />
+                <input type="file" id="inputFotoFrente" accept="image/*" capture="environment" class="hidden" onchange="processarFotoAvaliacao('frente', this)" />
+                <div style="display:flex; gap:4px; justify-content:center;">
+                  <button type="button" class="btn btn-secondary btn-sm" style="font-size:0.75rem; padding:6px 8px;" onclick="document.getElementById('inputFotoFrente').click()">📷 Tirar / Escolher</button>
+                  <button type="button" id="btnRemFotoFrente" class="btn btn-danger btn-sm hidden" style="font-size:0.75rem; padding:6px 8px;" onclick="removerFotoAvaliacao('frente')">✕</button>
+                </div>
+              </div>
+
+              <div style="background:var(--bg-card); border:1px dashed var(--border); border-radius:10px; padding:10px; text-align:center;">
+                <div style="font-size:0.78rem; font-weight:700; margin-bottom:6px;">Perfil / Lado</div>
+                <img id="prevFotoLado" class="hidden" style="width:100%; height:120px; object-fit:cover; border-radius:8px; margin-bottom:6px;" />
+                <input type="file" id="inputFotoLado" accept="image/*" capture="environment" class="hidden" onchange="processarFotoAvaliacao('lado', this)" />
+                <div style="display:flex; gap:4px; justify-content:center;">
+                  <button type="button" class="btn btn-secondary btn-sm" style="font-size:0.75rem; padding:6px 8px;" onclick="document.getElementById('inputFotoLado').click()">📷 Tirar / Escolher</button>
+                  <button type="button" id="btnRemFotoLado" class="btn btn-danger btn-sm hidden" style="font-size:0.75rem; padding:6px 8px;" onclick="removerFotoAvaliacao('lado')">✕</button>
+                </div>
+              </div>
+
+              <div style="background:var(--bg-card); border:1px dashed var(--border); border-radius:10px; padding:10px; text-align:center;">
+                <div style="font-size:0.78rem; font-weight:700; margin-bottom:6px;">Costas</div>
+                <img id="prevFotoCostas" class="hidden" style="width:100%; height:120px; object-fit:cover; border-radius:8px; margin-bottom:6px;" />
+                <input type="file" id="inputFotoCostas" accept="image/*" capture="environment" class="hidden" onchange="processarFotoAvaliacao('costas', this)" />
+                <div style="display:flex; gap:4px; justify-content:center;">
+                  <button type="button" class="btn btn-secondary btn-sm" style="font-size:0.75rem; padding:6px 8px;" onclick="document.getElementById('inputFotoCostas').click()">📷 Tirar / Escolher</button>
+                  <button type="button" id="btnRemFotoCostas" class="btn btn-danger btn-sm hidden" style="font-size:0.75rem; padding:6px 8px;" onclick="removerFotoAvaliacao('costas')">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="input-group">
             <label>Observações da Avaliação</label>
             <textarea id="avObs" rows="2" placeholder="Anotações sobre postura, evolução, metas..."></textarea>
@@ -3167,9 +3227,12 @@
       hist.forEach(av => {
         let bruto = '';
         if (campo === 'pesoAtual') { bruto = av.pesoAtual; unidade = ' kg'; }
-        else if (campo === 'gordura') { bruto = av.gordura; unidade = '%'; }
         else if (campo === 'imc') { bruto = av.imc; unidade = ''; }
-        else if (av.medidas && av.medidas[campo] !== undefined) { bruto = av.medidas[campo]; unidade = ' cm'; }
+        else if (av.medidas) {
+          const valMed = av.medidas[campo] !== undefined ? av.medidas[campo] : (campo === 'Peito' ? av.medidas['Tórax'] : '');
+          bruto = valMed;
+          unidade = ' cm';
+        }
 
         const num = parseFloat(String(bruto || '').replace(',', '.'));
         if (!isNaN(num)) {
@@ -3200,7 +3263,17 @@
       const histAv = estadoAluno.avaliacoesHistorico || (av ? [av] : []);
       const cargas = estadoAluno.historicoCargas || [];
 
-      let html = '';
+      let html = `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-color:rgba(99,208,24,0.35);">
+          <div>
+            <strong style="font-size:0.95rem; display:block;">📄 Relatório de Evolução (Antes x Depois)</strong>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">Compare suas medidas, desempenho de cargas e fotos para troca de ficha.</span>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="gerarRelatorioAntesDepoisAluno()">
+            🖨️ Imprimir / PDF Antes x Depois
+          </button>
+        </div>
+      `;
 
       // 1. GRÁFICO DE EVOLUÇÃO DE CARGAS
       if (cargas.length > 0) {
@@ -3244,11 +3317,10 @@
       if (histAv.length > 0) {
         const opcoesMedidas = [
           { val: 'pesoAtual', label: 'Peso Corporal (kg)' },
-          { val: 'gordura', label: 'Percentual de Gordura (%)' },
           { val: 'imc', label: 'IMC' },
+          { val: 'Peito', label: 'Peito (cm)' },
           { val: 'Cintura', label: 'Cintura (cm)' },
           { val: 'Abdômen', label: 'Abdômen (cm)' },
-          { val: 'Tórax', label: 'Tórax (cm)' },
           { val: 'Quadril', label: 'Quadril (cm)' },
           { val: 'Braço Dir.', label: 'Braço Direito (cm)' },
           { val: 'Braço Esq.', label: 'Braço Esquerdo (cm)' },
@@ -3308,28 +3380,54 @@
               <div class="stat-box">
                 <div class="stat-label">IMC</div>
                 <div class="stat-value">${av.imc || '--'}</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">% Gordura</div>
-                <div class="stat-value">${av.gordura ? av.gordura + '%' : '--'}</div>
-                <div class="stat-diff">${avIni ? calcDiff(av.gordura, avIni.gordura, '%') : ''}</div>
+                <div class="stat-diff">${av.imc ? classificarImcTexto(av.imc) : ''}</div>
               </div>
             </div>
         `;
 
         const medidas = av.medidas || {};
-        const entradasMed = Object.entries(medidas).filter(([, v]) => String(v || '').trim() !== '');
+        const entradasMed = Object.entries(medidas)
+          .map(([k, v]) => [k === 'Tórax' ? 'Peito' : k, v])
+          .filter(([, v]) => String(v || '').trim() !== '');
         if (entradasMed.length > 0) {
           html += `<h4 style="margin:14px 0 8px; font-size:0.88rem; color:var(--text-secondary);">Perimetria (cm)</h4>
             <div class="stats-grid">
-              ${entradasMed.map(([k, v]) => `
-                <div class="stat-box">
-                  <div class="stat-label">${escapeHtml(k)}</div>
-                  <div class="stat-value">${escapeHtml(v)} cm</div>
-                  <div class="stat-diff">${avIni && avIni.medidas ? calcDiff(v, avIni.medidas[k], ' cm') : ''}</div>
-                </div>
-              `).join('')}
+              ${entradasMed.map(([k, v]) => {
+                const vIni = avIni && avIni.medidas ? (avIni.medidas[k] !== undefined ? avIni.medidas[k] : (k === 'Peito' ? avIni.medidas['Tórax'] : '')) : '';
+                return `
+                  <div class="stat-box">
+                    <div class="stat-label">${escapeHtml(k)}</div>
+                    <div class="stat-value">${escapeHtml(v)} cm</div>
+                    <div class="stat-diff">${avIni ? calcDiff(v, vIni, ' cm') : ''}</div>
+                  </div>
+                `;
+              }).join('')}
             </div>`;
+        }
+
+        const fotosAtual = av.fotos || {};
+        const fotosIni = (avIni && avIni.fotos) ? avIni.fotos : {};
+        const temFotosAtual = fotosAtual.frente || fotosAtual.lado || fotosAtual.costas;
+        const temFotosIni = fotosIni.frente || fotosIni.lado || fotosIni.costas;
+
+        if (temFotosAtual || temFotosIni) {
+          html += `<h4 style="margin:16px 0 8px; font-size:0.88rem; color:var(--text-secondary);">📸 Registro Fotográfico (Antes x Depois)</h4>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px;">`;
+          ['frente', 'lado', 'costas'].forEach(pos => {
+            const rot = pos === 'frente' ? 'Frente' : (pos === 'lado' ? 'Perfil / Lado' : 'Costas');
+            if (fotosIni[pos] || fotosAtual[pos]) {
+              html += `
+                <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center;">
+                  <div style="font-size:0.76rem; font-weight:700; margin-bottom:6px;">${rot}</div>
+                  <div style="display:grid; grid-template-columns:${fotosIni[pos] && fotosAtual[pos] ? '1fr 1fr' : '1fr'}; gap:6px;">
+                    ${fotosIni[pos] ? `<div><span style="font-size:0.66rem; color:var(--text-secondary); display:block;">Antes (${escapeHtml(avIni.data || '')})</span><img src="${escapeHtml(fotosIni[pos])}" style="width:100%; height:135px; object-fit:cover; border-radius:6px; margin-top:2px;" /></div>` : ''}
+                    ${fotosAtual[pos] ? `<div><span style="font-size:0.66rem; color:var(--accent); display:block;">Atual (${escapeHtml(av.data || '')})</span><img src="${escapeHtml(fotosAtual[pos])}" style="width:100%; height:135px; object-fit:cover; border-radius:6px; margin-top:2px;" /></div>` : ''}
+                  </div>
+                </div>
+              `;
+            }
+          });
+          html += `</div>`;
         }
 
         if (av.observacoes) {
@@ -4199,6 +4297,85 @@
       } catch (e) {}
     }
 
+    const fotosAvaliacaoBuffer = { frente: '', lado: '', costas: '' };
+
+    function classificarImcTexto(imcBruto) {
+      const val = parseFloat(String(imcBruto || '').replace(',', '.'));
+      if (isNaN(val) || val <= 0) return '';
+      if (val < 18.5) return 'Abaixo do peso';
+      if (val < 25) return 'Peso normal';
+      if (val < 30) return 'Sobrepeso';
+      if (val < 35) return 'Obesidade Grau I';
+      if (val < 40) return 'Obesidade Grau II';
+      return 'Obesidade Grau III';
+    }
+
+    function atualizarImcTempoReal() {
+      const peso = parseFloat(String(document.getElementById('avPeso').value || '').replace(',', '.'));
+      const alt = parseFloat(String(document.getElementById('avAltura').value || '').replace(',', '.'));
+      const valEl = document.getElementById('avImcValor');
+      const clsEl = document.getElementById('avImcClassificacao');
+      if (!valEl || !clsEl) return;
+
+      if (peso > 0 && alt > 0) {
+        const altM = alt > 3 ? alt / 100 : alt;
+        const imc = peso / (altM * altM);
+        const imcFmt = imc.toFixed(1).replace('.', ',');
+        const faixa = classificarImcTexto(imc);
+        valEl.textContent = imcFmt + ' kg/m²';
+        clsEl.textContent = faixa;
+        clsEl.className = 'badge ' + (imc >= 18.5 && imc < 25 ? 'badge-success' : 'badge-warning');
+      } else {
+        valEl.textContent = '--';
+        clsEl.textContent = 'Informe peso e altura';
+        clsEl.className = 'badge';
+      }
+    }
+
+    function processarFotoAvaliacao(posicao, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 960;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const comprimida = canvas.toDataURL('image/jpeg', 0.78);
+          fotosAvaliacaoBuffer[posicao] = comprimida;
+
+          const cap = posicao.charAt(0).toUpperCase() + posicao.slice(1);
+          const prev = document.getElementById('prevFoto' + cap);
+          const btnRem = document.getElementById('btnRemFoto' + cap);
+          if (prev) { prev.src = comprimida; prev.classList.remove('hidden'); }
+          if (btnRem) btnRem.classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removerFotoAvaliacao(posicao) {
+      fotosAvaliacaoBuffer[posicao] = '';
+      const cap = posicao.charAt(0).toUpperCase() + posicao.slice(1);
+      const inp = document.getElementById('inputFoto' + cap);
+      const prev = document.getElementById('prevFoto' + cap);
+      const btnRem = document.getElementById('btnRemFoto' + cap);
+      if (inp) inp.value = '';
+      if (prev) { prev.src = ''; prev.classList.add('hidden'); }
+      if (btnRem) btnRem.classList.add('hidden');
+    }
+
     async function salvarAvaliacaoAdmin() {
       const idAluno = document.getElementById('selAlunoAvaliacao').value;
       const msgEl = document.getElementById('msgAvaliacaoAdmin');
@@ -4213,7 +4390,7 @@
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<span class="loader"></span> Salvando...';
+      btn.innerHTML = '<span class="loader"></span> Salvando avaliação e fotos...';
       msgEl.classList.add('hidden');
 
       try {
@@ -4224,8 +4401,7 @@
           idAluno,
           pesoAtual: document.getElementById('avPeso').value.trim(),
           altura: document.getElementById('avAltura').value.trim(),
-          gordura: document.getElementById('avGordura').value.trim(),
-          torax: document.getElementById('avTorax').value.trim(),
+          peito: document.getElementById('avPeito').value.trim(),
           cintura: document.getElementById('avCintura').value.trim(),
           abdomen: document.getElementById('avAbdomen').value.trim(),
           quadril: document.getElementById('avQuadril').value.trim(),
@@ -4235,24 +4411,355 @@
           coxaE: document.getElementById('avCoxaE').value.trim(),
           panturrilhaD: document.getElementById('avPantD').value.trim(),
           panturrilhaE: document.getElementById('avPantE').value.trim(),
-          observacoes: document.getElementById('avObs').value.trim()
+          observacoes: document.getElementById('avObs').value.trim(),
+          fotos: {
+            frente: fotosAvaliacaoBuffer.frente,
+            lado: fotosAvaliacaoBuffer.lado,
+            costas: fotosAvaliacaoBuffer.costas
+          }
         });
 
         if (resp.ok) {
-          ['avPeso','avAltura','avGordura','avTorax','avCintura','avAbdomen','avQuadril','avBracoD','avBracoE','avCoxaD','avCoxaE','avPantD','avPantE','avObs']
+          ['avPeso','avAltura','avPeito','avCintura','avAbdomen','avQuadril','avBracoD','avBracoE','avCoxaD','avCoxaE','avPantD','avPantE','avObs']
             .forEach(id => document.getElementById(id).value = '');
+          atualizarImcTempoReal();
+          ['frente', 'lado', 'costas'].forEach(pos => removerFotoAvaliacao(pos));
           msgEl.style.background = 'var(--success-soft)';
           msgEl.style.color = '#bef264';
-          msgEl.textContent = '✅ Avaliação física registrada com sucesso!';
+          const avisoDrive = (resp.fotos && resp.fotos.pastaUrl)
+            ? ' As fotos foram salvas na pasta do aluno no Google Drive!'
+            : '';
+          msgEl.textContent = '✅ Avaliação física registrada com sucesso!' + avisoDrive;
+          msgEl.classList.remove('hidden');
+        } else {
+          msgEl.style.background = 'var(--danger-soft)';
+          msgEl.style.color = '#fca5a5';
+          msgEl.textContent = resp.erro || 'Não foi possível salvar a avaliação.';
           msgEl.classList.remove('hidden');
         }
       } catch (e) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
         msgEl.textContent = 'Erro ao salvar avaliação.';
         msgEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Salvar Avaliação';
       }
+    }
+
+    function gerarRelatorioAntesDepoisAluno() {
+      if (!estadoAluno) return;
+      abrirJanelaRelatorioAntesDepois(estadoAluno);
+    }
+
+    async function gerarRelatorioAntesDepoisAdmin() {
+      const idAluno = document.getElementById('selAlunoAvaliacao').value;
+      if (!idAluno) {
+        alert('Selecione um aluno na lista acima para gerar o relatório Antes x Depois.');
+        return;
+      }
+      const btn = document.getElementById('btnRelatorioAvAdmin');
+      const txtOrig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Gerando...';
+      try {
+        const dados = await apiGet({
+          action: 'adminAlunoDetalhes',
+          codigo: estadoAdmin.credenciais.codigo,
+          senha: estadoAdmin.credenciais.senha,
+          id: idAluno
+        });
+        if (!dados.ok) {
+          alert(dados.erro || 'Não foi possível carregar os dados do aluno.');
+          return;
+        }
+        abrirJanelaRelatorioAntesDepois(dados);
+      } catch (e) {
+        alert('Erro de conexão ao buscar histórico do aluno.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = txtOrig;
+      }
+    }
+
+    function abrirJanelaRelatorioAntesDepois(dados) {
+      const al = dados.aluno || {};
+      const histAv = dados.avaliacoesHistorico || (dados.avaliacao ? [dados.avaliacao] : []);
+      const avAntes = histAv.length > 0 ? histAv[0] : null;
+      const avDepois = histAv.length > 0 ? histAv[histAv.length - 1] : null;
+      const cargas = dados.historicoCargas || [];
+      const diasFreq = (dados.diasFrequencia || []).length;
+      const logoSrc = document.getElementById('logoPortal') ? document.getElementById('logoPortal').src : '';
+      const objetivo = String(al.objetivo || '').toLowerCase();
+      const querEmagrecer = /emagrec|perda|defin|secar|gordura/.test(objetivo);
+
+      const parseNum = (v) => {
+        const n = parseFloat(String(v || '').replace(',', '.'));
+        return isNaN(n) ? null : n;
+      };
+
+      const obterMed = (av, chave) => {
+        if (!av || !av.medidas) return '';
+        if (av.medidas[chave] !== undefined && av.medidas[chave] !== '') return av.medidas[chave];
+        if (chave === 'Peito' && av.medidas['Tórax']) return av.medidas['Tórax'];
+        return '';
+      };
+
+      const linhasComparativo = [];
+      const melhorias = [];
+      const atencoes = [];
+
+      const avaliarIndicador = (nome, valA, valD, unit, regra) => {
+        const nA = parseNum(valA);
+        const nD = parseNum(valD);
+        if (nA === null && nD === null) return;
+        let diffTxt = '--';
+        let statusTxt = 'Registro único';
+        let cor = '#475569';
+
+        if (nA !== null && nD !== null && histAv.length > 1) {
+          const diff = Number((nD - nA).toFixed(1));
+          const sinal = diff > 0 ? '+' : '';
+          diffTxt = diff === 0 ? '0' + unit : `${sinal}${diff}${unit}`;
+
+          if (diff === 0) {
+            statusTxt = 'Manteve';
+            cor = '#475569';
+          } else if (regra === 'menor_melhor') {
+            if (diff < 0) {
+              statusTxt = 'Melhorou (reduziu)';
+              cor = '#15803d';
+              melhorias.push(`${nome}: reduziu ${Math.abs(diff)}${unit} (${nA}${unit} → ${nD}${unit})`);
+            } else {
+              statusTxt = 'Atenção (aumentou)';
+              cor = '#b91c1c';
+              atencoes.push(`${nome}: aumentou ${diff}${unit} (${nA}${unit} → ${nD}${unit})`);
+            }
+          } else if (regra === 'maior_melhor') {
+            if (diff > 0) {
+              statusTxt = 'Evoluiu (ganho)';
+              cor = '#15803d';
+              melhorias.push(`${nome}: ganhou +${diff}${unit} (${nA}${unit} → ${nD}${unit})`);
+            } else {
+              statusTxt = 'Atenção (reduziu)';
+              cor = '#b91c1c';
+              atencoes.push(`${nome}: reduziu ${Math.abs(diff)}${unit} (${nA}${unit} → ${nD}${unit})`);
+            }
+          } else {
+            // Peso / IMC depende do objetivo
+            if (querEmagrecer) {
+              if (diff < 0) {
+                statusTxt = 'Melhorou';
+                cor = '#15803d';
+                melhorias.push(`${nome}: reduziu ${Math.abs(diff)}${unit} (${nA}${unit} → ${nD}${unit})`);
+              } else {
+                statusTxt = 'Atenção';
+                cor = '#b91c1c';
+                atencoes.push(`${nome}: subiu +${diff}${unit} (${nA}${unit} → ${nD}${unit})`);
+              }
+            } else {
+              statusTxt = diff > 0 ? 'Ganho de massa' : 'Redução';
+              cor = '#0f172a';
+            }
+          }
+        }
+
+        linhasComparativo.push(`
+          <tr>
+            <td><strong>${escapeHtml(nome)}</strong></td>
+            <td>${nA !== null ? escapeHtml(String(valA)) + unit : '--'}</td>
+            <td>${nD !== null ? escapeHtml(String(valD)) + unit : '--'}</td>
+            <td style="font-weight:700; color:${cor};">${escapeHtml(diffTxt)}</td>
+            <td style="font-weight:700; color:${cor};">${escapeHtml(statusTxt)}</td>
+          </tr>
+        `);
+      };
+
+      if (avAntes || avDepois) {
+        avaliarIndicador('Peso Corporal', avAntes ? avAntes.pesoAtual : '', avDepois ? avDepois.pesoAtual : '', ' kg', 'objetivo');
+        avaliarIndicador('IMC', avAntes ? avAntes.imc : '', avDepois ? avDepois.imc : '', '', 'objetivo');
+        ['Peito', 'Cintura', 'Abdômen', 'Quadril', 'Braço Dir.', 'Braço Esq.', 'Coxa Dir.', 'Coxa Esq.', 'Panturrilha Dir.', 'Panturrilha Esq.'].forEach(m => {
+          const regra = (m === 'Cintura' || m === 'Abdômen') ? 'menor_melhor' : 'maior_melhor';
+          avaliarIndicador(m, obterMed(avAntes, m), obterMed(avDepois, m), ' cm', regra);
+        });
+      }
+
+      // Evolução de cargas por exercício
+      const cargasPorEx = {};
+      cargas.forEach(c => {
+        if (!cargasPorEx[c.exercicio]) cargasPorEx[c.exercicio] = [];
+        cargasPorEx[c.exercicio].push(c);
+      });
+      const linhasCargas = Object.entries(cargasPorEx).map(([ex, lista]) => {
+        const ini = lista[0].carga;
+        const fim = lista[lista.length - 1].carga;
+        const diff = Number((fim - ini).toFixed(1));
+        const pct = ini > 0 ? Math.round((diff / ini) * 100) : 0;
+        if (diff > 0) melhorias.push(`Força em ${ex}: ${ini} kg → ${fim} kg (+${pct}%)`);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(ex)}</strong></td>
+            <td>${ini} kg</td>
+            <td>${fim} kg</td>
+            <td style="font-weight:700; color:${diff >= 0 ? '#15803d' : '#b91c1c'};">${diff > 0 ? '+' : ''}${diff} kg (${pct > 0 ? '+' : ''}${pct}%)</td>
+          </tr>
+        `;
+      });
+
+      const fotosA = (avAntes && avAntes.fotos) ? avAntes.fotos : {};
+      const fotosD = (avDepois && avDepois.fotos) ? avDepois.fotos : {};
+      const temFotos = fotosA.frente || fotosA.lado || fotosA.costas || fotosD.frente || fotosD.lado || fotosD.costas;
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert('Permita pop-ups no navegador para abrir o relatório imprimível.');
+        return;
+      }
+
+      win.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório Antes x Depois - ${escapeHtml(al.nome || 'Aluno')}</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; }
+    .sheet { max-width: 820px; margin: 0 auto; background: #ffffff; padding: 28px 32px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .no-print { display: flex; justify-content: flex-end; gap: 10px; max-width: 820px; margin: 0 auto 14px; }
+    .btn-print { background: #63d018; color: #052e16; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 18px; }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { font-size: 12px; color: #475569; margin: 0; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 18px; font-size: 13px; }
+    h2 { font-size: 15px; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #cbd5e1; text-transform: uppercase; letter-spacing: 0.03em; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #0f172a; color: #ffffff; font-size: 12px; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .diag-box { border-radius: 8px; padding: 12px; font-size: 13px; }
+    .diag-ok { background: #f0fdf4; border: 1px solid #86efac; }
+    .diag-warn { background: #fef2f2; border: 1px solid #fca5a5; }
+    .diag-box ul { margin: 6px 0 0 18px; padding: 0; }
+    .diag-box li { margin-bottom: 4px; }
+    .fotos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .foto-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; text-align: center; }
+    .foto-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .foto-pair img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; }
+    .footer-sign { margin-top: 28px; display: flex; justify-content: space-between; gap: 24px; font-size: 12px; color: #475569; }
+    .sign-line { flex: 1; border-top: 1px solid #64748b; padding-top: 6px; text-align: center; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .sheet { box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+  </div>
+  <div class="sheet">
+    <div class="header">
+      <div class="header-left">
+        ${logoSrc ? `<img src="${logoSrc}" alt="Logo" />` : ''}
+        <div>
+          <h1>Academia Meu Espaço</h1>
+          <p class="sub">Relatório de Evolução Física &amp; Desempenho (Antes x Depois — Troca de Ficha)</p>
+        </div>
+      </div>
+      <div style="text-align:right; font-size:12px;">
+        <strong>Emissão:</strong> ${new Date().toLocaleDateString('pt-BR')}<br/>
+        <strong>Frequência:</strong> ${diasFreq} treino(s) concluído(s)
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div><strong>Aluno(a):</strong> ${escapeHtml(al.nome || '--')}</div>
+      <div><strong>Carteirinha:</strong> ${escapeHtml(al.matricula || '--')}</div>
+      <div><strong>Nível:</strong> ${escapeHtml(al.nivel || '--')}</div>
+      <div><strong>Objetivo:</strong> ${escapeHtml(al.objetivo || '--')}</div>
+      <div><strong>Professor:</strong> ${escapeHtml(al.professor || 'Equipe')}</div>
+      <div><strong>Período:</strong> ${escapeHtml(avAntes ? avAntes.data : '--')} até ${escapeHtml(avDepois ? avDepois.data : '--')}</div>
+    </div>
+
+    <h2>1. Comparativo Corporal (Antes x Depois)</h2>
+    ${linhasComparativo.length > 0 ? `
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>Antes (${escapeHtml(avAntes ? avAntes.data : '-')})</th>
+            <th>Depois (${escapeHtml(avDepois ? avDepois.data : '-')})</th>
+            <th>Variação</th>
+            <th>Diagnóstico</th>
+          </tr>
+        </thead>
+        <tbody>${linhasComparativo.join('')}</tbody>
+      </table>
+    ` : '<p style="font-size:13px; color:#475569;">Nenhuma medida registrada ainda para este aluno.</p>'}
+
+    <h2>2. Análise de Resultados &amp; Parecer para Nova Ficha</h2>
+    <div class="diag-grid">
+      <div class="diag-box diag-ok">
+        <strong style="color:#15803d;">✅ O que melhorou / Evoluiu</strong>
+        ${melhorias.length > 0
+          ? `<ul>${melhorias.slice(0, 8).map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>`
+          : '<p style="margin:6px 0 0;">Registre ao menos duas avaliações ou cargas de treino para comparar a evolução.</p>'}
+      </div>
+      <div class="diag-box diag-warn">
+        <strong style="color:#b91c1c;">⚠️ Pontos de Atenção para Próxima Ficha</strong>
+        ${atencoes.length > 0
+          ? `<ul>${atencoes.slice(0, 8).map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>`
+          : '<p style="margin:6px 0 0;">Nenhum retrocesso identificado nas medidas avaliadas. Manter progressão de cargas e constância.</p>'}
+      </div>
+    </div>
+    ${avDepois && avDepois.observacoes ? `<p style="font-size:13px; margin-top:10px;"><strong>Observações do Professor:</strong> ${escapeHtml(avDepois.observacoes)}</p>` : ''}
+
+    <h2>3. Evolução de Desempenho e Cargas nos Treinos</h2>
+    ${linhasCargas.length > 0 ? `
+      <table>
+        <thead>
+          <tr>
+            <th>Exercício</th>
+            <th>Carga Inicial</th>
+            <th>Carga Atual</th>
+            <th>Progresso</th>
+          </tr>
+        </thead>
+        <tbody>${linhasCargas.join('')}</tbody>
+      </table>
+    ` : '<p style="font-size:13px; color:#475569;">Ainda não há registros de cargas salvas nos treinos.</p>'}
+
+    ${temFotos ? `
+      <h2>4. Comparativo Fotográfico (Antes x Depois)</h2>
+      <div class="fotos-grid">
+        ${['frente', 'lado', 'costas'].map(pos => {
+          const rot = pos === 'frente' ? 'Frente' : (pos === 'lado' ? 'Perfil / Lado' : 'Costas');
+          return `
+            <div class="foto-card">
+              <strong style="font-size:12px;">${rot}</strong>
+              <div class="foto-pair">
+                <div><small>Antes</small><br/>${fotosA[pos] ? `<img src="${escapeHtml(fotosA[pos])}" />` : '<span style="font-size:11px; color:#94a3b8;">Sem foto</span>'}</div>
+                <div><small>Depois</small><br/>${fotosD[pos] ? `<img src="${escapeHtml(fotosD[pos])}" />` : '<span style="font-size:11px; color:#94a3b8;">Sem foto</span>'}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    ` : ''}
+
+    <div class="footer-sign">
+      <div class="sign-line">Assinatura do Professor / Avaliador</div>
+      <div class="sign-line">Assinatura do Aluno(a)</div>
+    </div>
+  </div>
+</body>
+</html>`);
+      win.document.close();
     }
 
     function renderizarHistoricoETop3Admin() {

@@ -1366,49 +1366,44 @@
             </button>
           </div>
           <div id="avisoModoEdicaoTreino" class="hidden" style="background:var(--accent-soft); border:1px solid rgba(99, 208, 24, 0.4); color:#bef264; border-radius:10px; padding:9px 12px; font-size:0.82rem; margin-bottom:12px;"></div>
-          <div class="form-grid-2">
-            <div class="input-group">
-              <label>Selecionar Aluno</label>
-              <select id="selAlunoTreino" onchange="carregarTreinosDoAlunoAdmin()"></select>
-            </div>
-            <div class="input-group">
-              <label>Divisão</label>
-              <select id="selDivisaoTreino">
-                <option value="A">A</option>
-                <option value="B">B</option>
-                <option value="C">C</option>
-                <option value="D">D</option>
-                <option value="E">E</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label>Título do Treino</label>
-              <input type="text" id="inpTituloTreino" placeholder="Ex: Peito e Tríceps" />
-            </div>
-            <div class="input-group">
-              <label>Duração Estimada</label>
-              <input type="text" id="inpDuracaoTreino" value="50 min" />
+
+          <div class="input-group">
+            <label>Selecionar Aluno</label>
+            <select id="selAlunoTreino" onchange="carregarTreinosDoAlunoAdmin()"></select>
+          </div>
+
+          <div class="input-group">
+            <label>Selecione as Divisões que Deseja Montar</label>
+            <div id="checkboxesDivisoes" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <label class="pill active" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;">
+                <input type="checkbox" class="chk-divisao" value="A" checked onchange="alternarDivisoesSelecionadas()" style="width:16px; height:16px; accent-color:#061003;" />
+                Treino A
+              </label>
+              <label class="pill" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;">
+                <input type="checkbox" class="chk-divisao" value="B" onchange="alternarDivisoesSelecionadas()" style="width:16px; height:16px; accent-color:#061003;" />
+                Treino B
+              </label>
+              <label class="pill" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;">
+                <input type="checkbox" class="chk-divisao" value="C" onchange="alternarDivisoesSelecionadas()" style="width:16px; height:16px; accent-color:#061003;" />
+                Treino C
+              </label>
+              <label class="pill" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;">
+                <input type="checkbox" class="chk-divisao" value="D" onchange="alternarDivisoesSelecionadas()" style="width:16px; height:16px; accent-color:#061003;" />
+                Treino D
+              </label>
+              <label class="pill" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;">
+                <input type="checkbox" class="chk-divisao" value="E" onchange="alternarDivisoesSelecionadas()" style="width:16px; height:16px; accent-color:#061003;" />
+                Treino E
+              </label>
             </div>
           </div>
 
-          <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px; text-transform:uppercase;">
-            Modelos Prontos (Clique para preencher)
-          </label>
-          <div class="preset-bar">
-            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('peito_triceps')">Peito + Tríceps</button>
-            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('costas_biceps')">Costas + Bíceps</button>
-            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('pernas')">Pernas Completo</button>
-            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('ombros_abs')">Ombros + Abdômen</button>
-            <button type="button" class="preset-btn" onclick="aplicarModeloTreino('fullbody')">Full Body</button>
-            <button type="button" id="btnGerarTreinoIA" class="preset-btn" style="border-color: var(--accent); color: var(--accent); font-weight: 700; background: var(--accent-soft);" onclick="gerarTreinoComIAAdmin()">✨ Sugerir Treino com IA</button>
-          </div>
+          <!-- CONTAINER DINÂMICO DOS BLOCOS DE TREINO POR DIVISÃO -->
+          <div id="containerBlocosDivisoes"></div>
 
-          <div id="builderExercicios"></div>
-
-          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="adicionarLinhaExercicio()">+ Exercício</button>
-            <button type="button" id="btnSalvarTreinoAdmin" class="btn" style="flex:1;" onclick="salvarTreinoAdmin()">Salvar Divisão de Treino</button>
-          </div>
+          <button type="button" id="btnSalvarTreinoAdmin" class="btn" style="margin-top:8px;" onclick="salvarTreinoAdmin()">
+            Salvar Todas as Divisões Marcadas
+          </button>
           <div id="msgTreinoAdmin" class="alert-box hidden"></div>
         </div>
 
@@ -3818,10 +3813,8 @@
       renderizarHistoricoETop3Admin();
       if (ehAdmin) renderizarListaEquipeAdmin();
 
-      if (!document.getElementById('builderExercicios').children.length) {
-        adicionarLinhaExercicio();
-        adicionarLinhaExercicio();
-        adicionarLinhaExercicio();
+      if (!document.getElementById('containerBlocosDivisoes').children.length) {
+        alternarDivisoesSelecionadas();
       }
     }
 
@@ -4042,9 +4035,96 @@
       }
     }
 
-    /* BUILDER DE TREINOS */
-    function adicionarLinhaExercicio(dados = {}) {
-      const cont = document.getElementById('builderExercicios');
+    /* BUILDER DE TREINOS MULTI-DIVISÕES */
+    function obterDivisoesMarcadas() {
+      return Array.from(document.querySelectorAll('.chk-divisao:checked')).map(cb => cb.value);
+    }
+
+    function criarBlocoDivisaoHTML(div) {
+      const bloco = document.createElement('div');
+      bloco.id = `blocoDivisao_${div}`;
+      bloco.style.cssText = 'background:var(--bg-elevated); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px;';
+      bloco.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+          <strong style="font-size:0.98rem; color:var(--accent);">🏋️ Ficha • Treino ${div}</strong>
+          <span class="badge">Divisão ${div}</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="input-group">
+            <label>Título do Treino ${div} *</label>
+            <input type="text" id="inpTituloTreino_${div}" placeholder="Ex: Peito e Tríceps" />
+          </div>
+          <div class="input-group">
+            <label>Duração Estimada</label>
+            <input type="text" id="inpDuracaoTreino_${div}" value="50 min" />
+          </div>
+        </div>
+
+        <label style="display:block; font-size:0.74rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px; text-transform:uppercase;">
+          Modelos Prontos ou IA para o Treino ${div}
+        </label>
+        <div class="preset-bar">
+          <button type="button" class="preset-btn" onclick="aplicarModeloTreino('${div}', 'peito_triceps')">Peito + Tríceps</button>
+          <button type="button" class="preset-btn" onclick="aplicarModeloTreino('${div}', 'costas_biceps')">Costas + Bíceps</button>
+          <button type="button" class="preset-btn" onclick="aplicarModeloTreino('${div}', 'pernas')">Pernas Completo</button>
+          <button type="button" class="preset-btn" onclick="aplicarModeloTreino('${div}', 'ombros_abs')">Ombros + Abdômen</button>
+          <button type="button" class="preset-btn" onclick="aplicarModeloTreino('${div}', 'fullbody')">Full Body</button>
+          <button type="button" id="btnGerarTreinoIA_${div}" class="preset-btn" style="border-color: var(--accent); color: var(--accent); font-weight: 700; background: var(--accent-soft);" onclick="gerarTreinoComIAAdmin('${div}')">✨ Sugerir Treino ${div} com IA</button>
+        </div>
+
+        <div id="builderExercicios_${div}"></div>
+
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="adicionarLinhaExercicio('${div}')">+ Exercício no Treino ${div}</button>
+        </div>
+      `;
+      return bloco;
+    }
+
+    function alternarDivisoesSelecionadas() {
+      const container = document.getElementById('containerBlocosDivisoes');
+      if (!container) return;
+
+      document.querySelectorAll('#checkboxesDivisoes label').forEach(lbl => {
+        const cb = lbl.querySelector('.chk-divisao');
+        lbl.classList.toggle('active', cb && cb.checked);
+      });
+
+      const marcadas = obterDivisoesMarcadas();
+      const todas = ['A', 'B', 'C', 'D', 'E'];
+
+      todas.forEach(div => {
+        if (!marcadas.includes(div)) {
+          const existente = document.getElementById(`blocoDivisao_${div}`);
+          if (existente) existente.remove();
+        }
+      });
+
+      marcadas.forEach(div => {
+        let bloco = document.getElementById(`blocoDivisao_${div}`);
+        if (!bloco) {
+          bloco = criarBlocoDivisaoHTML(div);
+          container.appendChild(bloco);
+          adicionarLinhaExercicio(div);
+          adicionarLinhaExercicio(div);
+          adicionarLinhaExercicio(div);
+        } else {
+          container.appendChild(bloco);
+        }
+      });
+
+      const btnSalvar = document.getElementById('btnSalvarTreinoAdmin');
+      if (btnSalvar && !treinoEmEdicao) {
+        btnSalvar.textContent = marcadas.length > 1
+          ? `Salvar ${marcadas.length} Divisões (${marcadas.join(', ')})`
+          : (marcadas.length === 1 ? `Salvar Divisão ${marcadas[0]}` : 'Selecione ao menos 1 divisão');
+      }
+    }
+
+    function adicionarLinhaExercicio(div, dados = {}) {
+      const cont = document.getElementById(`builderExercicios_${div}`);
+      if (!cont) return;
       const row = document.createElement('div');
       row.className = 'builder-row';
       row.innerHTML = `
@@ -4057,19 +4137,20 @@
       cont.appendChild(row);
     }
 
-    function aplicarModeloTreino(chave) {
+    function aplicarModeloTreino(div, chave) {
       const itens = MODELOS_TREINO[chave] || [];
-      const cont = document.getElementById('builderExercicios');
+      const cont = document.getElementById(`builderExercicios_${div}`);
+      if (!cont) return;
       cont.innerHTML = '';
-      itens.forEach(it => adicionarLinhaExercicio(it));
+      itens.forEach(it => adicionarLinhaExercicio(div, it));
     }
 
-    async function gerarTreinoComIAAdmin() {
+    async function gerarTreinoComIAAdmin(div) {
       const idAluno = document.getElementById('selAlunoTreino').value;
-      const divisao = document.getElementById('selDivisaoTreino').value;
-      const foco = document.getElementById('inpTituloTreino').value.trim();
+      const focoEl = document.getElementById(`inpTituloTreino_${div}`);
+      const foco = focoEl ? focoEl.value.trim() : '';
       const msgEl = document.getElementById('msgTreinoAdmin');
-      const btn = document.getElementById('btnGerarTreinoIA');
+      const btn = document.getElementById(`btnGerarTreinoIA_${div}`);
 
       if (!idAluno) {
         msgEl.style.background = 'var(--danger-soft)';
@@ -4081,10 +4162,14 @@
       }
 
       const alunoObj = (estadoAdmin.alunos || []).find(a => String(a.idAluno) === String(idAluno)) || {};
+      const marcadas = obterDivisoesMarcadas();
+      const contextoDivisoes = marcadas.length > 1
+        ? `${foco} (Ficha completa dividida em ${marcadas.join(', ')})`
+        : foco;
 
       btn.disabled = true;
       const textoOriginal = btn.innerHTML;
-      btn.innerHTML = '⏳ Gerando treino com IA...';
+      btn.innerHTML = '⏳ Gerando com IA...';
       msgEl.classList.add('hidden');
 
       try {
@@ -4093,8 +4178,8 @@
           codigoAuth: estadoAdmin.credenciais.codigo,
           senhaAuth: estadoAdmin.credenciais.senha,
           aluno: alunoObj,
-          divisao,
-          foco
+          divisao: div,
+          foco: contextoDivisoes
         });
 
         if (!resp.ok || !resp.sugestao) {
@@ -4111,7 +4196,7 @@
           .map(l => l.trim())
           .filter(Boolean);
 
-        const cont = document.getElementById('builderExercicios');
+        const cont = document.getElementById(`builderExercicios_${div}`);
         cont.innerHTML = '';
 
         let tituloSugerido = '';
@@ -4121,7 +4206,6 @@
           const limpa = linha.replace(/^[*#\-]+\s*/, '').replace(/^\d+[.)]\s*/, '').trim();
           if (!limpa) return;
 
-          // Primeira linha sem padrão de séries (ex: 4x12) vira o título sugerido
           const temSeries = /\d+\s*[xX×]\s*\d+/.test(limpa);
           if (idx === 0 && !temSeries) {
             tituloSugerido = limpa
@@ -4135,7 +4219,6 @@
           let sr = '4x10-12';
           let desc = '60s';
 
-          // Extrai descanso entre parênteses no final, ex: (60s) ou (Descanso: 60s)
           const matchDesc = limpa.match(/\(([^)]+)\)\s*$/);
           let semDesc = limpa;
           if (matchDesc) {
@@ -4143,7 +4226,6 @@
             semDesc = limpa.slice(0, matchDesc.index).trim();
           }
 
-          // Separa Nome do Exercício - Séries x Repetições
           const partes = semDesc.split(/\s+[-–—]\s+|\s*:\s*/);
           if (partes.length >= 2) {
             nome = partes[0].replace(/\*+/g, '').trim();
@@ -4153,29 +4235,29 @@
           }
 
           if (nome) {
-            adicionarLinhaExercicio({ nome, sr, carga: '', desc });
+            adicionarLinhaExercicio(div, { nome, sr, carga: '', desc });
             adicionados++;
           }
         });
 
-        if (tituloSugerido && !document.getElementById('inpTituloTreino').value.trim()) {
-          document.getElementById('inpTituloTreino').value = tituloSugerido;
+        if (tituloSugerido && focoEl && !focoEl.value.trim()) {
+          focoEl.value = tituloSugerido;
         }
 
         if (adicionados === 0) {
-          adicionarLinhaExercicio();
+          adicionarLinhaExercicio(div);
         }
 
         msgEl.style.background = 'var(--success-soft)';
         msgEl.style.borderColor = 'rgba(99, 208, 24, 0.45)';
         msgEl.style.color = '#bef264';
-        msgEl.textContent = '✨ Sugestão gerada com IA! Revise os exercícios abaixo e clique em "Salvar Divisão de Treino".';
+        msgEl.textContent = `✨ Sugestão gerada para o Treino ${div}! Revise e salve abaixo.`;
         msgEl.classList.remove('hidden');
       } catch (e) {
         msgEl.style.background = 'var(--danger-soft)';
         msgEl.style.borderColor = 'rgba(239, 68, 68, 0.35)';
         msgEl.style.color = '#fca5a5';
-        msgEl.textContent = 'Erro de conexão ao consultar a IA. Verifique se a nova versão do Apps Script foi implantada.';
+        msgEl.textContent = 'Erro de conexão ao consultar a IA.';
         msgEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
@@ -4190,20 +4272,24 @@
       treinoEmEdicao = null;
       const aviso = document.getElementById('avisoModoEdicaoTreino');
       const btnCancelar = document.getElementById('btnCancelarEdicaoTreino');
-      const btnSalvar = document.getElementById('btnSalvarTreinoAdmin');
       if (aviso) aviso.classList.add('hidden');
       if (btnCancelar) btnCancelar.classList.add('hidden');
-      if (btnSalvar) btnSalvar.textContent = 'Salvar Divisão de Treino';
 
       if (limparCampos) {
-        document.getElementById('selDivisaoTreino').value = 'A';
-        document.getElementById('inpTituloTreino').value = '';
-        document.getElementById('inpDuracaoTreino').value = '50 min';
-        const cont = document.getElementById('builderExercicios');
-        cont.innerHTML = '';
-        adicionarLinhaExercicio();
-        adicionarLinhaExercicio();
-        adicionarLinhaExercicio();
+        document.querySelectorAll('.chk-divisao').forEach(cb => {
+          cb.checked = cb.value === 'A';
+        });
+        const container = document.getElementById('containerBlocosDivisoes');
+        if (container) container.innerHTML = '';
+        alternarDivisoesSelecionadas();
+      } else {
+        const marcadas = obterDivisoesMarcadas();
+        const btnSalvar = document.getElementById('btnSalvarTreinoAdmin');
+        if (btnSalvar) {
+          btnSalvar.textContent = marcadas.length > 1
+            ? `Salvar ${marcadas.length} Divisões (${marcadas.join(', ')})`
+            : (marcadas.length === 1 ? `Salvar Divisão ${marcadas[0]}` : 'Salvar Divisões');
+        }
       }
     }
 
@@ -4231,27 +4317,32 @@
         divisaoOriginal: div
       };
 
-      const selDiv = document.getElementById('selDivisaoTreino');
-      if ([...selDiv.options].some(o => o.value === div)) {
-        selDiv.value = div;
-      }
-      document.getElementById('inpTituloTreino').value = tituloLimpo;
-      document.getElementById('inpDuracaoTreino').value = t.duracao || '50 min';
+      document.querySelectorAll('.chk-divisao').forEach(cb => {
+        cb.checked = cb.value === div;
+      });
+      alternarDivisoesSelecionadas();
 
-      const cont = document.getElementById('builderExercicios');
-      cont.innerHTML = '';
-      const exercicios = parseExerciciosDescricao(t.descricao);
-      if (exercicios.length > 0) {
-        exercicios.forEach(ex => {
-          adicionarLinhaExercicio({
-            nome: ex.nome,
-            sr: ex.seriesReps,
-            carga: ex.carga,
-            desc: ex.descanso
+      const inpTitulo = document.getElementById(`inpTituloTreino_${div}`);
+      const inpDuracao = document.getElementById(`inpDuracaoTreino_${div}`);
+      if (inpTitulo) inpTitulo.value = tituloLimpo;
+      if (inpDuracao) inpDuracao.value = t.duracao || '50 min';
+
+      const cont = document.getElementById(`builderExercicios_${div}`);
+      if (cont) {
+        cont.innerHTML = '';
+        const exercicios = parseExerciciosDescricao(t.descricao);
+        if (exercicios.length > 0) {
+          exercicios.forEach(ex => {
+            adicionarLinhaExercicio(div, {
+              nome: ex.nome,
+              sr: ex.seriesReps,
+              carga: ex.carga,
+              desc: ex.descanso
+            });
           });
-        });
-      } else {
-        adicionarLinhaExercicio();
+        } else {
+          adicionarLinhaExercicio(div);
+        }
       }
 
       const aviso = document.getElementById('avisoModoEdicaoTreino');
@@ -4314,9 +4405,7 @@
 
     async function salvarTreinoAdmin() {
       const idAluno = document.getElementById('selAlunoTreino').value;
-      const divisao = document.getElementById('selDivisaoTreino').value;
-      const titulo = document.getElementById('inpTituloTreino').value.trim();
-      const duracao = document.getElementById('inpDuracaoTreino').value.trim();
+      const marcadas = obterDivisoesMarcadas();
       const msgEl = document.getElementById('msgTreinoAdmin');
       const btn = document.getElementById('btnSalvarTreinoAdmin');
 
@@ -4328,66 +4417,93 @@
         return;
       }
 
-      const linhas = [];
-      document.querySelectorAll('#builderExercicios .builder-row').forEach(r => {
-        const nome = r.querySelector('.b-nome').value.trim();
-        const sr = r.querySelector('.b-sr').value.trim();
-        const carga = r.querySelector('.b-carga').value.trim();
-        const desc = r.querySelector('.b-desc').value.trim();
-        if (nome) linhas.push(`${nome} ;; ${sr} ;; ${carga} ;; ${desc}`);
-      });
-
-      if (!linhas.length) {
+      if (!marcadas.length) {
         msgEl.style.background = 'var(--danger-soft)';
         msgEl.style.color = '#fca5a5';
-        msgEl.textContent = 'Adicione pelo menos um exercício.';
+        msgEl.textContent = 'Marque pelo menos uma divisão (A, B, C, D ou E).';
         msgEl.classList.remove('hidden');
         return;
+      }
+
+      const pacotesParaSalvar = [];
+      for (const div of marcadas) {
+        const titulo = (document.getElementById(`inpTituloTreino_${div}`)?.value || '').trim();
+        const duracao = (document.getElementById(`inpDuracaoTreino_${div}`)?.value || '50 min').trim();
+        const linhas = [];
+
+        document.querySelectorAll(`#builderExercicios_${div} .builder-row`).forEach(r => {
+          const nome = r.querySelector('.b-nome').value.trim();
+          const sr = r.querySelector('.b-sr').value.trim();
+          const carga = r.querySelector('.b-carga').value.trim();
+          const desc = r.querySelector('.b-desc').value.trim();
+          if (nome) linhas.push(`${nome} ;; ${sr} ;; ${carga} ;; ${desc}`);
+        });
+
+        if (!linhas.length) {
+          msgEl.style.background = 'var(--danger-soft)';
+          msgEl.style.color = '#fca5a5';
+          msgEl.textContent = `Adicione pelo menos um exercício no Treino ${div}.`;
+          msgEl.classList.remove('hidden');
+          return;
+        }
+
+        pacotesParaSalvar.push({
+          divisao: div,
+          titulo,
+          duracao,
+          descricao: linhas.join('\n')
+        });
       }
 
       const edicaoAnterior = treinoEmEdicao ? { ...treinoEmEdicao } : null;
 
       btn.disabled = true;
-      btn.innerHTML = '<span class="loader"></span> Salvando...';
+      btn.innerHTML = `<span class="loader"></span> Salvando ${pacotesParaSalvar.length} divisão(ões)...`;
       msgEl.classList.add('hidden');
 
       try {
-        const resp = await apiPost({
-          action: 'adminSalvarTreino',
-          codigoAuth: estadoAdmin.credenciais.codigo,
-          senhaAuth: estadoAdmin.credenciais.senha,
-          idAluno,
-          divisao,
-          titulo,
-          duracao,
-          descricao: linhas.join('\n')
-        });
-        if (resp.ok) {
-          // Se estava editando e mudou a letra da divisão (ex: de A para B), remove o registro antigo
-          if (edicaoAnterior && edicaoAnterior.row && edicaoAnterior.divisaoOriginal !== divisao) {
-            await apiPost({
-              action: 'adminExcluirTreino',
-              codigoAuth: estadoAdmin.credenciais.codigo,
-              senhaAuth: estadoAdmin.credenciais.senha,
-              row: edicaoAnterior.row
-            }).catch(() => {});
-          }
+        for (const pacote of pacotesParaSalvar) {
+          const resp = await apiPost({
+            action: 'adminSalvarTreino',
+            codigoAuth: estadoAdmin.credenciais.codigo,
+            senhaAuth: estadoAdmin.credenciais.senha,
+            idAluno,
+            divisao: pacote.divisao,
+            titulo: pacote.titulo,
+            duracao: pacote.duracao,
+            descricao: pacote.descricao
+          });
 
-          cancelarEdicaoTreinoAdmin(false);
-          msgEl.style.background = 'var(--success-soft)';
-          msgEl.style.color = '#bef264';
-          msgEl.textContent = edicaoAnterior
-            ? '✅ Treino atualizado com sucesso!'
-            : '✅ Divisão de treino salva com sucesso!';
-          msgEl.classList.remove('hidden');
-          carregarTreinosDoAlunoAdmin();
+          if (!resp.ok) {
+            throw new Error(resp.erro || `Erro ao salvar Treino ${pacote.divisao}.`);
+          }
         }
+
+        if (edicaoAnterior && edicaoAnterior.row && !marcadas.includes(edicaoAnterior.divisaoOriginal)) {
+          await apiPost({
+            action: 'adminExcluirTreino',
+            codigoAuth: estadoAdmin.credenciais.codigo,
+            senhaAuth: estadoAdmin.credenciais.senha,
+            row: edicaoAnterior.row
+          }).catch(() => {});
+        }
+
+        cancelarEdicaoTreinoAdmin(false);
+        msgEl.style.background = 'var(--success-soft)';
+        msgEl.style.color = '#bef264';
+        msgEl.textContent = edicaoAnterior
+          ? '✅ Treino atualizado com sucesso!'
+          : `✅ ${pacotesParaSalvar.length > 1 ? `Treinos (${marcadas.join(', ')}) salvos` : `Treino ${marcadas[0]} salvo`} com sucesso!`;
+        msgEl.classList.remove('hidden');
+        carregarTreinosDoAlunoAdmin();
       } catch (e) {
-        msgEl.textContent = 'Erro ao salvar treino.';
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = e.message || 'Erro ao salvar treino.';
         msgEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = treinoEmEdicao ? '💾 Salvar Alterações do Treino' : 'Salvar Divisão de Treino';
+        alternarDivisoesSelecionadas();
       }
     }
 

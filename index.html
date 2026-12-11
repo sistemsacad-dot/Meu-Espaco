@@ -1400,6 +1400,7 @@
             <button type="button" class="preset-btn" onclick="aplicarModeloTreino('pernas')">Pernas Completo</button>
             <button type="button" class="preset-btn" onclick="aplicarModeloTreino('ombros_abs')">Ombros + Abdômen</button>
             <button type="button" class="preset-btn" onclick="aplicarModeloTreino('fullbody')">Full Body</button>
+            <button type="button" id="btnGerarTreinoIA" class="preset-btn" style="border-color: var(--accent); color: var(--accent); font-weight: 700; background: var(--accent-soft);" onclick="gerarTreinoComIAAdmin()">✨ Sugerir Treino com IA</button>
           </div>
 
           <div id="builderExercicios"></div>
@@ -4061,6 +4062,125 @@
       const cont = document.getElementById('builderExercicios');
       cont.innerHTML = '';
       itens.forEach(it => adicionarLinhaExercicio(it));
+    }
+
+    async function gerarTreinoComIAAdmin() {
+      const idAluno = document.getElementById('selAlunoTreino').value;
+      const divisao = document.getElementById('selDivisaoTreino').value;
+      const foco = document.getElementById('inpTituloTreino').value.trim();
+      const msgEl = document.getElementById('msgTreinoAdmin');
+      const btn = document.getElementById('btnGerarTreinoIA');
+
+      if (!idAluno) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Selecione um aluno primeiro para a IA montar o treino personalizado.';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const alunoObj = (estadoAdmin.alunos || []).find(a => String(a.idAluno) === String(idAluno)) || {};
+
+      btn.disabled = true;
+      const textoOriginal = btn.innerHTML;
+      btn.innerHTML = '⏳ Gerando treino com IA...';
+      msgEl.classList.add('hidden');
+
+      try {
+        const resp = await apiPost({
+          action: 'adminGerarTreinoIA',
+          codigoAuth: estadoAdmin.credenciais.codigo,
+          senhaAuth: estadoAdmin.credenciais.senha,
+          aluno: alunoObj,
+          divisao,
+          foco
+        });
+
+        if (!resp.ok || !resp.sugestao) {
+          msgEl.style.background = 'var(--danger-soft)';
+          msgEl.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+          msgEl.style.color = '#fca5a5';
+          msgEl.textContent = resp.erro || 'Não foi possível gerar a sugestão com IA.';
+          msgEl.classList.remove('hidden');
+          return;
+        }
+
+        const linhasBrutas = String(resp.sugestao)
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(Boolean);
+
+        const cont = document.getElementById('builderExercicios');
+        cont.innerHTML = '';
+
+        let tituloSugerido = '';
+        let adicionados = 0;
+
+        linhasBrutas.forEach((linha, idx) => {
+          const limpa = linha.replace(/^[*#\-]+\s*/, '').replace(/^\d+[.)]\s*/, '').trim();
+          if (!limpa) return;
+
+          // Primeira linha sem padrão de séries (ex: 4x12) vira o título sugerido
+          const temSeries = /\d+\s*[xX×]\s*\d+/.test(limpa);
+          if (idx === 0 && !temSeries) {
+            tituloSugerido = limpa
+              .replace(/^Treino\s+[A-E]\s*[-–:]\s*/i, '')
+              .replace(/\*+/g, '')
+              .trim();
+            return;
+          }
+
+          let nome = limpa;
+          let sr = '4x10-12';
+          let desc = '60s';
+
+          // Extrai descanso entre parênteses no final, ex: (60s) ou (Descanso: 60s)
+          const matchDesc = limpa.match(/\(([^)]+)\)\s*$/);
+          let semDesc = limpa;
+          if (matchDesc) {
+            desc = matchDesc[1].replace(/descanso\s*:?\s*/i, '').trim() || '60s';
+            semDesc = limpa.slice(0, matchDesc.index).trim();
+          }
+
+          // Separa Nome do Exercício - Séries x Repetições
+          const partes = semDesc.split(/\s+[-–—]\s+|\s*:\s*/);
+          if (partes.length >= 2) {
+            nome = partes[0].replace(/\*+/g, '').trim();
+            sr = partes.slice(1).join(' - ').trim() || '4x10-12';
+          } else {
+            nome = semDesc.replace(/\*+/g, '').trim();
+          }
+
+          if (nome) {
+            adicionarLinhaExercicio({ nome, sr, carga: '', desc });
+            adicionados++;
+          }
+        });
+
+        if (tituloSugerido && !document.getElementById('inpTituloTreino').value.trim()) {
+          document.getElementById('inpTituloTreino').value = tituloSugerido;
+        }
+
+        if (adicionados === 0) {
+          adicionarLinhaExercicio();
+        }
+
+        msgEl.style.background = 'var(--success-soft)';
+        msgEl.style.borderColor = 'rgba(99, 208, 24, 0.45)';
+        msgEl.style.color = '#bef264';
+        msgEl.textContent = '✨ Sugestão gerada com IA! Revise os exercícios abaixo e clique em "Salvar Divisão de Treino".';
+        msgEl.classList.remove('hidden');
+      } catch (e) {
+        msgEl.style.background = 'var(--danger-soft)';
+        msgEl.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+        msgEl.style.color = '#fca5a5';
+        msgEl.textContent = 'Erro de conexão ao consultar a IA. Verifique se a nova versão do Apps Script foi implantada.';
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = textoOriginal;
+      }
     }
 
     let treinosAtuaisAlunoCache = [];

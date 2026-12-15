@@ -504,19 +504,28 @@
 
     .exercise-item {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px;
+      flex-direction: column;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-bottom: 10px;
+      overflow: hidden;
       transition: opacity 0.2s, border-color 0.2s;
     }
 
     .exercise-item.done {
-      opacity: 0.65;
-      border-color: rgba(99, 208, 24, 0.5);
+      border-color: rgba(99, 208, 24, 0.55);
+    }
+
+    .exercise-item.done .exercise-main-row {
+      opacity: 0.78;
+    }
+
+    .exercise-main-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
     }
 
     .check-btn {
@@ -544,6 +553,7 @@
     .ex-info {
       flex: 1;
       min-width: 0;
+      cursor: pointer;
     }
 
     .ex-name {
@@ -557,17 +567,145 @@
       margin-top: 2px;
     }
 
-    .carga-box {
+    .ex-obs-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde047;
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+
+    .ex-right-toggle {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
       flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 2px;
     }
 
-    .carga-input {
-      width: 82px;
-      padding: 7px 8px;
+    .ex-media-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ex-chevron {
+      display: inline-block;
+      font-size: 0.68rem;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .exercise-item.expanded .ex-chevron {
+      transform: rotate(180deg);
+    }
+
+    .exercise-series-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.24);
+      padding: 10px 13px 13px;
+    }
+
+    .exercise-item.expanded .exercise-series-drawer {
+      display: block;
+    }
+
+    .series-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .series-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .series-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .series-row.serie-done {
+      border-color: rgba(99, 208, 24, 0.45);
+      background: rgba(99, 208, 24, 0.06);
+    }
+
+    .serie-label-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .serie-check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid var(--text-muted);
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+    }
+
+    .series-row.serie-done .serie-check-btn {
+      background: var(--success);
+      border-color: var(--success);
+      color: #061003;
+      font-weight: 800;
+    }
+
+    .serie-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .serie-reps {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .serie-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .serie-input {
+      width: 76px;
+      padding: 6px 8px;
       text-align: center;
       font-size: 0.86rem;
       font-weight: 700;
@@ -723,7 +861,7 @@
 
     .builder-row {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 0.8fr auto;
+      grid-template-columns: 1.7fr 0.9fr 0.8fr 0.75fr 1.5fr auto;
       gap: 6px;
       margin-bottom: 8px;
       align-items: center;
@@ -731,7 +869,23 @@
 
     .builder-row input {
       padding: 9px 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 680px) {
+      .builder-row {
+        grid-template-columns: 1fr 1fr 1fr;
+        padding: 10px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .builder-row .b-nome {
+        grid-column: 1 / -1;
+      }
+      .builder-row .b-obs {
+        grid-column: 1 / 3;
+      }
     }
 
     .preset-bar {
@@ -2604,13 +2758,92 @@
             nome: partes[0] || 'Exercício',
             seriesReps: partes[1] || '',
             carga: partes[2] || '',
-            descanso: partes[3] || ''
+            descanso: partes[3] || '',
+            obs: partes[4] || ''
           });
         } else {
-          lista.push({ nome: linha, seriesReps: '', carga: '', descanso: '' });
+          lista.push({ nome: linha, seriesReps: '', carga: '', descanso: '', obs: '' });
         }
       }
       return lista;
+    }
+
+    function extrairInfoSeries(seriesReps) {
+      const txt = String(seriesReps || '').trim();
+      const matchCompleto = txt.match(/(\d+)\s*[xX×]\s*([\d\-–a-zA-Z]+)/);
+      if (matchCompleto) {
+        const num = Math.min(12, Math.max(1, parseInt(matchCompleto[1], 10)));
+        return { numSeries: num, repsMeta: `${matchCompleto[2]} reps` };
+      }
+      const matchInicio = txt.match(/^(\d+)/);
+      if (matchInicio) {
+        const num = Math.min(12, Math.max(1, parseInt(matchInicio[1], 10)));
+        return { numSeries: num, repsMeta: txt };
+      }
+      return { numSeries: 3, repsMeta: txt || 'Execução livre' };
+    }
+
+    function calcularMediaSeries(pesosArray, concluidasArray) {
+      const pesos = Array.isArray(pesosArray) ? pesosArray : [];
+      const concluidas = Array.isArray(concluidasArray) ? concluidasArray : [];
+
+      let valores = [];
+      if (concluidas.length > 0) {
+        concluidas.forEach(sIdx => {
+          const v = parseFloat(String(pesos[sIdx] || '').replace(',', '.'));
+          if (!isNaN(v) && v > 0) valores.push(v);
+        });
+      }
+      if (valores.length === 0) {
+        pesos.forEach(p => {
+          const v = parseFloat(String(p || '').replace(',', '.'));
+          if (!isNaN(v) && v > 0) valores.push(v);
+        });
+      }
+      if (valores.length === 0) {
+        return { mediaNum: null, mediaTexto: '', qtdValidas: 0 };
+      }
+      const soma = valores.reduce((acc, n) => acc + n, 0);
+      const media = soma / valores.length;
+      const mediaTexto = Number.isInteger(media) ? String(media) : media.toFixed(1).replace(/\.0$/, '');
+      return { mediaNum: media, mediaTexto, qtdValidas: valores.length };
+    }
+
+    function chaveSeriesUltimasLocal() {
+      const id = (estadoAluno && estadoAluno.aluno && estadoAluno.aluno.idAluno) ? estadoAluno.aluno.idAluno : 'anon';
+      return `meu_espaco_series_ultimas_${id}`;
+    }
+
+    function carregarSeriesUltimasLocal() {
+      try {
+        const raw = localStorage.getItem(chaveSeriesUltimasLocal());
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function salvarSeriesUltimasLocal(mapa) {
+      try {
+        localStorage.setItem(chaveSeriesUltimasLocal(), JSON.stringify(mapa || {}));
+      } catch (e) {}
+    }
+
+    function obterPesosIniciaisExercicio(ex, numSeries) {
+      const seriesUltimas = carregarSeriesUltimasLocal();
+      const salvoPorSerie = seriesUltimas[ex.nome.toLowerCase()];
+      const ultimasCargas = (estadoAluno && estadoAluno.ultimasCargas) || {};
+      const cargaBase = ultimasCargas[ex.nome.toLowerCase()] || ex.carga || '';
+
+      const arr = [];
+      for (let i = 0; i < numSeries; i++) {
+        if (Array.isArray(salvoPorSerie) && salvoPorSerie[i] !== undefined && salvoPorSerie[i] !== '') {
+          arr.push(String(salvoPorSerie[i]));
+        } else {
+          arr.push(String(cargaBase || ''));
+        }
+      }
+      return arr;
     }
 
     function formatarDuracaoSegundos(totalSeg) {
@@ -2660,7 +2893,6 @@
       const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
       if (!treino) return;
 
-      // Desbloqueia áudio no clique do usuário para garantir bipe no fim das séries
       inicializarAudioContext();
 
       if (sessaoTreinoAtiva && sessaoTreinoAtiva.divisao !== treino.divisao) {
@@ -2670,19 +2902,25 @@
         if (!confirmarTroca) return;
       }
 
-      // Captura cargas já visíveis na tela para manter na sessão
-      const cargasIniciais = {};
-      document.querySelectorAll('#listaExercicios .carga-input').forEach(inp => {
-        const ex = inp.getAttribute('data-exercicio');
-        const val = inp.value.trim();
-        if (ex && val) cargasIniciais[ex] = val;
+      const exercicios = parseExerciciosDescricao(treino.descricao);
+      const seriesPesosIniciais = {};
+      exercicios.forEach((ex, idx) => {
+        const { numSeries } = extrairInfoSeries(ex.seriesReps);
+        const inputsAtuais = document.querySelectorAll(`#exItem_${idx} .serie-input`);
+        if (inputsAtuais.length === numSeries) {
+          seriesPesosIniciais[idx] = Array.from(inputsAtuais).map(inp => inp.value.trim());
+        } else {
+          seriesPesosIniciais[idx] = obterPesosIniciaisExercicio(ex, numSeries);
+        }
       });
 
       sessaoTreinoAtiva = {
         divisao: treino.divisao,
         inicioTimestamp: Date.now(),
         concluidos: [],
-        cargas: cargasIniciais
+        seriesPesos: seriesPesosIniciais,
+        seriesConcluidas: {},
+        expandidos: {}
       };
       salvarSessaoLocal();
       iniciarCronometroSessaoGeral();
@@ -2703,13 +2941,128 @@
       renderizarTreinoSelecionado();
     }
 
-    function registrarCargaSessao(inputEl) {
-      if (!sessaoTreinoAtiva || sessaoTreinoAtiva.divisao !== divisaoAtual) return;
-      const ex = inputEl.getAttribute('data-exercicio');
-      if (!ex) return;
-      sessaoTreinoAtiva.cargas = sessaoTreinoAtiva.cargas || {};
-      sessaoTreinoAtiva.cargas[ex] = inputEl.value.trim();
+    let expandidosVisualizacao = {};
+
+    function toggleExpandirExercicio(idx) {
+      const sessaoNestaDivisao = sessaoTreinoAtiva && sessaoTreinoAtiva.divisao === divisaoAtual;
+      let aberto = false;
+      if (sessaoNestaDivisao) {
+        sessaoTreinoAtiva.expandidos = sessaoTreinoAtiva.expandidos || {};
+        sessaoTreinoAtiva.expandidos[idx] = !sessaoTreinoAtiva.expandidos[idx];
+        aberto = !!sessaoTreinoAtiva.expandidos[idx];
+        salvarSessaoLocal();
+      } else {
+        expandidosVisualizacao[idx] = !expandidosVisualizacao[idx];
+        aberto = !!expandidosVisualizacao[idx];
+      }
+
+      const itemEl = document.getElementById(`exItem_${idx}`);
+      if (itemEl) {
+        itemEl.classList.toggle('expanded', aberto);
+      }
+    }
+
+    function atualizarResumoCardExercicio(idx, numSeries) {
+      const itemEl = document.getElementById(`exItem_${idx}`);
+      if (!itemEl) return;
+
+      const inputs = itemEl.querySelectorAll('.serie-input');
+      const pesos = Array.from(inputs).map(inp => inp.value.trim());
+      const sessaoNestaDivisao = sessaoTreinoAtiva && sessaoTreinoAtiva.divisao === divisaoAtual;
+      const concluidas = (sessaoNestaDivisao && sessaoTreinoAtiva.seriesConcluidas && sessaoTreinoAtiva.seriesConcluidas[idx]) || [];
+
+      const { mediaTexto } = calcularMediaSeries(pesos, concluidas);
+      const mediaEl = document.getElementById(`exMediaValor_${idx}`);
+      const subEl = document.getElementById(`exSeriesProgresso_${idx}`);
+
+      if (mediaEl) {
+        mediaEl.textContent = mediaTexto ? `${mediaTexto} kg` : '-- kg';
+      }
+      if (subEl) {
+        subEl.textContent = sessaoNestaDivisao
+          ? `${concluidas.length}/${numSeries} séries • Média`
+          : `${numSeries} séries • Ver`;
+      }
+    }
+
+    function registrarPesoSerie(exIdx, sIdx, inputEl, numSeries) {
+      const val = inputEl.value.trim();
+      const sessaoNestaDivisao = sessaoTreinoAtiva && sessaoTreinoAtiva.divisao === divisaoAtual;
+      if (sessaoNestaDivisao) {
+        sessaoTreinoAtiva.seriesPesos = sessaoTreinoAtiva.seriesPesos || {};
+        if (!Array.isArray(sessaoTreinoAtiva.seriesPesos[exIdx])) {
+          sessaoTreinoAtiva.seriesPesos[exIdx] = [];
+        }
+        sessaoTreinoAtiva.seriesPesos[exIdx][sIdx] = val;
+        salvarSessaoLocal();
+      }
+      atualizarResumoCardExercicio(exIdx, numSeries);
+    }
+
+    function alternarSerieExercicio(exIdx, sIdx, numSeries, descansoSeg) {
+      if (!sessaoTreinoAtiva || sessaoTreinoAtiva.divisao !== divisaoAtual) {
+        const msgEl = document.getElementById('msgFinalizacao');
+        msgEl.style.background = 'var(--warning-soft)';
+        msgEl.style.borderColor = 'rgba(234, 179, 8, 0.45)';
+        msgEl.style.color = '#fef08a';
+        msgEl.textContent = `👆 Clique em "Iniciar Treino ${divisaoAtual}" primeiro para marcar as séries e usar o cronômetro.`;
+        msgEl.classList.remove('hidden');
+        document.getElementById('btnIniciarTreino').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      inicializarAudioContext();
+
+      sessaoTreinoAtiva.seriesConcluidas = sessaoTreinoAtiva.seriesConcluidas || {};
+      const lista = Array.isArray(sessaoTreinoAtiva.seriesConcluidas[exIdx])
+        ? sessaoTreinoAtiva.seriesConcluidas[exIdx]
+        : [];
+
+      const pos = lista.indexOf(sIdx);
+      const marcou = pos === -1;
+      if (marcou) {
+        lista.push(sIdx);
+      } else {
+        lista.splice(pos, 1);
+      }
+      sessaoTreinoAtiva.seriesConcluidas[exIdx] = lista;
+
+      // Atualiza visual da linha da série
+      const rowEl = document.getElementById(`serieRow_${exIdx}_${sIdx}`);
+      if (rowEl) {
+        rowEl.classList.toggle('serie-done', marcou);
+        const btn = rowEl.querySelector('.serie-check-btn');
+        if (btn) btn.textContent = marcou ? '✓' : '';
+      }
+
+      // Sincroniza estado de exercício concluído se todas as séries foram marcadas
+      sessaoTreinoAtiva.concluidos = sessaoTreinoAtiva.concluidos || [];
+      const todasFeitas = lista.length >= numSeries;
+      const idxNoEx = sessaoTreinoAtiva.concluidos.indexOf(exIdx);
+      if (todasFeitas && idxNoEx === -1) {
+        sessaoTreinoAtiva.concluidos.push(exIdx);
+      } else if (!todasFeitas && idxNoEx !== -1) {
+        sessaoTreinoAtiva.concluidos.splice(idxNoEx, 1);
+      }
+
+      const itemEl = document.getElementById(`exItem_${exIdx}`);
+      if (itemEl) {
+        itemEl.classList.toggle('done', todasFeitas);
+        const mainBtn = itemEl.querySelector('.check-btn');
+        if (mainBtn) mainBtn.textContent = todasFeitas ? '✓' : '';
+      }
+
       salvarSessaoLocal();
+      atualizarResumoCardExercicio(exIdx, numSeries);
+
+      const treinos = estadoAluno.treinos || [];
+      const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
+      const totalEx = treino ? parseExerciciosDescricao(treino.descricao).length : 0;
+      atualizarBarraProgressoSessao(totalEx);
+
+      if (marcou && descansoSeg > 0) {
+        iniciarDescanso(descansoSeg);
+      }
     }
 
     function renderizarTreinoSelecionado() {
@@ -2743,10 +3096,10 @@
         document.getElementById('descTreinoAtual').textContent =
           estadoAluno.aluno.aquecimento
             ? `Aquecimento: ${estadoAluno.aluno.aquecimento}`
-            : 'Marque cada exercício ao concluir para disparar o descanso automático.';
+            : 'Toque no exercício para abrir as séries, registrar os pesos e calcular a média.';
       } else {
         document.getElementById('descTreinoAtual').textContent =
-          `Clique em "Iniciar Treino ${treino.divisao}" abaixo para começar e ativar o cronômetro.`;
+          `Clique em "Iniciar Treino ${treino.divisao}" abaixo para registrar cada série e ativar o cronômetro.`;
       }
 
       document.getElementById('badgeDuracaoTreino').textContent = treino.duracao || '50 min';
@@ -2770,55 +3123,117 @@
         return;
       }
 
-      const ultimasCargas = estadoAluno.ultimasCargas || {};
       const concluidosSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.concluidos || []) : [];
-      const cargasSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.cargas || {}) : {};
+      const seriesPesosSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.seriesPesos || {}) : {};
+      const seriesConcluidasSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.seriesConcluidas || {}) : {};
+      const expandidosMap = sessaoNestaDivisao ? (sessaoTreinoAtiva.expandidos || {}) : expandidosVisualizacao;
 
       listaEl.innerHTML = exercicios.map((ex, idx) => {
         const feito = sessaoNestaDivisao && concluidosSessao.includes(idx);
-        const cargaSalva = (cargasSessao[ex.nome] !== undefined ? cargasSessao[ex.nome] : '') ||
-          ultimasCargas[ex.nome.toLowerCase()] || ex.carga || '';
+        const aberto = !!expandidosMap[idx];
+        const { numSeries, repsMeta } = extrairInfoSeries(ex.seriesReps);
         const descansoSeg = parseInt(String(ex.descanso || '').replace(/\D/g, ''), 10) || 60;
 
-        return `
-          <div class="exercise-item ${feito ? 'done' : ''} ${!sessaoNestaDivisao ? 'locked' : ''}" id="exItem_${idx}">
-            <button
-              type="button"
-              class="check-btn"
-              onclick="alternarExercicio(${idx}, ${descansoSeg})"
-              title="${sessaoNestaDivisao ? 'Marcar exercício concluído' : 'Inicie o treino para marcar'}"
-            >
-              ${feito ? '✓' : (!sessaoNestaDivisao ? '🔒' : '')}
-            </button>
-            <div class="ex-info">
-              <div class="ex-name">${escapeHtml(ex.nome)}</div>
-              <div class="ex-meta">
-                ${ex.seriesReps ? `Séries: <strong>${escapeHtml(ex.seriesReps)}</strong>` : ''}
-                ${ex.descanso ? ` • Pausa: ${escapeHtml(ex.descanso)}` : ''}
-              </div>
-              ${sessaoNestaDivisao ? `
-                <button type="button" class="rest-mini-btn" onclick="iniciarDescanso(${descansoSeg})">
-                  ⏱️ Descansar ${descansoSeg}s
+        const pesosBase = obterPesosIniciaisExercicio(ex, numSeries);
+        const pesosEx = Array.isArray(seriesPesosSessao[idx]) && seriesPesosSessao[idx].length > 0
+          ? Array.from({ length: numSeries }, (_, i) => seriesPesosSessao[idx][i] !== undefined ? seriesPesosSessao[idx][i] : pesosBase[i])
+          : pesosBase;
+
+        const seriesFeitasEx = Array.isArray(seriesConcluidasSessao[idx]) ? seriesConcluidasSessao[idx] : [];
+        const { mediaTexto } = calcularMediaSeries(pesosEx, seriesFeitasEx);
+
+        const linhasSeriesHtml = Array.from({ length: numSeries }, (_, sIdx) => {
+          const serieFeita = sessaoNestaDivisao && seriesFeitasEx.includes(sIdx);
+          const pesoAtual = pesosEx[sIdx] || '';
+          return `
+            <div class="series-row ${serieFeita ? 'serie-done' : ''}" id="serieRow_${idx}_${sIdx}">
+              <div class="serie-label-box">
+                <button
+                  type="button"
+                  class="serie-check-btn"
+                  onclick="alternarSerieExercicio(${idx}, ${sIdx}, ${numSeries}, ${descansoSeg})"
+                  title="${sessaoNestaDivisao ? 'Concluir série' : 'Inicie o treino para marcar'}"
+                >
+                  ${serieFeita ? '✓' : (!sessaoNestaDivisao ? '•' : '')}
                 </button>
-              ` : ''}
+                <div>
+                  <div class="serie-title">${sIdx + 1}ª Série</div>
+                  <div class="serie-reps">Meta: ${escapeHtml(repsMeta)}</div>
+                </div>
+              </div>
+              <div class="serie-input-wrap">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  class="serie-input"
+                  data-exercicio="${escapeHtml(ex.nome)}"
+                  data-serie="${sIdx}"
+                  value="${escapeHtml(pesoAtual)}"
+                  placeholder="kg"
+                  ${!sessaoNestaDivisao ? 'readonly title="Inicie o treino para editar os pesos"' : ''}
+                  oninput="registrarPesoSerie(${idx}, ${sIdx}, this, ${numSeries})"
+                />
+                <span style="font-size:0.75rem; color:var(--text-secondary); font-weight:600;">kg</span>
+              </div>
             </div>
-            <div class="carga-box">
-              <input
-                type="text"
-                class="carga-input"
-                data-exercicio="${escapeHtml(ex.nome)}"
-                value="${escapeHtml(cargaSalva)}"
-                placeholder="kg"
-                oninput="registrarCargaSessao(this)"
-              />
-              <span style="font-size:0.68rem; color:var(--text-muted);">Carga (kg)</span>
+          `;
+        }).join('');
+
+        return `
+          <div
+            class="exercise-item ${feito ? 'done' : ''} ${aberto ? 'expanded' : ''}"
+            id="exItem_${idx}"
+            data-exercicio-nome="${escapeHtml(ex.nome)}"
+            data-num-series="${numSeries}"
+          >
+            <div class="exercise-main-row">
+              <button
+                type="button"
+                class="check-btn"
+                onclick="alternarExercicio(${idx}, ${descansoSeg}, ${numSeries})"
+                title="${sessaoNestaDivisao ? 'Marcar exercício completo' : 'Inicie o treino para marcar'}"
+              >
+                ${feito ? '✓' : (!sessaoNestaDivisao ? '🔒' : '')}
+              </button>
+              <div class="ex-info" onclick="toggleExpandirExercicio(${idx})">
+                <div class="ex-name">${escapeHtml(ex.nome)}</div>
+                <div class="ex-meta">
+                  ${ex.seriesReps ? `Séries: <strong>${escapeHtml(ex.seriesReps)}</strong>` : ''}
+                  ${ex.descanso ? ` • Pausa: ${escapeHtml(ex.descanso)}` : ''}
+                </div>
+                ${ex.obs ? `<div class="ex-obs-badge">📝 <strong>Obs:</strong> ${escapeHtml(ex.obs)}</div>` : ''}
+                ${sessaoNestaDivisao ? `
+                  <div style="margin-top:6px;">
+                    <button type="button" class="rest-mini-btn" onclick="event.stopPropagation(); iniciarDescanso(${descansoSeg})">
+                      ⏱️ Descansar ${descansoSeg}s
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="ex-right-toggle" onclick="toggleExpandirExercicio(${idx})" title="Clique para abrir as séries">
+                <div class="ex-media-pill">
+                  <span id="exMediaValor_${idx}">${mediaTexto ? escapeHtml(mediaTexto) + ' kg' : '-- kg'}</span>
+                  <span class="ex-chevron">▼</span>
+                </div>
+                <span id="exSeriesProgresso_${idx}" style="font-size:0.68rem; color:var(--text-muted);">
+                  ${sessaoNestaDivisao ? `${seriesFeitasEx.length}/${numSeries} séries • Média` : `${numSeries} séries • Abrir`}
+                </span>
+              </div>
+            </div>
+
+            <div class="exercise-series-drawer">
+              <div class="series-drawer-header">
+                <span>Registre a carga de cada série (a média vai para o gráfico)</span>
+                ${ex.carga ? `<span>Sugerido: <strong>${escapeHtml(ex.carga)} kg</strong></span>` : ''}
+              </div>
+              ${linhasSeriesHtml}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function alternarExercicio(idx, descansoSeg) {
+    function alternarExercicio(idx, descansoSeg, numSeries = 3) {
       if (!sessaoTreinoAtiva || sessaoTreinoAtiva.divisao !== divisaoAtual) {
         const msgEl = document.getElementById('msgFinalizacao');
         msgEl.style.background = 'var(--warning-soft)';
@@ -2833,13 +3248,16 @@
       inicializarAudioContext();
 
       sessaoTreinoAtiva.concluidos = sessaoTreinoAtiva.concluidos || [];
+      sessaoTreinoAtiva.seriesConcluidas = sessaoTreinoAtiva.seriesConcluidas || {};
       const pos = sessaoTreinoAtiva.concluidos.indexOf(idx);
       const novo = pos === -1;
 
       if (novo) {
         sessaoTreinoAtiva.concluidos.push(idx);
+        sessaoTreinoAtiva.seriesConcluidas[idx] = Array.from({ length: numSeries }, (_, i) => i);
       } else {
         sessaoTreinoAtiva.concluidos.splice(pos, 1);
+        sessaoTreinoAtiva.seriesConcluidas[idx] = [];
       }
       salvarSessaoLocal();
 
@@ -2848,7 +3266,18 @@
         const btn = itemEl.querySelector('.check-btn');
         itemEl.classList.toggle('done', novo);
         btn.textContent = novo ? '✓' : '';
+
+        for (let sIdx = 0; sIdx < numSeries; sIdx++) {
+          const rowEl = document.getElementById(`serieRow_${idx}_${sIdx}`);
+          if (rowEl) {
+            rowEl.classList.toggle('serie-done', novo);
+            const sBtn = rowEl.querySelector('.serie-check-btn');
+            if (sBtn) sBtn.textContent = novo ? '✓' : '';
+          }
+        }
       }
+
+      atualizarResumoCardExercicio(idx, numSeries);
 
       const treinos = estadoAluno.treinos || [];
       const treino = treinos.find(t => t.divisao === divisaoAtual) || treinos[0];
@@ -2904,35 +3333,45 @@
       const totalEx = exercicios.length;
       const feitosCount = (sessaoTreinoAtiva && sessaoTreinoAtiva.concluidos) ? sessaoTreinoAtiva.concluidos.length : totalEx;
 
-      // Calcula duração real da sessão
       let duracaoRealTexto = treino.duracao || '45 min';
       if (sessaoTreinoAtiva && sessaoTreinoAtiva.inicioTimestamp) {
         const mins = Math.max(1, Math.round((Date.now() - sessaoTreinoAtiva.inicioTimestamp) / 60000));
         duracaoRealTexto = `${mins} min`;
       }
 
-      // Detecta evoluções de carga antes de sobrescrever ultimasCargas
-      const inputsCarga = document.querySelectorAll('#listaExercicios .carga-input');
+      // Calcula a média de peso por exercício a partir das séries e detecta evoluções
       const cargas = [];
       const evolucoesHoje = [];
+      const seriesUltimasMapa = carregarSeriesUltimasLocal();
+      const seriesConcluidasSessao = (sessaoTreinoAtiva && sessaoTreinoAtiva.seriesConcluidas) || {};
 
-      inputsCarga.forEach(inp => {
-        const val = inp.value.trim();
-        const ex = inp.getAttribute('data-exercicio');
-        if (val && ex) {
-          const anteriorBruto = (estadoAluno.ultimasCargas || {})[ex.toLowerCase()];
-          const numNovo = parseFloat(val.replace(',', '.'));
+      exercicios.forEach((ex, idx) => {
+        const itemEl = document.getElementById(`exItem_${idx}`);
+        const inputsSerie = itemEl ? itemEl.querySelectorAll('.serie-input') : [];
+        const pesos = Array.from(inputsSerie).map(inp => inp.value.trim());
+        const concluidasEx = Array.isArray(seriesConcluidasSessao[idx]) ? seriesConcluidasSessao[idx] : [];
+
+        if (pesos.some(p => p !== '')) {
+          seriesUltimasMapa[ex.nome.toLowerCase()] = pesos;
+        }
+
+        const { mediaTexto } = calcularMediaSeries(pesos, concluidasEx);
+        if (mediaTexto) {
+          const anteriorBruto = (estadoAluno.ultimasCargas || {})[ex.nome.toLowerCase()];
+          const numNovo = parseFloat(mediaTexto.replace(',', '.'));
           const numAnt = parseFloat(String(anteriorBruto || '').replace(',', '.'));
 
           if (!isNaN(numNovo) && !isNaN(numAnt) && numNovo > numAnt) {
-            const diff = (numNovo - numAnt).toFixed(1).replace('.0', '');
-            evolucoesHoje.push(`${ex}: ${anteriorBruto}kg → ${val}kg (+${diff}kg)`);
+            const diff = (numNovo - numAnt).toFixed(1).replace(/\.0$/, '');
+            evolucoesHoje.push(`${ex.nome}: ${anteriorBruto}kg → ${mediaTexto}kg (+${diff}kg na média)`);
           }
 
-          cargas.push({ exercicio: ex, carga: val });
-          estadoAluno.ultimasCargas[ex.toLowerCase()] = val;
+          cargas.push({ exercicio: ex.nome, carga: mediaTexto });
+          estadoAluno.ultimasCargas[ex.nome.toLowerCase()] = mediaTexto;
         }
       });
+
+      salvarSeriesUltimasLocal(seriesUltimasMapa);
 
       const btn = document.getElementById('btnFinalizarTreino');
       const msgEl = document.getElementById('msgFinalizacao');
@@ -2963,7 +3402,21 @@
             estadoAluno.diasFrequencia.push(dataIsoFinal);
           }
 
-          // Salva detalhes completos do dia no calendário (Letra A/B/C, duração, horário, etc.)
+          // Atualiza o histórico em memória para o gráfico refletir a média imediatamente
+          estadoAluno.historicoCargas = estadoAluno.historicoCargas || [];
+          const dataFmtCurta = dataIsoFinal.split('-').reverse().join('/');
+          cargas.forEach(c => {
+            estadoAluno.historicoCargas.push({
+              exercicio: c.exercicio,
+              carga: Number(c.carga),
+              dataIso: dataIsoFinal,
+              dataFmt: dataFmtCurta
+            });
+          });
+          if (typeof atualizarGraficoCargasAluno === 'function') {
+            atualizarGraficoCargasAluno();
+          }
+
           salvarRegistroDiaCalendarioLocal(dataIsoFinal, {
             dataIso: dataIsoFinal,
             divisao: String(treino.divisao || '').toUpperCase(),
@@ -2973,13 +3426,11 @@
             hora: horaFinal
           });
 
-          // Encerra sessão ativa e cronômetro
           sessaoTreinoAtiva = null;
           clearInterval(sessaoTimerInterval);
           salvarSessaoLocal();
           fecharTimer();
 
-          // Recalcula sugestão para o próximo dia e foca no mês atual do calendário
           divisaoSugeridaHoje = calcularProximoTreinoSugerido();
           diaCalendarioSelecionado = dataIsoFinal;
           const partesIso = dataIsoFinal.split('-');
@@ -2998,7 +3449,6 @@
           renderizarTreinoSelecionado();
           renderizarFrequenciaETop3Aluno();
 
-          // Preenche e exibe Modal de Resumo de Conclusão
           document.getElementById('resumoTituloTreino').textContent = `Treino ${treino.divisao} Concluído!`;
           document.getElementById('resumoSubTreino').textContent =
             `${treino.nomeTreino} • Registrado hoje às ${horaFinal} no calendário.`;
@@ -4138,6 +4588,7 @@
         <input type="text" class="b-sr" placeholder="Séries (4x12)" value="${escapeHtml(dados.sr || '4x12')}" />
         <input type="text" class="b-carga" placeholder="Carga" value="${escapeHtml(dados.carga || '')}" />
         <input type="text" class="b-desc" placeholder="Pausa" value="${escapeHtml(dados.desc || '60s')}" />
+        <input type="text" class="b-obs" placeholder="Observação" value="${escapeHtml(dados.obs || '')}" />
         <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
       `;
       cont.appendChild(row);
@@ -4333,7 +4784,8 @@
             nome: ex.nome,
             sr: ex.seriesReps,
             carga: ex.carga,
-            desc: ex.descanso
+            desc: ex.descanso,
+            obs: ex.obs || ''
           });
         });
       } else {
@@ -4384,7 +4836,14 @@
               <strong>${escapeHtml(t.nomeTreino)}</strong>
               <span class="badge" style="margin-left:6px;">${escapeHtml(t.duracao || '50 min')}</span>
               <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px; white-space:pre-line;">
-                ${escapeHtml(t.descricao)}
+                ${parseExerciciosDescricao(t.descricao).map(ex => {
+                  let linha = `• ${ex.nome}`;
+                  if (ex.seriesReps) linha += ` (${ex.seriesReps})`;
+                  if (ex.carga) linha += ` • ${ex.carga}kg`;
+                  if (ex.descanso) linha += ` • Pausa: ${ex.descanso}`;
+                  if (ex.obs) linha += ` — Obs: ${ex.obs}`;
+                  return escapeHtml(linha);
+                }).join('\n') || escapeHtml(t.descricao)}
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -4420,7 +4879,11 @@
         const sr = r.querySelector('.b-sr').value.trim();
         const carga = r.querySelector('.b-carga').value.trim();
         const desc = r.querySelector('.b-desc').value.trim();
-        if (nome) linhas.push(`${nome} ;; ${sr} ;; ${carga} ;; ${desc}`);
+        const obsEl = r.querySelector('.b-obs');
+        const obs = obsEl ? obsEl.value.trim() : '';
+        if (nome) {
+          linhas.push(obs ? `${nome} ;; ${sr} ;; ${carga} ;; ${desc} ;; ${obs}` : `${nome} ;; ${sr} ;; ${carga} ;; ${desc}`);
+        }
       });
 
       if (!linhas.length) {

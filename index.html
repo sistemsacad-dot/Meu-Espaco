@@ -699,16 +699,29 @@
     .serie-input-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .serie-input {
-      width: 76px;
-      padding: 6px 8px;
+    .serie-field {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .serie-input,
+    .serie-reps-input {
+      width: 56px;
+      padding: 6px 6px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
+    }
+
+    .serie-unit {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
     }
 
     /* CRONÔMETRO FLUTUANTE */
@@ -2846,6 +2859,50 @@
       return arr;
     }
 
+    function extrairRepsPadrao(repsMeta) {
+      const txt = String(repsMeta || '').trim();
+      const faixa = txt.match(/(\d+)\s*[\-–]\s*(\d+)/);
+      if (faixa) return faixa[2];
+      const num = txt.match(/(\d+)/);
+      return num ? num[1] : '';
+    }
+
+    function chaveSeriesRepsUltimasLocal() {
+      const id = (estadoAluno && estadoAluno.aluno && estadoAluno.aluno.idAluno) ? estadoAluno.aluno.idAluno : 'anon';
+      return `meu_espaco_series_reps_ultimas_${id}`;
+    }
+
+    function carregarSeriesRepsUltimasLocal() {
+      try {
+        const raw = localStorage.getItem(chaveSeriesRepsUltimasLocal());
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function salvarSeriesRepsUltimasLocal(mapa) {
+      try {
+        localStorage.setItem(chaveSeriesRepsUltimasLocal(), JSON.stringify(mapa || {}));
+      } catch (e) {}
+    }
+
+    function obterRepsIniciaisExercicio(ex, numSeries, repsMeta) {
+      const repsUltimas = carregarSeriesRepsUltimasLocal();
+      const salvoPorSerie = repsUltimas[ex.nome.toLowerCase()];
+      const repsPadrao = extrairRepsPadrao(repsMeta);
+
+      const arr = [];
+      for (let i = 0; i < numSeries; i++) {
+        if (Array.isArray(salvoPorSerie) && salvoPorSerie[i] !== undefined && salvoPorSerie[i] !== '') {
+          arr.push(String(salvoPorSerie[i]));
+        } else {
+          arr.push(String(repsPadrao || ''));
+        }
+      }
+      return arr;
+    }
+
     function formatarDuracaoSegundos(totalSeg) {
       const s = Math.max(0, Math.floor(totalSeg));
       const h = Math.floor(s / 3600);
@@ -2904,13 +2961,20 @@
 
       const exercicios = parseExerciciosDescricao(treino.descricao);
       const seriesPesosIniciais = {};
+      const seriesRepsIniciais = {};
       exercicios.forEach((ex, idx) => {
-        const { numSeries } = extrairInfoSeries(ex.seriesReps);
+        const { numSeries, repsMeta } = extrairInfoSeries(ex.seriesReps);
         const inputsAtuais = document.querySelectorAll(`#exItem_${idx} .serie-input`);
         if (inputsAtuais.length === numSeries) {
           seriesPesosIniciais[idx] = Array.from(inputsAtuais).map(inp => inp.value.trim());
         } else {
           seriesPesosIniciais[idx] = obterPesosIniciaisExercicio(ex, numSeries);
+        }
+        const inputsRepsAtuais = document.querySelectorAll(`#exItem_${idx} .serie-reps-input`);
+        if (inputsRepsAtuais.length === numSeries) {
+          seriesRepsIniciais[idx] = Array.from(inputsRepsAtuais).map(inp => inp.value.trim());
+        } else {
+          seriesRepsIniciais[idx] = obterRepsIniciaisExercicio(ex, numSeries, repsMeta);
         }
       });
 
@@ -2919,6 +2983,7 @@
         inicioTimestamp: Date.now(),
         concluidos: [],
         seriesPesos: seriesPesosIniciais,
+        seriesReps: seriesRepsIniciais,
         seriesConcluidas: {},
         expandidos: {}
       };
@@ -2997,6 +3062,19 @@
         salvarSessaoLocal();
       }
       atualizarResumoCardExercicio(exIdx, numSeries);
+    }
+
+    function registrarRepsSerie(exIdx, sIdx, inputEl, numSeries) {
+      const val = inputEl.value.trim();
+      const sessaoNestaDivisao = sessaoTreinoAtiva && sessaoTreinoAtiva.divisao === divisaoAtual;
+      if (sessaoNestaDivisao) {
+        sessaoTreinoAtiva.seriesReps = sessaoTreinoAtiva.seriesReps || {};
+        if (!Array.isArray(sessaoTreinoAtiva.seriesReps[exIdx])) {
+          sessaoTreinoAtiva.seriesReps[exIdx] = [];
+        }
+        sessaoTreinoAtiva.seriesReps[exIdx][sIdx] = val;
+        salvarSessaoLocal();
+      }
     }
 
     function alternarSerieExercicio(exIdx, sIdx, numSeries, descansoSeg) {
@@ -3125,6 +3203,7 @@
 
       const concluidosSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.concluidos || []) : [];
       const seriesPesosSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.seriesPesos || {}) : {};
+      const seriesRepsSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.seriesReps || {}) : {};
       const seriesConcluidasSessao = sessaoNestaDivisao ? (sessaoTreinoAtiva.seriesConcluidas || {}) : {};
       const expandidosMap = sessaoNestaDivisao ? (sessaoTreinoAtiva.expandidos || {}) : expandidosVisualizacao;
 
@@ -3139,12 +3218,18 @@
           ? Array.from({ length: numSeries }, (_, i) => seriesPesosSessao[idx][i] !== undefined ? seriesPesosSessao[idx][i] : pesosBase[i])
           : pesosBase;
 
+        const repsBase = obterRepsIniciaisExercicio(ex, numSeries, repsMeta);
+        const repsEx = Array.isArray(seriesRepsSessao[idx]) && seriesRepsSessao[idx].length > 0
+          ? Array.from({ length: numSeries }, (_, i) => seriesRepsSessao[idx][i] !== undefined ? seriesRepsSessao[idx][i] : repsBase[i])
+          : repsBase;
+
         const seriesFeitasEx = Array.isArray(seriesConcluidasSessao[idx]) ? seriesConcluidasSessao[idx] : [];
         const { mediaTexto } = calcularMediaSeries(pesosEx, seriesFeitasEx);
 
         const linhasSeriesHtml = Array.from({ length: numSeries }, (_, sIdx) => {
           const serieFeita = sessaoNestaDivisao && seriesFeitasEx.includes(sIdx);
           const pesoAtual = pesosEx[sIdx] || '';
+          const repsAtual = repsEx[sIdx] || '';
           return `
             <div class="series-row ${serieFeita ? 'serie-done' : ''}" id="serieRow_${idx}_${sIdx}">
               <div class="serie-label-box">
@@ -3162,18 +3247,34 @@
                 </div>
               </div>
               <div class="serie-input-wrap">
-                <input
-                  type="text"
-                  inputmode="decimal"
-                  class="serie-input"
-                  data-exercicio="${escapeHtml(ex.nome)}"
-                  data-serie="${sIdx}"
-                  value="${escapeHtml(pesoAtual)}"
-                  placeholder="kg"
-                  ${!sessaoNestaDivisao ? 'readonly title="Inicie o treino para editar os pesos"' : ''}
-                  oninput="registrarPesoSerie(${idx}, ${sIdx}, this, ${numSeries})"
-                />
-                <span style="font-size:0.75rem; color:var(--text-secondary); font-weight:600;">kg</span>
+                <div class="serie-field">
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    class="serie-input"
+                    data-exercicio="${escapeHtml(ex.nome)}"
+                    data-serie="${sIdx}"
+                    value="${escapeHtml(pesoAtual)}"
+                    placeholder="kg"
+                    ${!sessaoNestaDivisao ? 'readonly title="Inicie o treino para editar os pesos"' : ''}
+                    oninput="registrarPesoSerie(${idx}, ${sIdx}, this, ${numSeries})"
+                  />
+                  <span class="serie-unit">kg</span>
+                </div>
+                <div class="serie-field">
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    class="serie-reps-input"
+                    data-exercicio="${escapeHtml(ex.nome)}"
+                    data-serie="${sIdx}"
+                    value="${escapeHtml(repsAtual)}"
+                    placeholder="reps"
+                    ${!sessaoNestaDivisao ? 'readonly title="Inicie o treino para editar as repetições"' : ''}
+                    oninput="registrarRepsSerie(${idx}, ${sIdx}, this, ${numSeries})"
+                  />
+                  <span class="serie-unit">reps</span>
+                </div>
               </div>
             </div>
           `;
@@ -3343,16 +3444,22 @@
       const cargas = [];
       const evolucoesHoje = [];
       const seriesUltimasMapa = carregarSeriesUltimasLocal();
+      const seriesRepsUltimasMapa = carregarSeriesRepsUltimasLocal();
       const seriesConcluidasSessao = (sessaoTreinoAtiva && sessaoTreinoAtiva.seriesConcluidas) || {};
 
       exercicios.forEach((ex, idx) => {
         const itemEl = document.getElementById(`exItem_${idx}`);
         const inputsSerie = itemEl ? itemEl.querySelectorAll('.serie-input') : [];
+        const inputsReps = itemEl ? itemEl.querySelectorAll('.serie-reps-input') : [];
         const pesos = Array.from(inputsSerie).map(inp => inp.value.trim());
+        const repsArr = Array.from(inputsReps).map(inp => inp.value.trim());
         const concluidasEx = Array.isArray(seriesConcluidasSessao[idx]) ? seriesConcluidasSessao[idx] : [];
 
         if (pesos.some(p => p !== '')) {
           seriesUltimasMapa[ex.nome.toLowerCase()] = pesos;
+        }
+        if (repsArr.some(r => r !== '')) {
+          seriesRepsUltimasMapa[ex.nome.toLowerCase()] = repsArr;
         }
 
         const { mediaTexto } = calcularMediaSeries(pesos, concluidasEx);
@@ -3372,6 +3479,7 @@
       });
 
       salvarSeriesUltimasLocal(seriesUltimasMapa);
+      salvarSeriesRepsUltimasLocal(seriesRepsUltimasMapa);
 
       const btn = document.getElementById('btnFinalizarTreino');
       const msgEl = document.getElementById('msgFinalizacao');
